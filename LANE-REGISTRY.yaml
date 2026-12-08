@@ -221,8 +221,8 @@ lanes:
     sampling: "Qwen card NON-THINKING: temp 0.7, top_p 0.80, top_k 20, min_p 0.0, presence_penalty 1.5, repetition_penalty 1.0. Never top_k 0."
     tools: "--enable-auto-tool-choice --tool-call-parser qwen4 (both required or tool_choice:auto returns 400)"
     reasoning: "--reasoning-parser qwen4. Streaming field is delta.reasoning NOT reasoning_content. thinking_token_budget is inert on this deployment."
-    measured: "2026-12-07: 25/25 clean agent-shaped turns (24.5K system prompt + 5 tools + streaming), zero ']==]' garble; tool calls verified."
-    last_verified: "2026-12-07"
+    measured: "2026-12-07: 25/25 clean agent-shaped turns (24.5K system prompt + 5 tools + streaming), zero ']==]' garble; tool calls verified. 2026-12-07 R1 (card t_c2db2aaf): </parameter> tool-arg truncation FIXED via ro bind-mount of vllm PR 71989 patched vllm/parser/qwen3.py (staged /home/jaita/qwen4-dflash/build/patched/vllm/parser/qwen3.py; launcher qwen4-canonical.sh adds the bind + QWEN4_SPEC_K env override, default 8). tool_choice:auto args with literal </parameter> now intact; forced/required still grammar-truncated by xgrammar qwen_xml compiled grammar (upstream, documented in R1-FIX.md). k=7 vs k=8 A/B same window: tie (66.3 vs 66.2 tok/s), k=8 retained."
+    last_verified: "2026-12-07 (R1 post-fix: /health 200, /v1/models Qwen4-35B-A3B max_model_len 262144, parser pair qwen4/qwen4 on /proc/1/cmdline, spec n=8, 3/3 forced get_weather clean, auto-path literal-tag arg intact, live gen 42 on 12+30)"
 
   media-mode:
     trigger: "switch to the media on the sparks / media setup"
@@ -339,3 +339,40 @@ hyperflare-qwen4:
   status: "RETIRED 2026-12-06 05:5xZ window (cron 1942cb2dd413). GATE prose c=1 COLD 300-tok 3 runs = 59.5/55.3/54.8, MEDIAN 55.3 tok/s vs bar 65 = FAIL (does beat estate vLLM prose 52.4, but not the bar). code c=1 = 100.7 tok/s; c=8 aggregate = 217 tok/s (27-34/stream); boot (core cached) ~2 min, first boot +41.2 GiB download ~7 min; peak RAM while serving = MemAvailable 3 GiB (PLE 19.1 + KV 58.6 + weights 23). Ran WITHOUT deciserv sidecars (:8710/:8712 dark, same as the qwen-fn lane it displaced). PERMANENTLY UNSUBMITTABLE (sparkrun has no hyperflare runtime). qwen-fn TensorFold lane restored + live-gen verified after teardown."
   stop: "bash ~/launchers/stop-hyperflare.sh (joined kill-lanes.sh 2026-12-06)"
   warning: "An unidentified Mac-side actor ran 'docker start qwen38-flash-next-tf' over ssh at 05:05:34Z minutes after the window teardown, relighting the qwen lane mid-build (no Hermes cron matches; sudo-less docker start leaves no auth trace). Worked around by temporarily renaming the container; James should identify this restarter."
+
+# ===== 2026-12-07 OWNER-ORDERED PURGE
+# Evidence + full manifest: sparkrun-recipes/LINGSANTE31-SERVE-KIT/LOG-PURGE-20261207.md
+# Lane at deletion time: qwen4-35b on spark1 :8000 (health-checked 200 after every batch).
+purges_20261207:
+  owner_say: "get rid of muse, ripple, Minimax, flint, and any qwen 3.8 not in our canonical script, AND clear the trash (single combined order, one session 12/07)"
+  spark1_removed_gb: 507
+  spark2_removed_gb: 525
+  trash_cleared_gb: 256
+  total_freed_gb: "approximately 1290 after the engram-src addendum"
+  muse: "purged: spark1 hub (EXL3-1.8bpw 182G, DFlash2 9G/10G, Radix Glimmer stub), spark2 flat muse-spark 193G, spark2 hub copies 201G, orphaned blobs. Lane was DOWN and never crowned. Re-fetch = HF ajensenwaud/Muse-Spark-Open-816B-A42B-EXL3-1.8bpw, drafter RadixArk or nvidia Muse-Spark-Open-DFlash2; TP2 needs re-stage BOTH nodes"
+  ripple: "purged: spark1 MODELS/ripple-65b 61G plus hub stubs. Bench history survives (Ripple-65B k=16 window 11-10/11-12). Re-fetch = ricursiveAI/Ripple-65B-Preview-NVFP4 and DFlash2"
+  minimax_m31: "purged: spark1 hub Mia-AiLab 3.06bpw 49G, spark2 hub 208G (registry tree-dir claim was stale - the hub copy was the tree), empty MODELS dirs, spark1 fstab line minimax-m31-mia306-nfs REMOVED with backup at /etc/fstab.bak-purge-20261207, dangling dynamic exports cleared on spark2. Lane DOWN since 11-04. Re-fetch = Mia-AiLab/MiniMax-M3.1-Flash-EXL3-EAQ-v1-3.06-bpw; rank1-over-NFS design needs re-work on relight"
+  flint: "purged: hub RecursiveSI/flint and flint-nvfp4-gguf (spark1 62G, spark2 stubs), flat flint-nvfp4 (spark1 1G, spark2 22G)"
+  qwen38_noncanonical: "purged: retired v7 image qwen38-flash-next-mtp3-draftvocab47k:v7 (49.4G, docker rmi), hub turboderp stub, spark2 mirror MODELS/LLMs/mirrors/turboderp 80G. KEPT CANONICAL: hub models--nvidia--Qwen3.8-Flash-Next-FP4-Local 96G (TensorFold v1.3.7 pack) and MODELS/hf/turboderp 81G plain-EXL3 shim pack, both referenced by their canonical launchers"
+  engram_duplicate: "purged: /home/jaita/MODELS/dsv41-1017-engram-src 190G (same session, owner order). Proven duplicate of the twin tree trailing engram shards: identical sizes and first-64MB sha256 (565d3368, fdbcfaaa), different inodes; canonical dsv41_tp2.sh reads engram via disk_offload from MODEL_DIR only; no launcher references the deleted dir"
+  trash_cleared: "standing trash rule EXCEPTION granted by owner on 2026-12-07 chat order: trash emptied on BOTH boxes by Oracle this once (log: LINGSANTE31-SERVE-KIT/LOG-PURGE-20261207.md); rule otherwise unchanged"
+  disk_after: "spark1 924G free (75pct of 3.7T), spark2 787G free (78pct); qwen4-35b lane verified 200 through every batch; kept-packs verified intact post-delete"
+
+  lingsante31-airvl:
+    trigger: "switch to ling sante vl / sante vl / lingsante31-airvl"
+    model: "inclusionAI/LingSante-3.1-air-VL 124B total / 5.5B active, bailing_moe_v3_vl (35 KDA linear + 7 MLA softmax layers, 512+1 experts, vision qwen3_moe_vit, native 128K ctx) - OFFICIAL MXFP4 pack"
+    weights:
+      primary: "spark1:/home/jaita/MODELS/lingsante31-airvl-official = OFFICIAL inclusionAI/LingSante-3.1-air-VL-MXFP4 @ be6dd27338cdb9677e11418ec62b349dfb48fb2d, 69,600,096,256 B on disk, safetensors 69,578,795,992 B / 50 shards ALL byte-exact vs HF manifest, config.json == official reference, 2-shard sha spots (6faf5dc8 00001) - manifest kept at /home/jaita/ling31-manifest.json"
+      mirror: "NONE (spark1-local single-box lane; re-fetch ~10 min at ~112 MB/s)"
+      retired_pack: "our own aitamedia requant (aitamedia/LingSante-3.1-air-VL-MXFP4) = DIVERGENT (double-quantized experts bf16x8fp8x8mxfp4, over-excluded g_proj, renamed vision tensors), marked bad on HF by Oracle, undeletable - NEVER RESURRECT (sparkrun-recipes/LINGSANTE31-SERVE-KIT/LOG-PURGE-20261207.md + AIRVL-SERVE-HUNT.md)"
+    engine: "SGLang image lmsysorg/sglang:dev-Ling-3.0-flash-VL @20753cb4 (FLASHINFER 0.6.18), TP1, --moe-runner-backend flashinfer_mxfp4 (auto-selected by image, made explicit), attention triton + mm triton_attn, chunked prefill 2048, page 64, mem-fraction 0.68, SGLANG_ENABLE_JIT_DEEPGEMM=0, decode CUDA graphs full / prefill auto-disabled, spec decode OFF (MTP crashes + 0pct acceptance on this arch - permanent), ling3 parsers auto-resolved"
+    port: 8000
+    lanes: "max_running_requests=17 (mamba state cache 69 slots / 5 per req + KV @262k); KV pool 904,960 tok bf16 = 6.80 GB; weights resident 65-66 GiB"
+    context_per_lane: "262144 (YaRN trio from the official card: context-length 262144 + rope_scaling yarn factor 2.0 theta 6000000 partial 0.5 + SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1; the derived-131072 warning is expected noise)"
+    launch: "bash /home/jaita/launchers/lingsante31-airvl-canonical.sh start --go   # teardown-first (removes resident :8000 lane), no run without --go; env CTX=32768 for pilot ctx, default 262144; Mac source of truth = sparkrun-recipes/scripts/lingsante31-airvl-canonical.sh; verify: .../lingsante31-pack-verify.py on box"
+    stop: "bash /home/jaita/launchers/lingsante31-airvl-canonical.sh stop"
+    heat_cap: "MANDATORY L9 after boot/switch - full /home/jaita/heatcap.sh run emits HEATCAP-DONE (done 2026-12-08T00:45Z)"
+    measured: "2026-12-08 sign-off (independent subagent, OWN probes): 36.8-37.0 tok/s single-stream think-off at 262144 (35.4 at 32k), community band 29-34; arith 42/391 exact; 847x39=33,033 with 265-char reasoning channel; vision Red/Green pixel-graded ON OWN PNGs; original failure prompt (The capital of France is) = fluent clean English, 0 non-ASCII, no 11g repetition; 700-tok forced-EOS x2 loop-scan clean (top 10-gram 5 and 1 vs bar 8)"
+    status: "SERVING 2026-12-08 (pilot; CROWN PENDING OWNER) - independent subagent sign-off PASS (deleg_79fe0b78). Supersedes the garbled fork attempt (root cause: our requant double-quant + fork-era Marlin MoE missing SWiGLU clamp #65088; hunt file archived). Old sante lane (Ling-3.0-flash-Sante text-only) remains its own retired lane"
+    last_verified: "2026-12-08 18:39Z (post-bench relight): /v1/models ling-sante31-airvl @262144 health 200; ARENA BENCH DONE sub1796712581549 (28/28 cells, SGLang TP1 1-node, page renders official HF id): c1 decode 23-31 tok/s across depths (d0=23.1, d8192=30.8, d100000=22.8), peak aggregate d0 c5=80 tok/s, d0 c10=74 tok/s, prefill up to 2850 tok/s d0 c1; deep cells d65535/100000 c>=2 collapsed (tg 2-6, normal/accepted); full heatcap.sh HEATCAP-DONE both nodes; deciserv :8710 200; keepalive rearmed; Loca smoke text 42 + vision Red PASS; agent series 6/7 PASS, T4 vision chart readout FAIL verbatim (model hallucinates bar pixel heights, answered 11 vs truth 4 - coarse color vision works, precise chart measurement does not)"
+    notes: "VISION stable-alias GAP: sglang serves ONE model name - profiles aux vision ('vision' name) not answered by this lane until a shim is added at crown (same gap as qwen4-35b lane era). Local-dir hf store keeps cache/ metadata subtree inside the pack dir (harmless). Load ~294-304s per boot (xet-converted reads). Keepalive pinger = /home/jaita/keepalive-8000.sh (one instance). Kit: sparkrun-recipes/LINGSANTE31-SERVE-KIT/"
