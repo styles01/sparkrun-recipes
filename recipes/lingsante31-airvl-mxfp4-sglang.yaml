@@ -1,0 +1,55 @@
+model: inclusionAI/LingSante-3.1-air-VL-MXFP4
+runtime: sglang
+min_nodes: 1
+max_nodes: 1
+container: lmsysorg/sglang:dev-Ling-3.0-flash-VL
+
+metadata:
+  description: "LingSante-3.1-air-VL (124B/5.5B active healthcare VL hybrid, OFFICIAL MXFP4 pack) single DGX Spark GB10, SGLang flashinfer_mxfp4 MoE, TP1, 262144 ctx via the official YaRN trio, bf16 KV, 17 concurrent. Flags = our verified pilot lane + official cookbook (FP4 DGX Spark cell verified). No spec decode (VL ships no MTP; MTP on this arch = kernel crash/0pct acceptance - named finding)."
+  maintainer: styles01
+  tags:
+    - ling
+    - lingsante
+    - medical
+    - vision-language
+    - mxfp4
+    - sglang
+    - gb10
+    - dgx-spark
+  model_dtype: mxfp4
+  kv_dtype: bf16
+
+defaults:
+  port: 8000
+  host: 0.0.0.0
+  tensor_parallel: 1
+  gpu_memory_utilization: 0.68
+  max_model_len: 262144
+  max_num_seqs: 17
+  chunked_prefill: 2048
+  served_model_name: inclusionAI/LingSante-3.1-air-VL-MXFP4
+  attention_backend: triton
+
+env:
+  SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN: "1"
+  SGLANG_ENABLE_JIT_DEEPGEMM: "0"
+
+command: |
+  python3 -m sglang.launch_server \
+    --model-path {model} \
+    --served-model-name {served_model_name} \
+    --context-length {max_model_len} \
+    --mem-fraction-static {gpu_memory_utilization} \
+    --max-running-requests {max_num_seqs} \
+    --tp-size {tensor_parallel} \
+    --host {host} \
+    --port {port} \
+    --trust-remote-code \
+    --chunked-prefill-size {chunked_prefill} \
+    --page-size 64 \
+    --attention-backend {attention_backend} \
+    --mm-attention-backend triton_attn \
+    --moe-runner-backend flashinfer_mxfp4 \
+    --reasoning-parser ling3 \
+    --tool-call-parser ling3 \
+    --json-model-override-args '{"rope_scaling":{"rope_type":"yarn","factor":2.0,"rope_theta":6000000,"partial_rotary_factor":0.5,"original_max_position_embeddings":131072}}'
