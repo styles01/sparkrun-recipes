@@ -1,0 +1,58 @@
+# Recipe: deepseek-v41-1214-uncensored-tp2 (ds41 TP2 lane, 1214 build, UNCENSORED pack)
+# STAGED for arena registration — DO NOT submit until the HF repo is public (submission-gate law:
+# recipe `model:` must be a real HF id; the guard refuses local identity mounts).
+# Post-publish commands:
+#   cp this file ~/.cache/sparkrun/registries/styles01/recipes/ on spark1 (fast-register)
+#   python3 ~/verify_arena_recipe.py @styles01/deepseek-v41-1214-uncensored-tp2
+#   arena submit: ~/.local/share/uv/tools/sparkrun/bin/python ~/sparkrun-recipes/scripts/arena-submit-guarded.py \
+#     deepseek-v41-1214-uncensored-tp2   (add slug to the guard's RECIPES set first)
+model: aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED   # PENDING owner confirm of org (aitamedia vs new org)
+model_revision: "main"                                              # replace with the published sha BEFORE submit
+runtime: vllm-distributed
+maintainer: styles01
+description: "DeepSeek-V4.1-Flash-1214 UNCENSORED (ablit-v4 pack: avifenesh 1214 capture + estate edit s=1.0; 54 plain-BF16 modules attn.wo_b x27 + ffn.shared_experts.w2 x27, layers 10-36) on 2x DGX Spark (GB10). v6 engine = sudoingX 6e517b15 lineage + patch 0039 (whole-prompt tokenize), image dsv41-serve:v6-ablitp (v6 base sha 263d86097817 + ONE forward-ported plugin file carrying the plain-BF16 route). TP=2 over ConnectX, KV 1.4G, DSpark spec k=6 TP2-drafter, 262K context."
+metadata:
+  created: "2026-12-17"
+  status: "staged-until-hf-publish"
+  tags: [deepseek, v4.1-flash, 1214, uncensored, exl3, dsv41, gb10, tp2, ablit]
+  quantization: "exl3 2.79bpw trunk + 54 plain-BF16 modules"
+  pack_identity: "dir /home/jaita/models/dsv41-1214-avifenesh-2.79bpw; index sha256 b3f3bbd5e0e2; MANIFEST md5 6e189ded; tree 408,744,226,022 B; 113/113 sha-OK both nodes"
+  engine_repo: "https://github.com/sudoingX/dgx-spark-deepseek-v41"
+  engine_image: "dsv41-serve:v6-ablitp (image ae7043dd29e7; base dsv41-serve:v6 sha 263d86097817 + forward-ported dist-packages/vllm_exl3_moe/config.py v6-native 297 lines + plain-BF16 route)"
+
+solo_only: false
+min_nodes: 2
+max_nodes: 2
+container: dsv41-serve:v6-ablitp          # INTERNAL: arena submission requires a PUBLIC image; publish as ghcr.io/styles01/dsf-serve:<rev> before submit (naming: v6-ablitp engine, family tag for the new canonical alias)
+cluster_only: true
+
+requirements:
+  architecture: aarch64
+  gpu_compute_capability: "12.1"
+  exclusive_spark_lane: true
+
+defaults:
+  port: 8000
+  host: "0.0.0.0"
+  tensor_parallel: 2
+  max_model_len: 262144
+  max_num_seqs: 3
+  gpu_memory_utilization: 0.85
+  kv_bytes: 1400000000          # PROVEN-FIT ONLY on the 1214 pack: 1.4e9 = proven (boot51/53/55/arm2); 1.5e9 BANNED (boot49+50 kills); 2.82e9 RED under real traffic (boot54)
+  max_num_batched_tokens: 2048
+  served_model_name: DeepSeek-4.1-Flash   # wire name Loca serves; aliases dsv41/dsf ride along via SERVED set
+  speculative_config: '{"method":"dspark","num_speculative_tokens":6,"draft_parallel_config":{"tensor_parallel_size":2}}'
+
+env:
+  VLLM_EXL3_MOE_SMOE_SHARED: "1"
+  VLLM_EXL3_MOE_FUSED: "1"
+  HF_HOME: /cache/huggingface
+
+# Lane-equivalent fire (the launcher the estate actually uses, registry line dsv41.launch pattern):
+#   cd /home/jaita/dsv41_recipe && HEAD=10.200.0.1 WORKER=10.200.0.2 \
+#   MODEL_DIR=/home/jaita/models/dsv41-1214-avifenesh-2.79bpw TEXT_ONLY=0 \
+#   SPEC='{"method":"dspark","num_speculative_tokens":6,"draft_parallel_config":{"tensor_parallel_size":2}}' \
+#   UTIL=0.85 MAX_SEQS=3 KV_BYTES=1400000000 \
+#   DOCKER_ENV='VLLM_EXL3_MOE_SMOE_SHARED=1 VLLM_EXL3_MOE_FUSED=1' \
+#   IMAGE=dsv41-serve:v6-ablitp SERVED='dsf DeepSeek-Flash dsv41 DeepSeek-4.1-Flash vision' \
+#   bash scripts/launch/dsv41_tp2.sh up

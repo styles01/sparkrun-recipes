@@ -1,0 +1,21 @@
+# STAGED DIFF — spark1:/home/jaita/lane-logs/pack-identity.json (apply at HF publish/crowning)
+# Writer law: seed the map, never invent. 7f0b9b50608c (live ABLIT-v4 pack) already seeded.
+
+--- a/pack-identity.json
++++ b/pack-identity.json
+@@ (append after the 7f0b9b50608c entry) @@
+-  "7f0b9b50608c": { "human_name": "DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw ABLIT-v4 ...", "short_label": "DS-V4.1-1214-2.79bpw ABLIT-v4", ... }
++  "7f0b9b50608c": { ... unchanged ... },
++  "<config-sha12-of-published-pack>": {
++   "human_name": "DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw UNCENSORED (ablit-v4 bits; avifenesh 1214 capture + estate edit s=1.0; 54 modules plain-BF16 layers 10-36)",
++   "short_label": "DS-V4.1-1214-2.79bpw UNCENSORED",
++   "source_repo": "aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED (org pending owner confirm at publish; pack identity = current live tree index sha256 b3f3bbd5e0e2 / MANIFEST md5 6e189dec / 113-shard tree 408,744,226,022 B)",
++   "added_utc": "<fill at publish>",
++   "added_by": "owner direction 2026-12-17 (HF name 'uncensored', rest of convention unchanged)",
++   "verified_by": "<fill: regenerated config sha on the published tree>"
++  }
+
+# sparkDash: LlmProbe renders Model: <short_label> [<sha4>...] from the boot manifest — after the
+# publish boot the dashboard label becomes "DS-V4.1-1214-2.79bpw UNCENSORED" automatically via this
+# seed; no sparkDash code change required. If a separate promo banner is wanted, that is a
+# sparkDash template change — NOT required for correctness (staged as optional).

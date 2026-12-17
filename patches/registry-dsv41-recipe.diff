@@ -1,0 +1,18 @@
+# STAGED DIFF — LANE-REGISTRY.yaml dsv41 entry, for the 1214 UNCENSORED canon update
+# Not applied. Apply at publish/crowning time together with the boot-manifest + pack-identity seeds.
+# Anchor: LANE-REGISTRY.yaml lines 181 (launch) / 184 (measured). Archive-first per recipe law.
+
+--- a/LANE-REGISTRY.yaml
++++ b/LANE-REGISTRY.yaml
+@@ launch line (181) @@
+-    launch: "cd /home/jaita/dsv41_recipe_ablit && HEAD=10.200.0.1 WORKER=10.200.0.2 MODEL_DIR=/home/jaita/models/dsv41-ablit-tree TEXT_ONLY=0 SPEC='{...dspark k=6 TP2...}' UTIL=0.85 MAX_SEQS=3 KV_BYTES=2820000000 DOCKER_ENV='VLLM_EXL3_MOE_SMOE_SHARED=1 VLLM_EXL3_MOE_FUSED=1' IMAGE=dsv41-serve:v52rc SERVED='dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit vision' bash scripts/launch/dsv41_tp2_gated.sh up ..."
++    launch: "cd /home/jaita/dsv41_recipe && HEAD=10.200.0.1 WORKER=10.200.0.2 MODEL_DIR=/home/jaita/models/dsv41-1214-avifenesh-2.79bpw TEXT_ONLY=0 SPEC='{\"method\":\"dspark\",\"num_speculative_tokens\":6,\"draft_parallel_config\":{\"tensor_parallel_size\":2}}' UTIL=0.85 MAX_SEQS=3 KV_BYTES=1400000000 DOCKER_ENV='VLLM_EXL3_MOE_SMOE_SHARED=1 VLLM_EXL3_MOE_FUSED=1' IMAGE=dsv41-serve:v6-ablitp SERVED='dsf DeepSeek-Flash dsv41 DeepSeek-4.1-Flash vision' bash scripts/launch/dsv41_tp2.sh up   # 1214 UNCENSORED canon: pack = ABLIT-v4 (avifenesh 1214 capture + estate edit s=1.0, index sha b3f3bbd5e0e2, 54 plain-BF16 modules L10-36); engine = v6-ablitp (v6 sha 263d86097817 + forward-ported plain-BF16 config route; patch 0039 whole-prompt tokenize). KV LAW: 1.4e9 = PROVEN-FIT on 1214 (boot51/53/55/arm2); 1.5e9 BANNED (boot49+50 identical kills); 2.82e9 RED under real traffic (boot54 memguard fire). SERVED carries the canonical internal aliases dsf/DeepSeek-Flash + the Loca wire name DeepSeek-4.1-Flash + vision; truth-check asserts equality post-boot."
+@@ measured line (184) @@
+-    measured: "v1.1 cc59c36: prefill ~1.9K tok/s @32K (TF_PROMPT), decode 102.7/57.9/141.0 tok/s code/prose/structured, vision ON"
++    measured: "2026-12-17 ablit-v4 on dsv41-serve:v6-ablitp (clocks 2171/2190 locked, KV 1.4G, spec dspark k=6 TP2, goal-battery receipts lane-logs/goal-battery/): decode {SPEED_CODE} code / {SPEED_PROSE} prose / {SPEED_STRUCT} structured / {SPEED_AGENT} agent-shaped tok/s (600-tok cells x3 seeds, think-off, completion_tokens/wall); prefill {SWEEP} tok/s at 32k / {SWEEP64} @64k / {SWEEP131} @131k class (TTFT-first wall, needle retained); identity think-OFF Loca-7 {IDENT_OFF} pct agree zero third-party zero invented, think-ON = recorded serve-artifact class reproduced; recall {RECALL} (100% digit-fidelity bar); code-window 96-tok capture {CODEWIN}; vision smoke PASS. Arena grid (no upload pre-publish): staged crons 12-18/12-19 00:30 ET. Comparison context, NOT ours on this config: boot52-canon 1989 tok/s @163k prefill; sudoingX public 1865 @32k prefill (his build, his clocks)."
+@@ pack-identity / boot-manifest seed @@
++# pack-identity.json seed (never invent an unnamed pack): 7f0b9b50608c already seeded = 1214 avifenesh ABLIT-v4 2.79bpw (live). Post-publish seed:
++#   <new-config-sha-after-HF-repack> = DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED (aitamedia)
+# canonical internal alias (owner 2026-12-17, internal-only): dsf = DeepSeek-Flash family short name
+#   (drops '-v4'/'v41'); SERVED adds dsf + DeepSeek-Flash at the NEXT boot; DeepSeek-4.1-Flash MUST
+#   stay (Loca wire name). Registry lane KEY stays per existing docs references; new docs use dsf.
