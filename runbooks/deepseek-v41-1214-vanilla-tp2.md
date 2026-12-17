@@ -1,4 +1,4 @@
-# Runbook — DeepSeek-V4.1-Flash-1214 · VANILLA reference · TP2 2x DGX Spark [STAGED]
+# Runbook — DeepSeek-V4.1-Flash-1214 · VANILLA reference · TP2 2x DGX Spark [PUBLISHED]
 
 The pre-ablit reference lane (boot55-class). Used as the vanilla twin/reference: top-k agreement
 reference side, refusal-behavior reference, and the arena vanilla leg.
@@ -8,6 +8,9 @@ reference side, refusal-behavior reference, and the arena vanilla leg.
   sha-verified reassembly vs MANIFEST.sha256.pre-ablit-20261215; 85 hardlinks from the resident pack
   (unchanged by v4) + 27 vanilla overlays from trash/ablit1214-avifenesh-vanilla-v5 + index.json
   187edaf9 (pre-ablit). 113/113 file list, 406,749,975,343 B. 0 plain-BF16 modules.
+- HF card (published 2026-12-17, commit c5e8832):
+  https://huggingface.co/aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw — carries the Refusals &
+  safety status baseline section (refusals fully present by design; pre-dose reference).
 - Engine: image `dsv41-serve:v52rc-c1214` (v52rc lineage + ONLY the ~10-line compressor shim; plain
   v52rc cannot load the 1214 pack). Same mode fields as the uncensored lane.
 - SERVED: `dsv41 DeepSeek-4.1-Flash vision` (no -Ablit name — truthful naming, owner order #8).

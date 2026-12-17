@@ -1,13 +1,13 @@
 # Recipe: deepseek-v41-1214-vanilla-tp2 (ds41 TP2 lane, 1214 build, VANILLA reference)
-# STAGED — the pre-ablit reference lane (boot55-class proven boot).
-model: aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw   # PENDING owner confirm of org; stage for the pre-ablit reference publish (if ever) or internal benching
+# PUBLISHED — the pre-ablit reference lane (boot55-class proven boot).
+model: aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw   # CONFIRMED: published at aitamedia 2026-12-17 (card commit c5e8832)
 model_revision: "main"
 runtime: vllm-distributed
 maintainer: styles01
 description: "DeepSeek-V4.1-Flash-1214 VANILLA reference (pre-ablit post-merge base; 0 plain-BF16 modules) on 2x DGX Spark. Image dsv41-serve:v52rc-c1214 (v52rc lineage + the compressor plain-BF16 shim; loads the 1214 pack). TP=2, KV 1.4G, DSpark spec k=6 TP2-drafter, 262K context."
 metadata:
   created: "2026-12-17"
-  status: "staged"
+  status: "published-hf-2026-12-17"
   tags: [deepseek, v4.1-flash, 1214, vanilla, exl3, dsv41, gb10, tp2]
   quantization: "exl3 2.79bpw trunk (no ablit edit)"
   pack_identity: "dir /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217 (BOTH nodes); index sha256 187edaf9b43b == pre-ablit; tree 406,749,975,343 B; vanilla overlays 27/27 sha from trash/ablit1214-avifenesh-vanilla-v5"

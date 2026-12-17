@@ -5,7 +5,7 @@
 **Author:** Oracle (James A / DGX Spark team)  
 **Unique:** This configuration is **not publicly available** — built from unreleased vLLM main branch with custom patches.
 
-> **Recipe contract:** [`recipes/qwen-122b-v26-fp8-kv-dflash-int8.yaml`](../recipes/qwen-122b-v26-fp8-kv-dflash-int8.yaml)
+> **Recipe contract:** none in the repo yet (`recipes/qwen-122b-v26-fp8-kv-dflash-int8.yaml` has never been committed — gap, do not infer one); this runbook is the source of truth.
 
 ---
 

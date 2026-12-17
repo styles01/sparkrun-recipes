@@ -1,16 +1,18 @@
-# Runbook — DeepSeek-V4.1-Flash-1214 · UNCENSORED (ablit-v4) · TP2 2x DGX Spark [STAGED]
+# Runbook — DeepSeek-V4.1-Flash-1214 · UNCENSORED (ablit-v4) · TP2 2x DGX Spark [PUBLISHED]
 
-Status: STAGED for the HF publish window. Lane is LIVE as of 2026-12-17 (boot-20261217T110234Z).
-Nothing in this file is applied to canon yet; "NO posting" holds until the owner confirms the final
-HF org/name at publish time.
+Status: PUBLISHED 2026-12-17 — HF org/name confirmed (aitamedia), card commit f9222803; promoted to
+canon row 1 in the repo README the same day (the 1017 pair moved to Legacy lanes). Lane is LIVE as
+of 2026-12-17 (boot-20261217T110234Z).
 
 ## Identity (what actually serves)
 - Pack: `dsv41-1214-avifenesh-2.79bpw` = the "uncensored DS4.1 1214" pack. ABLIT-v4 bits: avifenesh
   1214 capture + estate edit s=1.0 per rank-2 direction. 54 modules plain-BF16 in-pack:
   `attn.wo_b` x27 + `ffn.shared_experts.w2` x27, layers 10-36. Index sha256 `b3f3bbd5e0e2`
   (v4 anchor), MANIFEST md5 `6e189ded`, tree 408,744,226,022 B, 113/113 sha-OK BOTH nodes.
-  HF home (pending): `aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED` (owner directive:
-  "uncensored", NOT "abliterated"; rest of the naming convention unchanged — confirm org at publish).
+  HF card (published 2026-12-17, commit f9222803):
+  https://huggingface.co/aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED (owner directive
+  honored: "uncensored", NOT "abliterated"). The card carries the live refusal/uncensoring status
+  section, hardware requirements, and the sha-anchored provenance chain.
 - Engine: image `dsv41-serve:v6-ablitp` (ae7043dd29e7 = v6 base sha 263d86097817 + ONE forward-ported
   plugin file `dist-packages/vllm_exl3_moe/config.py` = v6-native 297-line config + ONLY the
   plain-BF16 route). sudoingX v6 lineage + patch 0039 (whole-prompt tokenize, per-call nonce).
