@@ -4,6 +4,8 @@ Status: PUBLISHED 2026-12-17 — HF org/name confirmed (aitamedia), card commit 
 canon row 1 in the repo README the same day (the 1017 pair moved to Legacy lanes). Lane is LIVE as
 of 2026-12-17 (boot-20261217T110234Z).
 
+> **Recipe contract:** [`recipes/deepseek-v41-1214-uncensored-tp2.yaml`](../recipes/deepseek-v41-1214-uncensored-tp2.yaml) — fire-ready launcher recipe for this lane (HEAD/WORKER/SPEC/KV/DOCKER_ENV as fired on boot).
+
 ## Identity (what actually serves)
 - Pack: `dsv41-1214-avifenesh-2.79bpw` = the "uncensored DS4.1 1214" pack. ABLIT-v4 bits: avifenesh
   1214 capture + estate edit s=1.0 per rank-2 direction. 54 modules plain-BF16 in-pack:

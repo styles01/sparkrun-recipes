@@ -3,6 +3,8 @@
 The pre-ablit reference lane (boot55-class). Used as the vanilla twin/reference: top-k agreement
 reference side, refusal-behavior reference, and the arena vanilla leg.
 
+> **Recipe contract:** [`recipes/deepseek-v41-1214-vanilla-tp2.yaml`](../recipes/deepseek-v41-1214-vanilla-tp2.yaml) — fire-ready launcher recipe for this lane (HEAD/WORKER/SPEC/KV/DOCKER_ENV as fired on boot).
+
 ## Identity
 - Pack: `ablit1214-avifenesh-vanilla-assembled-20261217` (BOTH nodes; spark2 copy trash-verified):
   sha-verified reassembly vs MANIFEST.sha256.pre-ablit-20261215; 85 hardlinks from the resident pack
