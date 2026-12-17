@@ -7,6 +7,7 @@
 #   arena submit: ~/.local/share/uv/tools/sparkrun/bin/python ~/sparkrun-recipes/scripts/arena-submit-guarded.py \
 #     deepseek-v41-1214-uncensored-tp2   (add slug to the guard's RECIPES set first)
 model: aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED   # CONFIRMED: published at aitamedia 2026-12-17 (card commit f9222803)
+runbook: runbooks/deepseek-v41-1214-uncensored-tp2.md
 model_revision: "main"                                              # replace with the published sha BEFORE submit
 runtime: vllm-distributed
 maintainer: styles01

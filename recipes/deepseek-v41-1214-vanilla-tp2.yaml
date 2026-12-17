@@ -1,6 +1,7 @@
 # Recipe: deepseek-v41-1214-vanilla-tp2 (ds41 TP2 lane, 1214 build, VANILLA reference)
 # PUBLISHED — the pre-ablit reference lane (boot55-class proven boot).
 model: aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw   # CONFIRMED: published at aitamedia 2026-12-17 (card commit c5e8832)
+runbook: runbooks/deepseek-v41-1214-vanilla-tp2.md
 model_revision: "main"
 runtime: vllm-distributed
 maintainer: styles01
