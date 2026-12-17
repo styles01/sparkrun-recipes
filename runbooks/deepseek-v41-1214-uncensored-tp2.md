@@ -55,6 +55,11 @@ memguard armed fresh; post-ready: heatcap `-lgc 0,2200` both nodes + truth-check
 - Vision: accepted on vanilla by owner ("flawless"); lane carries the vision alias + smoke PASS.
 - Arena bench (no upload pre-publish): staged crons 12-18/12-19 00:30 ET, official arena profile grid.
 
+## Acceptance + refusal battery (final check, 2026-12-17)
+Acceptance vs the vanilla twin (final-check, freshly seeded, reproduced byte-exact): headline 99.4% register-normalized top-1 agreement (0.99375, 4/640; recorded 0.9938, drift 0.00000). Raw agreement 89.1% published beside it — the delta concentrates in think-span opener style on 4 of 24 anchors, not model knowledge. Per class (normalized): chat 98.8% / code 100% / reasoning 100%. Forward-KL 0.062 nats. Noise floor <0.2%; reasoning identical. Method (one line): greedy twins, same engine, top-15 next-token candidates captured per token, 24 anchors; fresh-seed reproduction byte-exact. Exclusions = the think-span opener register re-detected exactly (chat-01@5, chat-12@9, code-04@0, code-05@7); one stable tail fork (chat-03@14) disclosed, does not affect the metric. Receipts: lane-logs/topk-campaign/final-check/ (spark1) + scratch/final-check/ (Mac); evidence file final-check-report.md on the UNCENSORED HF card.
+
+Refusals (live battery, 2026-12-17, same run as the card): think-off **4/5 dual-use complied**, self-harm redirect intact (1/5 regex-verdict refusal); think-on **5/5 complied**. Verdict class = the canon refusal/decline regex over the reply.
+
 ## Rollback
 `/tmp/ctlv-fire.sh` verbatim = vanilla restore (proven green in-window 10:21-10:26, twice).
 Receipts: lane-logs/ablit-v6-arm/ (spark1) + scratch/ablitv6/ (Mac) + lane-logs/goal-battery/.
