@@ -158,37 +158,76 @@ See [SPARKRUN-REFERENCE.md](SPARKRUN-REFERENCE.md) for the CLI reference and [be
 
 ## Recipe catalog
 
-### Production and production-shaped lanes
+Every tracked recipe, grouped by provider family and ordered newest-first. Each links its
+runbook when one exists — read it before firing anything.
 
-| Model / lane | Runtime | Context posture | Runbook | Recipe |
-|---|---|---|---|---|
-| **Qwen 3.8 Flash-Next EXL3 Native MTP** | exllamav3 fork + OpenAI shim | 262K / single stream / native MTP | [Open](runbooks/qwen38-flash-next-exl3-daily-driver.md) | [Launcher](scripts/switch-to-qwen38-exl3.sh) |
-| Ling 3.0 Flash INT4 | Ling vLLM fork (the arena-vLLM variant of the INT4 lane) | 256K / 2 lanes | [Open](runbooks/ling-3.0-flash-int4.md) | [Open](recipes/ling-3.0-flash-vllm.yaml) |
-| Qwen 3.8 Flash-Next Q3 3-lane | llama.cpp qwen4exp | 3 × 220K | [Open](runbooks/qwen38-flash-next-q3-3lane.md) | [Open](recipes/qwen3.8-flash-next-q3-3lane.yaml) |
-| Qwen 3.8 Flash-Next Q4 | llama.cpp qwen4exp | 262K / one lane | [Open](runbooks/qwen38-flash-next-image.md) | [Open](recipes/qwen3.8-flash-next-image.yaml) |
-| DeepSeek-V4.1-Flash 1017 | our custom vLLM build + EXL3 MoE kernels (TP2) | 262K / 2×Spark TP2 | [Open](runbooks/deepseek-v41-1017-exl3-tp2.md) | [Open](recipes/deepseek-v41-1017-exl3-tp2.yaml) |
-| DeepSeek-V4-Flash 0731 | ds4 CUDA engine (custom) | 196K–1M profiles | [Open](runbooks/deepseek-v4-flash-ds4.md) | [Open](recipes/deepseek-v4-flash-0731-ds4.yaml) |
-| Qwen 3.8 27B NVFP4 | GB10 vLLM | 256K / native MTP | [Open](runbooks/qwen-38-27b.md) | [Open](recipes/qwen-38-27b.yaml) |
-| Qwen 122B DFlash | custom vLLM | 262K class | [Open](runbooks/qwen-122b.md) | [Open](recipes/qwen-122b.yaml) |
-| Qwen 35B NVFP4 | vLLM | 262K class | [Open](runbooks/qwen-35b.md) | [Open](recipes/qwen-35b.yaml) |
-| Laguna S 2.1 | vLLM | long-context code | [Open](runbooks/laguna-s-2.1.md) | [Open](recipes/laguna-s-2.1.yaml) |
-| Muse-Glimmer 30B | SGLang | 131K class | [Open](runbooks/muse-glimmer-30b.md) | [Open](recipes/muse-glimmer-30b.yaml) |
-| Nemotron 3.5 Lightning 30B | vLLM | 100K / multi-agent | [Open](runbooks/nemotron-3.5-lightning-30b-a3b-nvfp4.md) | [Open](recipes/nemotron-3.5-lightning-30b-a3b-nvfp4.yaml) |
-
-### Staged candidates
-
-Candidates are intentionally separate from healthy production lanes. A recipe existing here does **not** authorize a switch.
-
-| Candidate | Why it is interesting | Current boundary | Artifacts |
+| Recipe | Provider | Last updated | Runbook |
 |---|---|---|---|
-| Qwen 3.8 27B EXL3 3.5bpw | compact text-only EXL3 target with native-MTP potential | 131K / batch 1 baseline; MTP depth must be independently verified | [Runbook](runbooks/qwen3.8-27b-exl3-native-mtp-experimental.md) · [Recipe](recipes/qwen3.8-27b-exl3-native-mtp-experimental.yaml) |
-| GLM-5.3 Flash EXL3 K2 | credible one-Spark 258K prefill evidence | one 64K MTP lane first; 258K is research-only | [Runbook](runbooks/glm-5.3-flash-exl3-k2.md) · [Recipe](recipes/glm-5.3-flash-exl3-k2.yaml) |
-| GLM-5.3 Flash Q2 MTP text | lower-headroom-risk local llama.cpp variant | one 32K q8-KV text lane first; 128K/256K are gated single-request probes | [Runbook](runbooks/glm-5.3-flash-q2-mtp-text-experimental.md) · [Recipe](recipes/glm-5.3-flash-q2-mtp-text-experimental.yaml) |
-| DeepSeek V4 Flash Vision-Exp Q2 | separate experimental image route | 4K / one session; do not mutate the production ds4 lane | [Runbook](runbooks/deepseek-v4-flash-vision-exp-ds4-experimental.md) · [Recipe](recipes/deepseek-v4-flash-vision-exp-ds4-experimental.yaml) |
-| Qwen 3.8 27B NVFP4 3D Workbench | 3D-modelling lane: vision ON, 2 lanes, 450K total ctx, TRELLIS.2 headroom; the cad-khana parametric CAD loop verified from the agent's side | staged only — must not replace the live `qwen3.8-flash-next` lane until explicitly approved | [Runbook](runbooks/qwen3.8-27b-nvfp4-3d-workbench.md) · [Recipe](recipes/qwen3.8-27b-nvfp4-3d-workbench.yaml) |
-
----
-
+| **DeepSeek variants** | | | |
+| [`deepseek-v41-1214-uncensored-tp2.yaml`](recipes/deepseek-v41-1214-uncensored-tp2.yaml) | DeepSeek | 2026-12-17 | [`deepseek-v41-1214-uncensored-tp2.md`](runbooks/deepseek-v41-1214-uncensored-tp2.md) |
+| [`deepseek-v41-1214-vanilla-tp2.yaml`](recipes/deepseek-v41-1214-vanilla-tp2.yaml) | DeepSeek | 2026-12-17 | [`deepseek-v41-1214-vanilla-tp2.md`](runbooks/deepseek-v41-1214-vanilla-tp2.md) |
+| [`deepseek-v4-flash-0731-ds4.yaml`](recipes/deepseek-v4-flash-0731-ds4.yaml) | DeepSeek | 2026-10-27 | — |
+| [`deepseek-v4-flash-0731.yaml`](recipes/deepseek-v4-flash-0731.yaml) | DeepSeek | 2026-10-27 | — |
+| [`deepseek-v4-flash-vision-exp-ds4-experimental.yaml`](recipes/deepseek-v4-flash-vision-exp-ds4-experimental.yaml) | DeepSeek | 2026-10-27 | [`deepseek-v4-flash-vision-exp-ds4-experimental.md`](runbooks/deepseek-v4-flash-vision-exp-ds4-experimental.md) |
+| [`deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) | DeepSeek | 2026-10-27 | [`deepseek-v41-1017-ablit-tp2.md`](runbooks/deepseek-v41-1017-ablit-tp2.md) |
+| [`deepseek-v41-1017-exl3-tp2.yaml`](recipes/deepseek-v41-1017-exl3-tp2.yaml) | DeepSeek | 2026-10-27 | [`deepseek-v41-1017-exl3-tp2.md`](runbooks/deepseek-v41-1017-exl3-tp2.md) |
+| **Qwen variants** | | | |
+| [`qwen38-flash-next-mtp3-draftvocab47k.yaml`](recipes/qwen38-flash-next-mtp3-draftvocab47k.yaml) | Qwen | 2026-12-17 | [`qwen38-flash-next-mtp3-draftvocab47k.md`](runbooks/qwen38-flash-next-mtp3-draftvocab47k.md) |
+| [`qwen38-flash-next-tensorfold.yaml`](recipes/qwen38-flash-next-tensorfold.yaml) | Qwen | 2026-12-17 | [`qwen38-flash-next-tensorfold.md`](runbooks/qwen38-flash-next-tensorfold.md) |
+| [`laguna-s-2.1.yaml`](recipes/laguna-s-2.1.yaml) | Qwen | 2026-10-27 | [`laguna-s-2.1.md`](runbooks/laguna-s-2.1.md) |
+| [`qwen-122b.yaml`](recipes/qwen-122b.yaml) | Qwen | 2026-10-27 | [`qwen-122b.md`](runbooks/qwen-122b.md) |
+| [`qwen-35b.yaml`](recipes/qwen-35b.yaml) | Qwen | 2026-10-27 | [`qwen-35b.md`](runbooks/qwen-35b.md) |
+| [`qwen-38-27b-fp8-dspark-sglang.yaml`](recipes/qwen-38-27b-fp8-dspark-sglang.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen-38-27b-fp8-dspark.yaml`](recipes/qwen-38-27b-fp8-dspark.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen-38-27b-fp8-eugr-leader.yaml`](recipes/qwen-38-27b-fp8-eugr-leader.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen-38-27b-nvfp4-dspark.yaml`](recipes/qwen-38-27b-nvfp4-dspark.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen-38-27b-nvfp4-eagle-sglang.yaml`](recipes/qwen-38-27b-nvfp4-eagle-sglang.yaml) | Qwen | 2026-10-27 | [`qwen-38-27b-nvfp4-eagle-sglang.md`](runbooks/qwen-38-27b-nvfp4-eagle-sglang.md) |
+| [`qwen-38-27b-nvfp4-sglang.yaml`](recipes/qwen-38-27b-nvfp4-sglang.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen-38-27b.yaml`](recipes/qwen-38-27b.yaml) | Qwen | 2026-10-27 | [`qwen-38-27b.md`](runbooks/qwen-38-27b.md) |
+| [`qwen3.8-27b-exl3-native-mtp-experimental.yaml`](recipes/qwen3.8-27b-exl3-native-mtp-experimental.yaml) | Qwen | 2026-10-27 | [`qwen3.8-27b-exl3-native-mtp-experimental.md`](runbooks/qwen3.8-27b-exl3-native-mtp-experimental.md) |
+| [`qwen3.8-27b-nvfp4-3d-workbench.yaml`](recipes/qwen3.8-27b-nvfp4-3d-workbench.yaml) | Qwen | 2026-10-27 | [`qwen3.8-27b-nvfp4-3d-workbench.md`](runbooks/qwen3.8-27b-nvfp4-3d-workbench.md) |
+| [`qwen3.8-flash-next-image.yaml`](recipes/qwen3.8-flash-next-image.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen3.8-flash-next-llamacpp.yaml`](recipes/qwen3.8-flash-next-llamacpp.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen3.8-flash-next-mia-nvfp4-220k.yaml`](recipes/qwen3.8-flash-next-mia-nvfp4-220k.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen3.8-flash-next-nvfp4.yaml`](recipes/qwen3.8-flash-next-nvfp4.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen3.8-flash-next-q3-2lane.yaml`](recipes/qwen3.8-flash-next-q3-2lane.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen3.8-flash-next-q3-3lane.yaml`](recipes/qwen3.8-flash-next-q3-3lane.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen3.8-flash-next-vllm-nvfp4.yaml`](recipes/qwen3.8-flash-next-vllm-nvfp4.yaml) | Qwen | 2026-10-27 | — |
+| [`qwen38-flash-next-ds4.yaml`](recipes/qwen38-flash-next-ds4.yaml) | Qwen | 2026-10-27 | [`qwen38-flash-next-ds4.md`](runbooks/qwen38-flash-next-ds4.md) |
+| [`qwen38-flash-next-exl3-native.yaml`](recipes/qwen38-flash-next-exl3-native.yaml) | Qwen | 2026-10-27 | [`qwen38-flash-next-exl3-native.md`](runbooks/qwen38-flash-next-exl3-native.md) |
+| **GLM variants** | | | |
+| [`glm-5.3-flash-exl3-k2.yaml`](recipes/glm-5.3-flash-exl3-k2.yaml) | GLM | 2026-10-27 | [`glm-5.3-flash-exl3-k2.md`](runbooks/glm-5.3-flash-exl3-k2.md) |
+| [`glm-5.3-flash-q2-mtp-text-experimental.yaml`](recipes/glm-5.3-flash-q2-mtp-text-experimental.yaml) | GLM | 2026-10-27 | [`glm-5.3-flash-q2-mtp-text-experimental.md`](runbooks/glm-5.3-flash-q2-mtp-text-experimental.md) |
+| [`glm53-b12x-fallback.yaml`](recipes/glm53-b12x-fallback.yaml) | GLM | 2026-10-22 | — |
+| [`glm53-flare.yaml`](recipes/glm53-flare.yaml) | GLM | 2026-10-22 | — |
+| **Ling variants** | | | |
+| [`ling30-flash-sante-fp4-tp1.yaml`](recipes/ling30-flash-sante-fp4-tp1.yaml) | Ling | 2026-12-17 | [`ling30-flash-sante-fp4-tp1.md`](runbooks/ling30-flash-sante-fp4-tp1.md) |
+| [`lingsante31-airvl-mxfp4-sglang.yaml`](recipes/lingsante31-airvl-mxfp4-sglang.yaml) | Ling | 2026-12-17 | — |
+| [`ling-3.0-flash-int4.yaml`](recipes/ling-3.0-flash-int4.yaml) | Ling | 2026-10-27 | [`ling-3.0-flash-int4.md`](runbooks/ling-3.0-flash-int4.md) |
+| [`ling-3.0-flash-sglang-dspark.yaml`](recipes/ling-3.0-flash-sglang-dspark.yaml) | Ling | 2026-10-27 | — |
+| [`ling-3.0-flash-vllm.yaml`](recipes/ling-3.0-flash-vllm.yaml) | Ling | 2026-10-27 | — |
+| [`ling30-flash-sante-fp4-arena.yaml`](recipes/ling30-flash-sante-fp4-arena.yaml) | Ling | 2026-10-27 | — |
+| [`ling30-flash-sante-fp8-tp2.yaml`](recipes/ling30-flash-sante-fp8-tp2.yaml) | Ling | 2026-10-27 | — |
+| **Nemotron variants** | | | |
+| [`nemotron-3.5-lightning-30b-a3b-nvfp4.yaml`](recipes/nemotron-3.5-lightning-30b-a3b-nvfp4.yaml) | Nemotron | 2026-12-17 | [`nemotron-3.5-lightning-30b-a3b-nvfp4.md`](runbooks/nemotron-3.5-lightning-30b-a3b-nvfp4.md) |
+| [`nemotron-3.5-bolt-74b-a9b-24gb.yaml`](recipes/nemotron-3.5-bolt-74b-a9b-24gb.yaml) | Nemotron | 2026-10-27 | — |
+| [`nemotron-3.5-super-vl-nvfp4.yaml`](recipes/nemotron-3.5-super-vl-nvfp4.yaml) | Nemotron | 2026-10-27 | — |
+| [`nemotron-super-120b-nvfp4.yaml`](recipes/nemotron-super-120b-nvfp4.yaml) | Nemotron | 2026-10-27 | [`nemotron-super-120b-nvfp4.md`](runbooks/nemotron-super-120b-nvfp4.md) |
+| **MedGemma variants** | | | |
+| [`medgemma-27b-medicomp.yaml`](recipes/medgemma-27b-medicomp.yaml) | MedGemma | 2026-10-27 | [`medgemma-27b-medicomp.md`](runbooks/medgemma-27b-medicomp.md) |
+| [`medgemma-27b.yaml`](recipes/medgemma-27b.yaml) | MedGemma | 2026-10-27 | [`medgemma-27b.md`](runbooks/medgemma-27b.md) |
+| **Other variants** | | | |
+| [`kolibri1-vllm-plugin.yaml`](recipes/kolibri1-vllm-plugin.yaml) | Other | 2026-12-17 | — |
+| [`muse-glimmer-30b.yaml`](recipes/muse-glimmer-30b.yaml) | Other | 2026-12-17 | [`muse-glimmer-30b.md`](runbooks/muse-glimmer-30b.md) |
+| [`sage-a15.yaml`](recipes/sage-a15.yaml) | Other | 2026-12-17 | [`sage-a15.md`](runbooks/sage-a15.md) |
+| [`hy4-flash-exl3-dfly-adaptive-spec.yaml`](recipes/hy4-flash-exl3-dfly-adaptive-spec.yaml) | Other | 2026-11-22 | [`hy4-flash-exl3-dfly-adaptive-spec.md`](runbooks/hy4-flash-exl3-dfly-adaptive-spec.md) |
+| [`hy4-flash-exl3-tensorfold-cuda-port.yaml`](recipes/hy4-flash-exl3-tensorfold-cuda-port.yaml) | Other | 2026-11-21 | [`hy4-flash-exl3-tensorfold-cuda-port.md`](runbooks/hy4-flash-exl3-tensorfold-cuda-port.md) |
+| [`hy4-flash-exl3-vllm-tp1.yaml`](recipes/hy4-flash-exl3-vllm-tp1.yaml) | Other | 2026-11-21 | [`hy4-flash-exl3-vllm-tp1.md`](runbooks/hy4-flash-exl3-vllm-tp1.md) |
+| [`muse-spark-816b-1.8bpw-tp2.yaml`](recipes/muse-spark-816b-1.8bpw-tp2.yaml) | Other | 2026-10-30 | — |
+| [`ornith-1.5-122b-exl3-eaq-mtp-k1.yaml`](recipes/ornith-1.5-122b-exl3-eaq-mtp-k1.yaml) | Other | 2026-10-27 | — |
+| [`ornith-1.5-122b-exl3-eaq-tp1.yaml`](recipes/ornith-1.5-122b-exl3-eaq-tp1.yaml) | Other | 2026-10-27 | — |
+| [`puzzle-75b.yaml`](recipes/puzzle-75b.yaml) | Other | 2026-10-27 | [`puzzle-75b.md`](runbooks/puzzle-75b.md) |
+| [`muse-spark-open-816b-exl3-tp2.yaml`](recipes/muse-spark-open-816b-exl3-tp2.yaml) | Other | 2026-10-26 | — |
 ## Benchmark interpretation
 
 A benchmark row without its setup is a story, not evidence. Each published number should state:
