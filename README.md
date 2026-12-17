@@ -158,79 +158,75 @@ See [SPARKRUN-REFERENCE.md](SPARKRUN-REFERENCE.md) for the CLI reference and [be
 
 ## Recipe catalog
 
-Every tracked recipe, grouped by provider family and ordered newest-first. Each links its
-runbook when one exists — read it before firing anything.
-Retired lanes are kept here, marked `retired`, with their last-verified state preserved in git history. The 1214 in-pack loader route descends from the retired 1017 uncensoring work: The 1214 packs carry this loader work forward: the .
+One row per tracked recipe — provider first, newest first, retired lanes at the end of their family.
 
-| Recipe | Provider | Last updated | Runbook |
+| Provider | Model, date | Runbook | Recipe |
 |---|---|---|---|
-| **DeepSeek variants** | | | |
-| [`deepseek-v41-1214-uncensored-tp2.yaml`](recipes/deepseek-v41-1214-uncensored-tp2.yaml) | DeepSeek | 2026-12-17 | [`deepseek-v41-1214-uncensored-tp2.md`](runbooks/deepseek-v41-1214-uncensored-tp2.md) |
-| [`deepseek-v41-1214-vanilla-tp2.yaml`](recipes/deepseek-v41-1214-vanilla-tp2.yaml) | DeepSeek | 2026-12-17 | [`deepseek-v41-1214-vanilla-tp2.md`](runbooks/deepseek-v41-1214-vanilla-tp2.md) |
-| [`deepseek-v41-1017-exl3-tp2.yaml`](recipes/deepseek-v41-1017-exl3-tp2.yaml) | DeepSeek | retired 2026-12-17 | [`dsv41-1017-exl3-tp2 runbook`](runbooks/deepseek-v41-1017-exl3-tp2.md) · image [`dsv41-1017-exl3-2x-dgx-sparks:v2`](https://github.com/styles01/deepseek-v41-1017-exl3-2x-dgx-sparks) · was recommendation #1
-| [`deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) | DeepSeek | retired 2026-12-17 | [`runbook`](runbooks/deepseek-v41-1017-ablit-tp2.md) · loader delta [`docker/ablit-bf16-loader/`](docker/ablit-bf16-loader/README.md) (in-pack bf16 route ancestor) · was recommendation #2
-| [`deepseek-v4-flash-0731-ds4.yaml`](recipes/deepseek-v4-flash-0731-ds4.yaml) | DeepSeek | 2026-10-27 | — |
-| [`deepseek-v4-flash-0731.yaml`](recipes/deepseek-v4-flash-0731.yaml) | DeepSeek | 2026-10-27 | — |
-| [`deepseek-v4-flash-vision-exp-ds4-experimental.yaml`](recipes/deepseek-v4-flash-vision-exp-ds4-experimental.yaml) | DeepSeek | 2026-10-27 | [`deepseek-v4-flash-vision-exp-ds4-experimental.md`](runbooks/deepseek-v4-flash-vision-exp-ds4-experimental.md) |
-| [`deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) | DeepSeek | 2026-10-27 | [`deepseek-v41-1017-ablit-tp2.md`](runbooks/deepseek-v41-1017-ablit-tp2.md) |
-| [`deepseek-v41-1017-exl3-tp2.yaml`](recipes/deepseek-v41-1017-exl3-tp2.yaml) | DeepSeek | 2026-10-27 | [`deepseek-v41-1017-exl3-tp2.md`](runbooks/deepseek-v41-1017-exl3-tp2.md) |
-| **Qwen variants** | | | |
-| [`qwen38-flash-next-mtp3-draftvocab47k.yaml`](recipes/qwen38-flash-next-mtp3-draftvocab47k.yaml) | Qwen | 2026-12-17 | [`qwen38-flash-next-mtp3-draftvocab47k.md`](runbooks/qwen38-flash-next-mtp3-draftvocab47k.md) |
-| [`qwen38-flash-next-tensorfold.yaml`](recipes/qwen38-flash-next-tensorfold.yaml) | Qwen | 2026-12-17 | [`qwen38-flash-next-tensorfold.md`](runbooks/qwen38-flash-next-tensorfold.md) |
-| [`laguna-s-2.1.yaml`](recipes/laguna-s-2.1.yaml) | Qwen | 2026-10-27 | [`laguna-s-2.1.md`](runbooks/laguna-s-2.1.md) |
-| [`qwen-122b.yaml`](recipes/qwen-122b.yaml) | Qwen | 2026-10-27 | [`qwen-122b.md`](runbooks/qwen-122b.md) |
-| [`qwen-35b.yaml`](recipes/qwen-35b.yaml) | Qwen | 2026-10-27 | [`qwen-35b.md`](runbooks/qwen-35b.md) |
-| [`qwen-38-27b-fp8-dspark-sglang.yaml`](recipes/qwen-38-27b-fp8-dspark-sglang.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen-38-27b-fp8-dspark.yaml`](recipes/qwen-38-27b-fp8-dspark.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen-38-27b-fp8-eugr-leader.yaml`](recipes/qwen-38-27b-fp8-eugr-leader.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen-38-27b-nvfp4-dspark.yaml`](recipes/qwen-38-27b-nvfp4-dspark.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen-38-27b-nvfp4-eagle-sglang.yaml`](recipes/qwen-38-27b-nvfp4-eagle-sglang.yaml) | Qwen | 2026-10-27 | [`qwen-38-27b-nvfp4-eagle-sglang.md`](runbooks/qwen-38-27b-nvfp4-eagle-sglang.md) |
-| [`qwen-38-27b-nvfp4-sglang.yaml`](recipes/qwen-38-27b-nvfp4-sglang.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen-38-27b.yaml`](recipes/qwen-38-27b.yaml) | Qwen | 2026-10-27 | [`qwen-38-27b.md`](runbooks/qwen-38-27b.md) |
-| [`qwen3.8-27b-exl3-native-mtp-experimental.yaml`](recipes/qwen3.8-27b-exl3-native-mtp-experimental.yaml) | Qwen | 2026-10-27 | [`qwen3.8-27b-exl3-native-mtp-experimental.md`](runbooks/qwen3.8-27b-exl3-native-mtp-experimental.md) |
-| [`qwen3.8-27b-nvfp4-3d-workbench.yaml`](recipes/qwen3.8-27b-nvfp4-3d-workbench.yaml) | Qwen | 2026-10-27 | [`qwen3.8-27b-nvfp4-3d-workbench.md`](runbooks/qwen3.8-27b-nvfp4-3d-workbench.md) |
-| [`qwen3.8-flash-next-image.yaml`](recipes/qwen3.8-flash-next-image.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen3.8-flash-next-llamacpp.yaml`](recipes/qwen3.8-flash-next-llamacpp.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen3.8-flash-next-mia-nvfp4-220k.yaml`](recipes/qwen3.8-flash-next-mia-nvfp4-220k.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen3.8-flash-next-nvfp4.yaml`](recipes/qwen3.8-flash-next-nvfp4.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen3.8-flash-next-q3-2lane.yaml`](recipes/qwen3.8-flash-next-q3-2lane.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen3.8-flash-next-q3-3lane.yaml`](recipes/qwen3.8-flash-next-q3-3lane.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen3.8-flash-next-vllm-nvfp4.yaml`](recipes/qwen3.8-flash-next-vllm-nvfp4.yaml) | Qwen | 2026-10-27 | — |
-| [`qwen38-flash-next-ds4.yaml`](recipes/qwen38-flash-next-ds4.yaml) | Qwen | 2026-10-27 | [`qwen38-flash-next-ds4.md`](runbooks/qwen38-flash-next-ds4.md) |
-| [`qwen38-flash-next-exl3-native.yaml`](recipes/qwen38-flash-next-exl3-native.yaml) | Qwen | 2026-10-27 | [`qwen38-flash-next-exl3-native.md`](runbooks/qwen38-flash-next-exl3-native.md) |
-| **GLM variants** | | | |
-| [`glm-5.3-flash-exl3-k2.yaml`](recipes/glm-5.3-flash-exl3-k2.yaml) | GLM | 2026-10-27 | [`glm-5.3-flash-exl3-k2.md`](runbooks/glm-5.3-flash-exl3-k2.md) |
-| [`glm-5.3-flash-q2-mtp-text-experimental.yaml`](recipes/glm-5.3-flash-q2-mtp-text-experimental.yaml) | GLM | 2026-10-27 | [`glm-5.3-flash-q2-mtp-text-experimental.md`](runbooks/glm-5.3-flash-q2-mtp-text-experimental.md) |
-| [`glm53-b12x-fallback.yaml`](recipes/glm53-b12x-fallback.yaml) | GLM | 2026-10-22 | — |
-| [`glm53-flare.yaml`](recipes/glm53-flare.yaml) | GLM | 2026-10-22 | — |
-| **Ling variants** | | | |
-| [`ling30-flash-sante-fp4-tp1.yaml`](recipes/ling30-flash-sante-fp4-tp1.yaml) | Ling | 2026-12-17 | [`ling30-flash-sante-fp4-tp1.md`](runbooks/ling30-flash-sante-fp4-tp1.md) |
-| [`lingsante31-airvl-mxfp4-sglang.yaml`](recipes/lingsante31-airvl-mxfp4-sglang.yaml) | Ling | 2026-12-17 | — |
-| [`ling-3.0-flash-int4.yaml`](recipes/ling-3.0-flash-int4.yaml) | Ling | 2026-10-27 | [`ling-3.0-flash-int4.md`](runbooks/ling-3.0-flash-int4.md) |
-| [`ling-3.0-flash-sglang-dspark.yaml`](recipes/ling-3.0-flash-sglang-dspark.yaml) | Ling | 2026-10-27 | — |
-| [`ling-3.0-flash-vllm.yaml`](recipes/ling-3.0-flash-vllm.yaml) | Ling | 2026-10-27 | — |
-| [`ling30-flash-sante-fp4-arena.yaml`](recipes/ling30-flash-sante-fp4-arena.yaml) | Ling | 2026-10-27 | — |
-| [`ling30-flash-sante-fp8-tp2.yaml`](recipes/ling30-flash-sante-fp8-tp2.yaml) | Ling | 2026-10-27 | — |
-| **Nemotron variants** | | | |
-| [`nemotron-3.5-lightning-30b-a3b-nvfp4.yaml`](recipes/nemotron-3.5-lightning-30b-a3b-nvfp4.yaml) | Nemotron | 2026-12-17 | [`nemotron-3.5-lightning-30b-a3b-nvfp4.md`](runbooks/nemotron-3.5-lightning-30b-a3b-nvfp4.md) |
-| [`nemotron-3.5-bolt-74b-a9b-24gb.yaml`](recipes/nemotron-3.5-bolt-74b-a9b-24gb.yaml) | Nemotron | 2026-10-27 | — |
-| [`nemotron-3.5-super-vl-nvfp4.yaml`](recipes/nemotron-3.5-super-vl-nvfp4.yaml) | Nemotron | 2026-10-27 | — |
-| [`nemotron-super-120b-nvfp4.yaml`](recipes/nemotron-super-120b-nvfp4.yaml) | Nemotron | 2026-10-27 | [`nemotron-super-120b-nvfp4.md`](runbooks/nemotron-super-120b-nvfp4.md) |
-| **MedGemma variants** | | | |
-| [`medgemma-27b-medicomp.yaml`](recipes/medgemma-27b-medicomp.yaml) | MedGemma | 2026-10-27 | [`medgemma-27b-medicomp.md`](runbooks/medgemma-27b-medicomp.md) |
-| [`medgemma-27b.yaml`](recipes/medgemma-27b.yaml) | MedGemma | 2026-10-27 | [`medgemma-27b.md`](runbooks/medgemma-27b.md) |
-| **Other variants** | | | |
-| [`kolibri1-vllm-plugin.yaml`](recipes/kolibri1-vllm-plugin.yaml) | Other | 2026-12-17 | — |
-| [`muse-glimmer-30b.yaml`](recipes/muse-glimmer-30b.yaml) | Other | 2026-12-17 | [`muse-glimmer-30b.md`](runbooks/muse-glimmer-30b.md) |
-| [`sage-a15.yaml`](recipes/sage-a15.yaml) | Other | 2026-12-17 | [`sage-a15.md`](runbooks/sage-a15.md) |
-| [`hy4-flash-exl3-dfly-adaptive-spec.yaml`](recipes/hy4-flash-exl3-dfly-adaptive-spec.yaml) | Other | 2026-11-22 | [`hy4-flash-exl3-dfly-adaptive-spec.md`](runbooks/hy4-flash-exl3-dfly-adaptive-spec.md) |
-| [`hy4-flash-exl3-tensorfold-cuda-port.yaml`](recipes/hy4-flash-exl3-tensorfold-cuda-port.yaml) | Other | 2026-11-21 | [`hy4-flash-exl3-tensorfold-cuda-port.md`](runbooks/hy4-flash-exl3-tensorfold-cuda-port.md) |
-| [`hy4-flash-exl3-vllm-tp1.yaml`](recipes/hy4-flash-exl3-vllm-tp1.yaml) | Other | 2026-11-21 | [`hy4-flash-exl3-vllm-tp1.md`](runbooks/hy4-flash-exl3-vllm-tp1.md) |
-| [`muse-spark-816b-1.8bpw-tp2.yaml`](recipes/muse-spark-816b-1.8bpw-tp2.yaml) | Other | 2026-10-30 | — |
-| [`ornith-1.5-122b-exl3-eaq-mtp-k1.yaml`](recipes/ornith-1.5-122b-exl3-eaq-mtp-k1.yaml) | Other | 2026-10-27 | — |
-| [`ornith-1.5-122b-exl3-eaq-tp1.yaml`](recipes/ornith-1.5-122b-exl3-eaq-tp1.yaml) | Other | 2026-10-27 | — |
-| [`puzzle-75b.yaml`](recipes/puzzle-75b.yaml) | Other | 2026-10-27 | [`puzzle-75b.md`](runbooks/puzzle-75b.md) |
-| [`muse-spark-open-816b-exl3-tp2.yaml`](recipes/muse-spark-open-816b-exl3-tp2.yaml) | Other | 2026-10-26 | — |
+| **DeepSeek** · **7 recipes** | | | |
+| DeepSeek | DeepSeek-V4.1-Flash-1214 · uncensored TP2 · 2026-12-17 | [`deepseek-v41-1214-uncensored-tp2.md`](runbooks/deepseek-v41-1214-uncensored-tp2.md) | [`deepseek-v41-1214-uncensored-tp2.yaml`](recipes/deepseek-v41-1214-uncensored-tp2.yaml) |
+| DeepSeek | DeepSeek-V4.1-Flash-1214 · vanilla TP2 · 2026-12-17 | [`deepseek-v41-1214-vanilla-tp2.md`](runbooks/deepseek-v41-1214-vanilla-tp2.md) | [`deepseek-v41-1214-vanilla-tp2.yaml`](recipes/deepseek-v41-1214-vanilla-tp2.yaml) |
+| DeepSeek | DeepSeek-V4-Flash 0731 · ds4 CUDA · 2026-10-27 | — | [`deepseek-v4-flash-0731-ds4.yaml`](recipes/deepseek-v4-flash-0731-ds4.yaml) |
+| DeepSeek | DeepSeek-V4-Flash 0731 · 2026-10-27 | — | [`deepseek-v4-flash-0731.yaml`](recipes/deepseek-v4-flash-0731.yaml) |
+| DeepSeek | DeepSeek-V4-Flash · vision-exp (experimental) · 2026-10-27 | [`deepseek-v4-flash-vision-exp-ds4-experimental.md`](runbooks/deepseek-v4-flash-vision-exp-ds4-experimental.md) | [`deepseek-v4-flash-vision-exp-ds4-experimental.yaml`](recipes/deepseek-v4-flash-vision-exp-ds4-experimental.yaml) |
+| DeepSeek | DeepSeek-V4.1-Flash-1017 · uncensoring twin · retired 2026-12-17 | [`deepseek-v41-1017-ablit-tp2.md`](runbooks/deepseek-v41-1017-ablit-tp2.md) | [`deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) |
+| DeepSeek | DeepSeek-V4.1-Flash-1017 · EXL3 TP2 · retired 2026-12-17 | [`deepseek-v41-1017-exl3-tp2.md`](runbooks/deepseek-v41-1017-exl3-tp2.md) | [`deepseek-v41-1017-exl3-tp2.yaml`](recipes/deepseek-v41-1017-exl3-tp2.yaml) |
+| **Qwen** · **22 recipes** | | | |
+| Qwen | `qwen38-flash-next-mtp3-draftvocab47k.yaml` · 2026-12-17 | [`qwen38-flash-next-mtp3-draftvocab47k.md`](runbooks/qwen38-flash-next-mtp3-draftvocab47k.md) | [`qwen38-flash-next-mtp3-draftvocab47k.yaml`](recipes/qwen38-flash-next-mtp3-draftvocab47k.yaml) |
+| Qwen | `qwen38-flash-next-tensorfold.yaml` · 2026-12-17 | [`qwen38-flash-next-tensorfold.md`](runbooks/qwen38-flash-next-tensorfold.md) | [`qwen38-flash-next-tensorfold.yaml`](recipes/qwen38-flash-next-tensorfold.yaml) |
+| Qwen | `qwen-122b.yaml` · 2026-10-27 | [`qwen-122b.md`](runbooks/qwen-122b.md) | [`qwen-122b.yaml`](recipes/qwen-122b.yaml) |
+| Qwen | `qwen-35b.yaml` · 2026-10-27 | [`qwen-35b.md`](runbooks/qwen-35b.md) | [`qwen-35b.yaml`](recipes/qwen-35b.yaml) |
+| Qwen | `qwen-38-27b-fp8-dspark-sglang.yaml` · 2026-10-27 | — | [`qwen-38-27b-fp8-dspark-sglang.yaml`](recipes/qwen-38-27b-fp8-dspark-sglang.yaml) |
+| Qwen | `qwen-38-27b-fp8-dspark.yaml` · 2026-10-27 | — | [`qwen-38-27b-fp8-dspark.yaml`](recipes/qwen-38-27b-fp8-dspark.yaml) |
+| Qwen | `qwen-38-27b-fp8-eugr-leader.yaml` · 2026-10-27 | — | [`qwen-38-27b-fp8-eugr-leader.yaml`](recipes/qwen-38-27b-fp8-eugr-leader.yaml) |
+| Qwen | `qwen-38-27b-nvfp4-dspark.yaml` · 2026-10-27 | — | [`qwen-38-27b-nvfp4-dspark.yaml`](recipes/qwen-38-27b-nvfp4-dspark.yaml) |
+| Qwen | `qwen-38-27b-nvfp4-eagle-sglang.yaml` · 2026-10-27 | [`qwen-38-27b-nvfp4-eagle-sglang.md`](runbooks/qwen-38-27b-nvfp4-eagle-sglang.md) | [`qwen-38-27b-nvfp4-eagle-sglang.yaml`](recipes/qwen-38-27b-nvfp4-eagle-sglang.yaml) |
+| Qwen | `qwen-38-27b-nvfp4-sglang.yaml` · 2026-10-27 | — | [`qwen-38-27b-nvfp4-sglang.yaml`](recipes/qwen-38-27b-nvfp4-sglang.yaml) |
+| Qwen | `qwen-38-27b.yaml` · 2026-10-27 | [`qwen-38-27b.md`](runbooks/qwen-38-27b.md) | [`qwen-38-27b.yaml`](recipes/qwen-38-27b.yaml) |
+| Qwen | `qwen3.8-27b-exl3-native-mtp-experimental.yaml` · 2026-10-27 | [`qwen3.8-27b-exl3-native-mtp-experimental.md`](runbooks/qwen3.8-27b-exl3-native-mtp-experimental.md) | [`qwen3.8-27b-exl3-native-mtp-experimental.yaml`](recipes/qwen3.8-27b-exl3-native-mtp-experimental.yaml) |
+| Qwen | `qwen3.8-27b-nvfp4-3d-workbench.yaml` · 2026-10-27 | [`qwen3.8-27b-nvfp4-3d-workbench.md`](runbooks/qwen3.8-27b-nvfp4-3d-workbench.md) | [`qwen3.8-27b-nvfp4-3d-workbench.yaml`](recipes/qwen3.8-27b-nvfp4-3d-workbench.yaml) |
+| Qwen | `qwen3.8-flash-next-image.yaml` · 2026-10-27 | — | [`qwen3.8-flash-next-image.yaml`](recipes/qwen3.8-flash-next-image.yaml) |
+| Qwen | `qwen3.8-flash-next-llamacpp.yaml` · 2026-10-27 | — | [`qwen3.8-flash-next-llamacpp.yaml`](recipes/qwen3.8-flash-next-llamacpp.yaml) |
+| Qwen | `qwen3.8-flash-next-mia-nvfp4-220k.yaml` · 2026-10-27 | — | [`qwen3.8-flash-next-mia-nvfp4-220k.yaml`](recipes/qwen3.8-flash-next-mia-nvfp4-220k.yaml) |
+| Qwen | `qwen3.8-flash-next-nvfp4.yaml` · 2026-10-27 | — | [`qwen3.8-flash-next-nvfp4.yaml`](recipes/qwen3.8-flash-next-nvfp4.yaml) |
+| Qwen | `qwen3.8-flash-next-q3-2lane.yaml` · 2026-10-27 | — | [`qwen3.8-flash-next-q3-2lane.yaml`](recipes/qwen3.8-flash-next-q3-2lane.yaml) |
+| Qwen | `qwen3.8-flash-next-q3-3lane.yaml` · 2026-10-27 | — | [`qwen3.8-flash-next-q3-3lane.yaml`](recipes/qwen3.8-flash-next-q3-3lane.yaml) |
+| Qwen | `qwen3.8-flash-next-vllm-nvfp4.yaml` · 2026-10-27 | — | [`qwen3.8-flash-next-vllm-nvfp4.yaml`](recipes/qwen3.8-flash-next-vllm-nvfp4.yaml) |
+| Qwen | `qwen38-flash-next-ds4.yaml` · 2026-10-27 | [`qwen38-flash-next-ds4.md`](runbooks/qwen38-flash-next-ds4.md) | [`qwen38-flash-next-ds4.yaml`](recipes/qwen38-flash-next-ds4.yaml) |
+| Qwen | `qwen38-flash-next-exl3-native.yaml` · 2026-10-27 | [`qwen38-flash-next-exl3-native.md`](runbooks/qwen38-flash-next-exl3-native.md) | [`qwen38-flash-next-exl3-native.yaml`](recipes/qwen38-flash-next-exl3-native.yaml) |
+| **GLM** · **4 recipes** | | | |
+| GLM | GLM-5.3-Flash · EXL3 K2 (one-Spark) · 2026-10-27 | [`glm-5.3-flash-exl3-k2.md`](runbooks/glm-5.3-flash-exl3-k2.md) | [`glm-5.3-flash-exl3-k2.yaml`](recipes/glm-5.3-flash-exl3-k2.yaml) |
+| GLM | GLM-5.3-Flash · Q2 MTP text (experimental) · 2026-10-27 | [`glm-5.3-flash-q2-mtp-text-experimental.md`](runbooks/glm-5.3-flash-q2-mtp-text-experimental.md) | [`glm-5.3-flash-q2-mtp-text-experimental.yaml`](recipes/glm-5.3-flash-q2-mtp-text-experimental.yaml) |
+| GLM | `glm53-b12x-fallback.yaml` · 2026-10-22 | — | [`glm53-b12x-fallback.yaml`](recipes/glm53-b12x-fallback.yaml) |
+| GLM | `glm53-flare.yaml` · 2026-10-22 | — | [`glm53-flare.yaml`](recipes/glm53-flare.yaml) |
+| **Ling** · **7 recipes** | | | |
+| Ling | `ling30-flash-sante-fp4-tp1.yaml` · 2026-12-17 | [`ling30-flash-sante-fp4-tp1.md`](runbooks/ling30-flash-sante-fp4-tp1.md) | [`ling30-flash-sante-fp4-tp1.yaml`](recipes/ling30-flash-sante-fp4-tp1.yaml) |
+| Ling | `lingsante31-airvl-mxfp4-sglang.yaml` · 2026-12-17 | — | [`lingsante31-airvl-mxfp4-sglang.yaml`](recipes/lingsante31-airvl-mxfp4-sglang.yaml) |
+| Ling | `ling-3.0-flash-int4.yaml` · 2026-10-27 | [`ling-3.0-flash-int4.md`](runbooks/ling-3.0-flash-int4.md) | [`ling-3.0-flash-int4.yaml`](recipes/ling-3.0-flash-int4.yaml) |
+| Ling | `ling-3.0-flash-sglang-dspark.yaml` · 2026-10-27 | — | [`ling-3.0-flash-sglang-dspark.yaml`](recipes/ling-3.0-flash-sglang-dspark.yaml) |
+| Ling | `ling-3.0-flash-vllm.yaml` · 2026-10-27 | — | [`ling-3.0-flash-vllm.yaml`](recipes/ling-3.0-flash-vllm.yaml) |
+| Ling | `ling30-flash-sante-fp4-arena.yaml` · 2026-10-27 | — | [`ling30-flash-sante-fp4-arena.yaml`](recipes/ling30-flash-sante-fp4-arena.yaml) |
+| Ling | `ling30-flash-sante-fp8-tp2.yaml` · 2026-10-27 | — | [`ling30-flash-sante-fp8-tp2.yaml`](recipes/ling30-flash-sante-fp8-tp2.yaml) |
+| **Nemotron** · **4 recipes** | | | |
+| Nemotron | `nemotron-3.5-lightning-30b-a3b-nvfp4.yaml` · 2026-12-17 | [`nemotron-3.5-lightning-30b-a3b-nvfp4.md`](runbooks/nemotron-3.5-lightning-30b-a3b-nvfp4.md) | [`nemotron-3.5-lightning-30b-a3b-nvfp4.yaml`](recipes/nemotron-3.5-lightning-30b-a3b-nvfp4.yaml) |
+| Nemotron | `nemotron-3.5-bolt-74b-a9b-24gb.yaml` · 2026-10-27 | — | [`nemotron-3.5-bolt-74b-a9b-24gb.yaml`](recipes/nemotron-3.5-bolt-74b-a9b-24gb.yaml) |
+| Nemotron | `nemotron-3.5-super-vl-nvfp4.yaml` · 2026-10-27 | — | [`nemotron-3.5-super-vl-nvfp4.yaml`](recipes/nemotron-3.5-super-vl-nvfp4.yaml) |
+| Nemotron | `nemotron-super-120b-nvfp4.yaml` · 2026-10-27 | [`nemotron-super-120b-nvfp4.md`](runbooks/nemotron-super-120b-nvfp4.md) | [`nemotron-super-120b-nvfp4.yaml`](recipes/nemotron-super-120b-nvfp4.yaml) |
+| **MedGemma** · **2 recipes** | | | |
+| MedGemma | `medgemma-27b-medicomp.yaml` · 2026-10-27 | [`medgemma-27b-medicomp.md`](runbooks/medgemma-27b-medicomp.md) | [`medgemma-27b-medicomp.yaml`](recipes/medgemma-27b-medicomp.yaml) |
+| MedGemma | `medgemma-27b.yaml` · 2026-10-27 | [`medgemma-27b.md`](runbooks/medgemma-27b.md) | [`medgemma-27b.yaml`](recipes/medgemma-27b.yaml) |
+| **Other** · **12 recipes** | | | |
+| Other | `kolibri1-vllm-plugin.yaml` · 2026-12-17 | — | [`kolibri1-vllm-plugin.yaml`](recipes/kolibri1-vllm-plugin.yaml) |
+| Other | Muse-Glimmer 30B · 2026-12-17 | [`muse-glimmer-30b.md`](runbooks/muse-glimmer-30b.md) | [`muse-glimmer-30b.yaml`](recipes/muse-glimmer-30b.yaml) |
+| Other | Sage A15 · 2026-12-17 | [`sage-a15.md`](runbooks/sage-a15.md) | [`sage-a15.yaml`](recipes/sage-a15.yaml) |
+| Other | Hy4-flash EXL3 · DFly adaptive spec · 2026-11-22 | [`hy4-flash-exl3-dfly-adaptive-spec.md`](runbooks/hy4-flash-exl3-dfly-adaptive-spec.md) | [`hy4-flash-exl3-dfly-adaptive-spec.yaml`](recipes/hy4-flash-exl3-dfly-adaptive-spec.yaml) |
+| Other | Hy4-flash EXL3 · TensorFold CUDA port · 2026-11-21 | [`hy4-flash-exl3-tensorfold-cuda-port.md`](runbooks/hy4-flash-exl3-tensorfold-cuda-port.md) | [`hy4-flash-exl3-tensorfold-cuda-port.yaml`](recipes/hy4-flash-exl3-tensorfold-cuda-port.yaml) |
+| Other | Hy4-flash EXL3 · vLLM TP1 · 2026-11-21 | [`hy4-flash-exl3-vllm-tp1.md`](runbooks/hy4-flash-exl3-vllm-tp1.md) | [`hy4-flash-exl3-vllm-tp1.yaml`](recipes/hy4-flash-exl3-vllm-tp1.yaml) |
+| Other | `muse-spark-816b-1.8bpw-tp2.yaml` · 2026-10-30 | — | [`muse-spark-816b-1.8bpw-tp2.yaml`](recipes/muse-spark-816b-1.8bpw-tp2.yaml) |
+| Other | Laguna S 2.1 · 2026-10-27 | [`laguna-s-2.1.md`](runbooks/laguna-s-2.1.md) | [`laguna-s-2.1.yaml`](recipes/laguna-s-2.1.yaml) |
+| Other | `ornith-1.5-122b-exl3-eaq-mtp-k1.yaml` · 2026-10-27 | — | [`ornith-1.5-122b-exl3-eaq-mtp-k1.yaml`](recipes/ornith-1.5-122b-exl3-eaq-mtp-k1.yaml) |
+| Other | `ornith-1.5-122b-exl3-eaq-tp1.yaml` · 2026-10-27 | — | [`ornith-1.5-122b-exl3-eaq-tp1.yaml`](recipes/ornith-1.5-122b-exl3-eaq-tp1.yaml) |
+| Other | Puzzle 75B · 2026-10-27 | [`puzzle-75b.md`](runbooks/puzzle-75b.md) | [`puzzle-75b.yaml`](recipes/puzzle-75b.yaml) |
+| Other | `muse-spark-open-816b-exl3-tp2.yaml` · 2026-10-26 | — | [`muse-spark-open-816b-exl3-tp2.yaml`](recipes/muse-spark-open-816b-exl3-tp2.yaml) |
 ## Benchmark interpretation
 
 A benchmark row without its setup is a story, not evidence. Each published number should state:
