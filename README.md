@@ -168,7 +168,7 @@ One row per tracked recipe — provider, model + variant, date; newest first per
 | DeepSeek | DeepSeek V4-Flash Flash 0731 DS4 | 2026-10-27 | — | [`deepseek-v4-flash-0731-ds4.yaml`](recipes/deepseek-v4-flash-0731-ds4.yaml) |
 | DeepSeek | DeepSeek V4-Flash Flash 0731 | 2026-10-27 | — | [`deepseek-v4-flash-0731.yaml`](recipes/deepseek-v4-flash-0731.yaml) |
 | DeepSeek | DeepSeek V4-Flash Flash vision exp DS4 experimental | 2026-10-27 | [`deepseek-v4-flash-vision-exp-ds4-experimental.md`](runbooks/deepseek-v4-flash-vision-exp-ds4-experimental.md) | [`deepseek-v4-flash-vision-exp-ds4-experimental.yaml`](recipes/deepseek-v4-flash-vision-exp-ds4-experimental.yaml) |
-| DeepSeek | DeepSeek 4.1 Flash 1017 ablit TP2 — EXL3 2.9 bpw · Uncensored · retired 2026-12-17 | 2026-10-27 | [`deepseek-v41-1017-ablit-tp2.md`](runbooks/deepseek-v41-1017-ablit-tp2.md) | [`deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) |
+| DeepSeek | DeepSeek 4.1 Flash 1017 uncensoring-twin TP2 — EXL3 2.9 bpw · Uncensored · retired 2026-12-17 | 2026-10-27 | [`deepseek-v41-1017-ablit-tp2.md`](runbooks/deepseek-v41-1017-ablit-tp2.md) | [`deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) |
 | DeepSeek | DeepSeek 4.1 Flash 1017 EXL3 TP2 — EXL3 2.9 bpw · retired 2026-12-17 | 2026-10-27 | [`deepseek-v41-1017-exl3-tp2.md`](runbooks/deepseek-v41-1017-exl3-tp2.md) | [`deepseek-v41-1017-exl3-tp2.yaml`](recipes/deepseek-v41-1017-exl3-tp2.yaml) |
 | **Qwen** · **22 recipes** | | | | |
 | Qwen | Qwen3.8 Flash Next mtp3 draftvocab47k | 2026-12-17 | [`qwen38-flash-next-mtp3-draftvocab47k.md`](runbooks/qwen38-flash-next-mtp3-draftvocab47k.md) | [`qwen38-flash-next-mtp3-draftvocab47k.yaml`](recipes/qwen38-flash-next-mtp3-draftvocab47k.yaml) |
