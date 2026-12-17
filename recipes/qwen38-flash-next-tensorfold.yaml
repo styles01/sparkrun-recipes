@@ -1,4 +1,5 @@
 recipe_version: "4"
+runbook: runbooks/qwen38-flash-next-tensorfold.md
 name: qwen38-flash-next-tensorfold
 description: "Qwen3.8-Flash-Next EXL3 3.05bpw on single DGX Spark (GB10) via TensorFold v0.5.0 CUDA runtime — MTP drafting on, 262144 ctx, parallel 5; TF pip-pinned inside public NVCR PyTorch 26.07 container at launch"
 model: turboderp/Qwen3.8-Flash-Next-exl3

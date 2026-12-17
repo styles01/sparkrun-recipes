@@ -1,4 +1,5 @@
 recipe_version: "2"
+runbook: runbooks/qwen38-flash-next-mtp3-draftvocab47k.md
 # KNOWN LIMITATION (GH #5, 2026-09-18): the pinned checkpoint (model_type
 # qwen3_8_flash_next) predates vLLM 0.29's arch purge — stock vLLM >=0.29
 # does NOT recognize the arch (no compatibility alias), and a config rename
