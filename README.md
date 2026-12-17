@@ -130,6 +130,8 @@ Only a passing gate may proceed to a native Arena benchmark.
 
 A one-off `llama-benchy` speed run on its own is not a Spark Arena submission. A native `sparkrun arena benchmark run` is the path that launches, measures, and uploads the result.
 
+**Credits.** The benchmark grid, the SparkRun tooling, and the leaderboard at [spark-arena.com](https://spark-arena.com) are built and run by the [Spark Arena](https://x.com/spark_arena) community (@spark_arena on X). Arena run IDs in this readme (e.g. 1789171536939) resolve on their site — all numbers you see here came through their harness, not our own scoring scripts.
+
 ```bash
 # REQUIRED: validate first. It fails closed on malformed submission metadata.
 ssh {spark-user}@<spark-host> \
