@@ -10,7 +10,7 @@
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-yellow?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white)](https://buymeacoffee.com/aitamedia)
 [![Follow on X](https://img.shields.io/badge/Follow%20%40jaita%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/jaita)
 
-[Production lanes](#the-canonical-lanes) · [Flavors](#the-flavors) · [Start Here](#start-here) · [Arena](#native-spark-arena-benchmarking) · [Recipe Catalog](#recipe-catalog) · [Benchmarks](#benchmark-interpretation) · [Legacy](#legacy-lanes-superseded) · [Contributing](#contributing)
+[Production lanes](#the-canonical-lanes) · [Flavors](#the-flavors) · [Start Here](#start-here) · [Arena](#native-spark-arena-benchmarking) · [Recipe Catalog](#recipe-catalog) · [Benchmarks](#benchmark-interpretation) · [Contributing](#contributing)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 ## The canonical lanes
 
-The six lanes we run in production today, in recommendation order. Each row gives the exact model pack (public Hugging Face link, quantization), the serving topology, and the paired runbook so the lane is reproducible on your own Spark pair. The retired 1017 pair lives in [Legacy lanes](#legacy-lanes-superseded).
+The six lanes we run in production today, in recommendation order. Each row gives the exact model pack (public Hugging Face link, quantization), the serving topology, and the paired runbook so the lane is reproducible on your own Spark pair. The retired 1017 pair lives in the [recipe catalog](#recipe-catalog).
 
 | # | Model (Pack) | Runbook/Recipe | Stats/Notes |
 |---|---|---|---|
@@ -32,7 +32,7 @@ The six lanes we run in production today, in recommendation order. Each row give
 | 5 | **NVIDIA Nemotron-3.5-Super-VL-120B (A12B)** | • [`recipes/nemotron-super-120b-nvfp4.yaml`](recipes/nemotron-super-120b-nvfp4.yaml) · [`runbooks/nemotron-super-120b-nvfp4.md`](runbooks/nemotron-super-120b-nvfp4.md)<br>• NVFP4 recipe: + our EXL3 3.5 bpw community pack (`aitamedia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-EXL3-3.5bpw`, 57.8 GB — listed in TandemLLM Community via PR #63). Runbook: | • First benchmarked in October; longer-run numbers accumulate in the runbook. |
 | 6 | **Ling-3.0-flash-Sante (FP4)** · our own `aitamedia/Ling-3.0-flash-Sante-FP4` (MXFP4 experts + fp8-block dense, 70.4GB, 36 shards) | • [`recipes/ling30-flash-sante-fp4-tp1.yaml`](recipes/ling30-flash-sante-fp4-tp1.yaml) · [`runbooks/ling30-flash-sante-fp4-tp1.md`](runbooks/ling30-flash-sante-fp4-tp1.md)<br>• **TP1 on ONE Spark** — first Sante quant that fits a single box. vLLM **0.32.0** required (its Ling-FP4 hybrid-loader build — our serving image pairs it with the official NVIDIA CUDA-13 aarch64 wheel; torch 2.13.0 unchanged; image details in the [runbook](runbooks/ling30-flash-sante-fp4-tp1.md)). Built with our own quantization tooling into the exact layout of the official inclusionAI/Ling-3.0-flash-fp4 pack (~59 min of CPU time beside serving). Ships generation_config.json — without it, Ling's long thinking traces drift into garbled mixed-language output. Recipe: | • LIVE 2026-10-27: 262K context, tools live (`--tool-call-parser ling3`), trace clean, ~**33 tok/s** single-stream (Marlin-emulated class) vs ~60-68 tok/s on the online-FP8 TP2 sibling — pick by whether you want one box free (FP4) or max single-stream speed (FP8-TP2, `recipes/ling30-flash-sante-fp8-tp2.yaml`). |
 
-Everything else we have ever tested — engine swaps, draft stacks, quant variants, video lanes, the whole long tail — lives under [The flavors](#the-flavors) and the [recipe catalog](#recipe-catalog), including the retired 1017 pair (superseded by the 1214 lanes — see [Legacy lanes](#legacy-lanes-superseded)).
+Everything else we have ever tested — engine swaps, draft stacks, quant variants, video lanes, the whole long tail — lives under [The flavors](#the-flavors) and the [recipe catalog](#recipe-catalog), including the retired 1017 pair (in the [recipe catalog](#recipe-catalog)).
 
 ---
 
@@ -160,12 +160,15 @@ See [SPARKRUN-REFERENCE.md](SPARKRUN-REFERENCE.md) for the CLI reference and [be
 
 Every tracked recipe, grouped by provider family and ordered newest-first. Each links its
 runbook when one exists — read it before firing anything.
+Retired lanes are kept here, marked `retired`, with their last-verified state preserved in git history. The 1214 in-pack loader route descends from the retired 1017 uncensoring work: The 1214 packs carry this loader work forward: the .
 
 | Recipe | Provider | Last updated | Runbook |
 |---|---|---|---|
 | **DeepSeek variants** | | | |
 | [`deepseek-v41-1214-uncensored-tp2.yaml`](recipes/deepseek-v41-1214-uncensored-tp2.yaml) | DeepSeek | 2026-12-17 | [`deepseek-v41-1214-uncensored-tp2.md`](runbooks/deepseek-v41-1214-uncensored-tp2.md) |
 | [`deepseek-v41-1214-vanilla-tp2.yaml`](recipes/deepseek-v41-1214-vanilla-tp2.yaml) | DeepSeek | 2026-12-17 | [`deepseek-v41-1214-vanilla-tp2.md`](runbooks/deepseek-v41-1214-vanilla-tp2.md) |
+| [`deepseek-v41-1017-exl3-tp2.yaml`](recipes/deepseek-v41-1017-exl3-tp2.yaml) | DeepSeek | retired 2026-12-17 | [`dsv41-1017-exl3-tp2 runbook`](runbooks/deepseek-v41-1017-exl3-tp2.md) · image [`dsv41-1017-exl3-2x-dgx-sparks:v2`](https://github.com/styles01/deepseek-v41-1017-exl3-2x-dgx-sparks) · was recommendation #1
+| [`deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) | DeepSeek | retired 2026-12-17 | [`runbook`](runbooks/deepseek-v41-1017-ablit-tp2.md) · loader delta [`docker/ablit-bf16-loader/`](docker/ablit-bf16-loader/README.md) (in-pack bf16 route ancestor) · was recommendation #2
 | [`deepseek-v4-flash-0731-ds4.yaml`](recipes/deepseek-v4-flash-0731-ds4.yaml) | DeepSeek | 2026-10-27 | — |
 | [`deepseek-v4-flash-0731.yaml`](recipes/deepseek-v4-flash-0731.yaml) | DeepSeek | 2026-10-27 | — |
 | [`deepseek-v4-flash-vision-exp-ds4-experimental.yaml`](recipes/deepseek-v4-flash-vision-exp-ds4-experimental.yaml) | DeepSeek | 2026-10-27 | [`deepseek-v4-flash-vision-exp-ds4-experimental.md`](runbooks/deepseek-v4-flash-vision-exp-ds4-experimental.md) |
@@ -266,19 +269,6 @@ sparkrun-recipes/
 ├── runtime/       Custom SparkRun runtime plugins
 └── .sparkrun/     Registry manifest
 ```
-
----
-
-## Legacy lanes (superseded)
-
-> [!WARNING]
-> **Superseded by the 1214 lanes (rows 1-2 above).** Both 1017 lanes were retired to legacy on **2026-12-17**, when DeepSeek-V4.1-Flash-1214 · UNCENSORED was promoted to recommendation #1 with its vanilla reference at #2. Links, dates, and benchmark records are kept below for provenance — re-measure against the 1214 lanes before ever promoting either back.
-
-| # | Model (Pack) | Runbook/Recipe | Stats/Notes |
-|---|---|---|---|
-| L1 | **DeepSeek-V4.1-Flash-1017** · `LibertAIDAI/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw` (EXL3 2.9 bpw) | [`ghcr.io/styles01/dsv41-1017-exl3-2x-dgx-sparks:v2`](https://github.com/styles01/deepseek-v41-1017-exl3-2x-dgx-sparks) · [`recipes/deepseek-v41-1017-exl3-tp2.yaml`](recipes/deepseek-v41-1017-exl3-tp2.yaml) · [`runbooks/deepseek-v41-1017-exl3-tp2.md`](runbooks/deepseek-v41-1017-exl3-tp2.md) | • **Recommendation #1 from Oct 18; retired to legacy 2026-12-17 (superseded by the 1214 lanes).** Our in-house benchmark suite: code **93.8** / prose **52.4** / structured **126.8** tok/s (2-3× Mia-AiLab stock same-box).<br>• Full 28-cell Spark Arena llama-benchy run (Arena run 1792364281474): single-stream decode 47.5-54.1, prefill up to **1,620 tok/s**, ~50 tok/s held at **100K context**, concurrency-10 aggregate ~**17.5K tok/s**, zero errors. |
-| L2 | **DeepSeek-V4.1-Flash-1017 · UNCENSORED (uncensoring twin)** · `dealignai/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw-UNCENSORED` (EXL3 2.9 bpw, 54 plain-bf16 modules) | [`ghcr.io/styles01/dsv41-serve:v52rc`](https://github.com/users/styles01/packages/container/package/dsv41-serve) · [`recipes/deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) · [`runbooks/deepseek-v41-1017-ablit-tp2.md`](runbooks/deepseek-v41-1017-ablit-tp2.md) · [`docker/ablit-bf16-loader/`](docker/ablit-bf16-loader/README.md) | • **Recommendation #2 from Oct 20; retired to legacy 2026-12-17 (superseded by the 1214 UNCENSORED build).** Our in-house benchmark suite: code **87.9** / prose **47.4** / structured **113.1** tok/s (**0.94/0.90/0.89×** the 1017 canonical lane, post-drafter); prefill **~1,508 tok/s @131K**, flat 8K→131K; **2.62 accepted tokens per speculative verification step** vs 2.46 on the 1017 canonical lane.<br>• Quality tax per the pack card: MMLU **−4.2pp** / STEM **−7.6pp** — pick a legacy lane only when its proven 1017 behavior matters more than the newer 1214 uncensored lane. |
-The 1214 packs carry this loader work forward: the `docker/ablit-bf16-loader/` delta from legacy row L2 is the ancestor of the 1214 plain-BF16 route documented on the UNCENSORED HF card and in `runbooks/deepseek-v41-1214-uncensored-tp2.md`.
 
 ---
 
