@@ -1,4 +1,5 @@
 model: inclusionAI/LingSante-3.1-air-VL-MXFP4
+runbook: runbooks/lingsante31-airvl-sglang-mxfp4.md
 runtime: sglang
 min_nodes: 1
 max_nodes: 1

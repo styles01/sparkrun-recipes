@@ -1,4 +1,5 @@
 # Muse-Glimmer-30B on DGX Spark
+> **Recipe contract:** [`recipes/muse-glimmer-30b.yaml`](../recipes/muse-glimmer-30b.yaml)
 
 **Status:** ✅ Production  
 **Created:** August 10, 2026  

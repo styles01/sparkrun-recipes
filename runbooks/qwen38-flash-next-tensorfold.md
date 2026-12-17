@@ -1,4 +1,5 @@
 # Runbook: Qwen3.8 Flash-Next — TensorFold single-Spark recipe (MiaAI Lab) — adoptable ALTERNATIVE
+> **Recipe contract:** [`recipes/qwen38-flash-next-tensorfold.yaml`](../recipes/qwen38-flash-next-tensorfold.yaml)
 
 > **ALTERNATIVE — NOT DEPLOYED. Documentation only.** Nothing on this box was
 > changed to produce this file. The running daily driver is and remains the

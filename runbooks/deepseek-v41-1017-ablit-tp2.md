@@ -1,4 +1,5 @@
 # Runbook: deepseek-v41-1017-ablit-tp2 (the abliterated 1017 lane)
+> **Recipe contract:** [`recipes/deepseek-v41-1017-ablit-tp2.yaml`](../recipes/deepseek-v41-1017-ablit-tp2.yaml)
 
 Production-trial lane on two DGX Spark GB10 (sm_121) nodes since 2026-10-20. This is the
 serving variant of [deepseek-v41-1017-exl3-tp2](../recipes/deepseek-v41-1017-exl3-tp2.yaml):

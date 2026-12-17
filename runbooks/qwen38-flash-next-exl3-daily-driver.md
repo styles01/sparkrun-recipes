@@ -1,4 +1,5 @@
 # Qwen3.8-Flash-Next EXL3 Native — Daily Driver Runbook
+> **Recipe contract:** [`recipes/qwen38-flash-next-exl3-native.yaml`](../recipes/qwen38-flash-next-exl3-native.yaml)
 
 **Status: CURRENT PRODUCTION DAILY DRIVER** (agent traffic on this box) · **Date:** 2026-09-23
 · Supersedes the vLLM MTP3 + Draft Vocab 47K lane as the default lane. That lane remains

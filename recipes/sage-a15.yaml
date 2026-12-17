@@ -1,4 +1,5 @@
 recipe_version: "2"
+runbook: runbooks/sage-a15.md
 name: sage-a15
 description: "Sage-A1.5 35B-A3B agentic MoE VLM (Qwen3.6-based, Apache-2.0) — bf16, single-node GB10, vLLM v26-patched, 262K context"
 model: InternScience/Sage-A1.5

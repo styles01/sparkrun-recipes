@@ -1,4 +1,5 @@
 # Qwen3.8-Flash-Next EXL3 Native — SparkDash Telemetry Audit (control-by-control)
+> **Recipe contract:** [`recipes/qwen38-flash-next-exl3-native.yaml`](../recipes/qwen38-flash-next-exl3-native.yaml)
 
 > **This is the telemetry appendix of the [daily-driver runbook](qwen38-flash-next-exl3-daily-driver.md).**
 > For launch/ops (launcher, env, restart rules) use that runbook; this document covers the

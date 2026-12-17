@@ -56,6 +56,7 @@
 # Ling-3.0-flash-Sante) — pickers need NO reconfig when lanes swap.
 
 recipe_version: "1"
+runbook: runbooks/ling30-flash-sante-fp4-tp1.md
 name: ling30-flash-sante-fp4-tp1
 description: >
   Ling-3.0-flash-Sante as our own Ling-fp4-hybrid pack (MXFP4 experts +

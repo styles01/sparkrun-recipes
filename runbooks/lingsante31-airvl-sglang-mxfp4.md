@@ -1,4 +1,5 @@
 # RUNBOOK: LingSante-3.1-air-VL on one DGX Spark GB10 (SGLang, official MXFP4)
+> **Recipe contract:** [`recipes/lingsante31-airvl-mxfp4-sglang.yaml`](../recipes/lingsante31-airvl-mxfp4-sglang.yaml)
 
 Scope: the estate-verified serving setup for `inclusionAI/LingSante-3.1-air-VL` (124B/5.5B-active
 healthcare VL hybrid, bailing_moe_v3_vl, 256K ctx) on a single GB10 (sm_121), as served on the larryspark

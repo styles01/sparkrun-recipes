@@ -1,4 +1,5 @@
 # Hy4-flash EXL3 3.0-bit — DFly adaptive spec lane (production runbook)
+> **Recipe contract:** [`recipes/hy4-flash-exl3-dfly-adaptive-spec.yaml`](../recipes/hy4-flash-exl3-dfly-adaptive-spec.yaml)
 
 **Status: ✅ production (best measured Hy4 decode on this estate), 2026-11-22**
 **Full container image:** `ghcr.io/styles01/hy4-exl3-dfly:v1` — everything baked (overlay, adaptive

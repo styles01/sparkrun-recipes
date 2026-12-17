@@ -1,4 +1,5 @@
 recipe_version: '4'
+runbook: runbooks/kolibri1.md
 name: kolibri1-vllm-plugin
 description: "Aleph Alpha Kolibri-1 (78B-A3.46B MoE, FP8 block-quant, 4:1 SWA:GQA, 262144 ctx) on DGX Spark GB10 via vLLM 0.29 + the official aleph-alpha-inference 1.0.0 vLLM plugin, in an arm64 vllm/vllm-openai container. Apache-2.0. DRAFT ONLY \u2014 not deployed, weights not downloaded.\n"
 model: Aleph-Alpha/Kolibri-1

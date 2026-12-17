@@ -1,4 +1,5 @@
 # Hy4-flash EXL3 3.0-bit — vLLM TP1 on GB10 (runbook)
+> **Recipe contract:** [`recipes/hy4-flash-exl3-vllm-tp1.yaml`](../recipes/hy4-flash-exl3-vllm-tp1.yaml)
 
 **Published code:** the drop-in vLLM overlay (patched `vllm_exl3` + Hy4 model tree, FP8 pack
 converter chain `pack_build/`, launcher) lives at

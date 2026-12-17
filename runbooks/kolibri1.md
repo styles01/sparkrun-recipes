@@ -1,4 +1,5 @@
 # Runbook: Aleph Alpha Kolibri-1 on DGX Spark (GB10)
+> **Recipe contract:** [`recipes/kolibri1-vllm-plugin.yaml`](../recipes/kolibri1-vllm-plugin.yaml)
 
 > **Status: PARKED — benched & rejected as daily driver (2026-10-05).** The
 > full story is the OUTCOME section at the bottom (SparkArena submission

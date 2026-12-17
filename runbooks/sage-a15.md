@@ -1,4 +1,5 @@
 # Sage-A1.5 Arena Bench Runbook — 2026-10-22 night (1am window)
+> **Recipe contract:** [`recipes/sage-a15.yaml`](../recipes/sage-a15.yaml)
 
 **Model:** InternScience/Sage-A1.5 — 35.9B-total MoE agentic VLM (Qwen3.6-35B-A3B base + Agents-A1), Apache-2.0, bf16, 66.97GB weights, 30 files, rev ba7d931dbbc5dc77901e285edcd3bd9555e199ca, MTP module **in-pack** (model-mtp.safetensors).
 **Engine:** vLLM (single-node TP1, GB10 solo). Image pinned: `vllm/vllm-openai@sha256:b0501f99fec5136f248f78d5850977a2ec32d55cd9a665f4a9ffef24cbdf7fe5` (arm64-cu130, on controller).

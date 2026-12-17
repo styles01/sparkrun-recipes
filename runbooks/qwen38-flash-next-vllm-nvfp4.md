@@ -1,4 +1,5 @@
 # Runbook: Qwen3.8-Flash-Next vLLM + NVFP4 + MTP (alternative recipe)
+> **Recipe contract:** [`recipes/qwen3.8-flash-next-vllm-nvfp4.yaml`](../recipes/qwen3.8-flash-next-vllm-nvfp4.yaml)
 
 > **ALTERNATIVE — NOT YET DEPLOYED.** This is the 0xBakeer vLLM long-context
 > recipe, documented as an alternative option. It is **complementary** to our
