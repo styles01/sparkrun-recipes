@@ -266,4 +266,7 @@ If this repository saved you a few failed boots, you can support the work at [Bu
 
 This repository builds on a broad set of primary sources and practitioner work. Individual runbooks cite the exact model cards, commits, papers, issues, and upstream recipes they rely on.
 
-Special thanks to Drowzeys, 0xBakeer, Mia AI Lab, Daniel Han, Bleysg, antirez, the Qwen, DeepSeek, NVIDIA, SGLang, vLLM, and llama.cpp communities.
+Special thanks to **Avifenesh** — whose 2.79bpw 1214 EXL3 quant powers both published packs — plus **@sudoingX**
+(the tuned-vLLM serving engine), **@spark_arena** (bench grid + leaderboard), **vic305** and **dealignai** (the
+uncensoring field), Drowzeys, 0xBakeer, Mia AI Lab, Daniel Han, Bleysg, antirez, and the Qwen, DeepSeek, NVIDIA,
+SGLang, vLLM, and llama.cpp communities.
