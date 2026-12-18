@@ -25,6 +25,9 @@ SERVED_MODEL='nemochonk95'          # + alias added at boot via --served-model-n
 DRAIN_WAIT_S=${DRAIN_WAIT_S:-1800}
 PW_FILE=${PW_FILE:-$HOME/.switch-sudo-pw}
 
+bash /home/jaita/launchers/estate-publish-role.sh nemochonk95 "text lane (NanoChonk 95B)" "free (independent)" \
+  '{"spark1":"sglang MXFP4 TP1 on spark1:8000","spark2":"free/independent"}' || true
+
 log()  { printf '\n=== [%s] %s\n' "$LANE" "$*"; }
 note() { printf '    %s\n' "$*"; }
 r()    { ssh -o BatchMode=yes -o ConnectTimeout=10 10.200.0.1 "$1" 2>/dev/null; }

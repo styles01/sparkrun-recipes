@@ -114,6 +114,8 @@ PY
     if [ "${2:-}" != "--go" ]; then
       hline "REFUSING: owner go required — run: $0 start --go  (tears down whatever owns :8000)"; exit 1
     fi
+    bash /home/jaita/launchers/estate-publish-role.sh ling-sante31-airvl "text lane (LingSante31-air-VL)" "free (independent)" \
+      '{"spark1":"sglang dev-Ling-3.0-flash-VL MXFP4 TP1 on spark1:8000","spark2":"free/independent"}' || true
     if docker ps --format '{{.Names}}' | grep -q qw4canon; then
       hline "teardown-first: removing qw4canon (resident lane)"
       docker rm -f qw4canon; sleep 3

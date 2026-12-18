@@ -1,38 +1,85 @@
 #!/usr/bin/env bash
-# sparkDash launcher for the qwen-fn lane.
-# Brings up BOTH halves of the qwen canonical setup:
-#   1. the text lane on spark1 :8000  (Mia TensorFold v1.1.4)
-#   2. the Imagination/Wasserman Studio on spark2 :8000-sidecar port 7870
-#      (started over ssh because the studio lives on spark2, not this node)
+# ============================================================================
+# qwen-canonical.sh — Qwen3.8-Flash-Next + Imagination Studio — CANONICAL
 #
-# The studio is idempotent: if it already answers, it is left alone.
-set -euo pipefail
+# ONE SCRIPT, STANDALONE. Ten steps, fixed order, no judgement calls:
+#   drain -> kill loaded -> verify clear -> sparkDash -> deciders ->
+#   model -> wait ready -> heat caps -> keepalive -> live generation
+#
+# USAGE:  bash qwen-canonical.sh   |   FORCE_CLEAR=1 bash qwen-canonical.sh
+# ============================================================================
+set -uo pipefail
 
-TEXT_DIR="$HOME/src/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold"
-STUDIO_HOST="10.200.0.2"
-STUDIO_PORT="${STUDIO_PORT:-7870}"     # the studio's own port. NOT an LLM port:
-                                       # PORT LAW covers LLM serving on spark1 only,
-                                       # and the studio runs on spark2.
+HEAD=10.200.0.1
+WORKER=10.200.0.2
+PORT=8000
+LANE=qwen-fn
+DRAIN_WAIT_S=${DRAIN_WAIT_S:-1800}
+PW_FILE=${PW_FILE:-$HOME/.switch-sudo-pw}
+SERVING_NAMES="dsv41-serve sante-serve sante-fp4-tp1 tensorfold-serve qwen-serve glm-serve media-serve dsv41-exl3-nfs"
 
-# ---------- 1. studio first (it is quick and independent of the GPU) ----------
-echo "[qwen-canonical] studio check on $STUDIO_HOST:$STUDIO_PORT"
-if curl -s -o /dev/null -m 6 "http://$STUDIO_HOST:$STUDIO_PORT/" 2>/dev/null; then
-  echo "[qwen-canonical] studio already up"
-else
-  echo "[qwen-canonical] starting studio on spark2"
-  ssh -o BatchMode=yes -o ConnectTimeout=10 "$STUDIO_HOST" \
-    "cd ~/imagination-studio && nohup setsid bash -c 'HOST=0.0.0.0 PORT=$STUDIO_PORT bash scripts/app.sh' \
-       > ~/studio-app.log 2>&1 < /dev/null & " || echo "[qwen-canonical] studio start FAILED"
-  for i in $(seq 1 20); do
-    curl -s -o /dev/null -m 4 "http://$STUDIO_HOST:$STUDIO_PORT/" 2>/dev/null && break
-    sleep 3
+bash /home/jaita/launchers/estate-publish-role.sh media "text lane (Qwen3.8-Flash-Next)" "media node" \
+  '{"spark1":"Qwen3.8-Flash-Next (TF EXL3) on spark1:8000","spark2":"TTS :8020 / image :8030 / decider :8715"}' || true
+
+log()  { printf '\n=== [%s] %s\n' "$LANE" "$*"; }
+note() { printf '    %s\n' "$*"; }
+r()    { ssh -o BatchMode=yes -o ConnectTimeout=10 "$1" "$2" 2>/dev/null; }
+
+log "1/10 drain gate (max ${DRAIN_WAIT_S}s)"
+if [ "${FORCE_CLEAR:-0}" = "1" ]; then note "SKIPPED (FORCE_CLEAR=1)"; else
+  waited=0
+  while :; do
+    raw=$(r "$HEAD" "curl -s -m 5 http://127.0.0.1:$PORT/metrics | grep -E '^vllm:num_requests_(running|waiting)' | grep -oE '[0-9]+\\.?[0-9]*$' | paste -sd+ | bc")
+    [ -z "$raw" ] && raw=0
+    [ "${raw%.*}" = "0" ] && { note "no requests in flight"; break; }
+    if [ "$waited" -ge "$DRAIN_WAIT_S" ]; then note "STILL BUSY ($raw) — refusing"; exit 1; fi
+    [ $((waited % 60)) -eq 0 ] && note "waiting: $raw in flight (${waited}s)"
+    sleep 15; waited=$((waited+15))
   done
 fi
-curl -s -o /dev/null -m 6 "http://$STUDIO_HOST:$STUDIO_PORT/" \
-  && echo "[qwen-canonical] studio UP" || echo "[qwen-canonical] studio NOT answering"
 
-# ---------- 2. the text lane on spark1:8000 ----------
-echo "[qwen-canonical] text lane on :8000"
-cd "$TEXT_DIR" || exit 1
-export PORT=8000
-exec ./start.sh
+log "2/10-3/10 teardown (shared: TP=2 stop.sh, containers, wait for :$PORT)"
+bash "$HOME/launchers/kill-lanes.sh" || { note "FAIL: teardown"; exit 1; }
+
+log "4/10 sparkDash"
+r "$HEAD" 'cd ~/sparkDash && HOME=$HOME BIND_HOST=0.0.0.0 docker compose up -d >/dev/null 2>&1'
+for try in $(seq 1 25); do sleep 2; r "$HEAD" "curl -sf -m 3 http://127.0.0.1:5555/ >/dev/null" && break; done
+if r "$HEAD" "curl -sf -m 3 http://127.0.0.1:5555/ >/dev/null"; then
+  note "up — $(r "$HEAD" "curl -s -m 5 http://127.0.0.1:5555/api/sparks/spark-001/llm-launchers | grep -o '\"id\"' | wc -l") launcher(s)"
+else note "WARNING: not answering (not blocking the model)"; fi
+
+log "5/10 decision sidecars"
+bash "$HOME/outguard-start.sh" 2>&1 | sed 's/^/    /'
+if ! r "$HEAD" "curl -sf -m 3 http://127.0.0.1:8710/health >/dev/null"; then
+  note ":8710 down — starting harvest gate"
+  r "$HEAD" 'mkdir -p ~/deciserv-data; cd ~/deci-serv && CUDA_VISIBLE_DEVICES="" setsid nohup python3 -m deciserv.server --provider laya-gguf --checkpoint ~/.qwen38-spark-engine/deciders/laya-gguf/laya-typed-q8_0.gguf --device cpu --port 8710 </dev/null >>~/deciserv-data/deciserv.log 2>&1 &'
+  for try in $(seq 1 25); do sleep 2; r "$HEAD" "curl -sf -m 3 http://127.0.0.1:8710/health >/dev/null" && break; done
+fi
+for p in 8710 8712; do note ":$p $(r "$HEAD" "curl -s -m 6 http://127.0.0.1:$p/health | head -c 100")"; done
+
+log "6/10 loading Qwen3.8-Flash-Next"
+PORT=8000 bash "$HOME/sparkrun-recipes/scripts/switch-to-qwen38-exl3.sh" --start || { note "FAIL: launch returned non-zero"; exit 1; }
+
+log "7/10 waiting for :$PORT/v1/models"
+t0=$SECONDS
+until r "$HEAD" "curl -sf -m 5 http://127.0.0.1:$PORT/v1/models >/dev/null"; do
+  if [ $((SECONDS-t0)) -ge 1500 ]; then note "FAIL: never answered"; exit 1; fi
+  sleep 15
+done
+note "ready after $((SECONDS-t0))s — $(r "$HEAD" "curl -s -m 5 http://127.0.0.1:$PORT/v1/models | grep -o '\"id\":\"[^\"]*\"' | cut -d'\"' -f4 | tr '\n' ' '")"
+
+log "8/10 heat caps"
+if [ -f "$PW_FILE" ]; then
+  for n in "$HEAD" "$WORKER"; do note "$n: $(ssh -o BatchMode=yes "$n" 'bash ~/heatcap.sh' < "$PW_FILE" 2>&1 | grep -E 'OK|FAIL|DONE' | tr '\n' ' ')"; done
+else note "WARNING: no $PW_FILE"; fi
+
+log "9/10 keepalive"
+r "$HEAD" 'for p in $(ps -eo pid,cmd | grep "[k]eepalive-8000" | awk "{print \$1}"); do kill $p 2>/dev/null; done; sleep 1; setsid nohup ~/keepalive-8000.sh </dev/null >>~/keepalive8000.log 2>&1 &'
+sleep 2
+note "pingers: $(r "$HEAD" 'ps -eo pid,cmd | grep -c "[k]eepalive-8000"')"
+
+log "10/10 live generation"
+model=$(r "$HEAD" "curl -s -m 5 http://127.0.0.1:$PORT/v1/models | grep -o '\"id\":\"[^\"]*\"' | head -1 | cut -d'\"' -f4")
+reply=$(r "$HEAD" "curl -s -m 180 http://127.0.0.1:$PORT/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"$model\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with exactly: SPARK-ONLINE\"}],\"max_tokens\":64,\"temperature\":0}' | grep -o '\"content\":\"[^\"]*\"' | head -1")
+if [ -n "$reply" ]; then note "$model -> $reply"; log "DONE — $LANE is serving"; exit 0; fi
+note "FAIL: no completion text"; exit 1

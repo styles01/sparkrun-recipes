@@ -12,6 +12,9 @@ WORKER=10.200.0.2
 QUANT=4bpw
 cd "$KIT" || exit 1
 
+bash /home/jaita/launchers/estate-publish-role.sh glm "TP2 head (glm-5.3)" "TP2 worker" \
+  '{"spark1":"GLM-5.3 TF EXL3 TP2 rank-0 on spark1:8000","spark2":"GLM-5.3 TP2 rank-1 (worker)"}' || true
+
 echo "[1/10] drain gate + teardown of resident lane (SERVE-ORDER LAW)"
 L=$(curl -fsS -m 5 "http://127.0.0.1:$PORT/get_load" 2>/dev/null || true)
 RUN=$(echo "$L" | python3 -c "import json,sys
