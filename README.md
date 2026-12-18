@@ -19,6 +19,14 @@
 
 ---
 
+## Release status (2026-12-17)
+
+- **Published:** the uncensored pack and its vanilla reference are live on Hugging Face (`aitamedia`), with serving images on ghcr (`dsv41-serve:v6` + the in-pack loader build).
+- **Canonical:** the seven lanes below — the uncensored lane is the daily driver; the vanilla twin exists so every claim is checkable.
+- **Benchmarked:** live-lane numbers measured 2026-12-17, clocks locked — the evidence column above is the whole story.
+- **Retired:** the 1017 generation lives in the `demoted/` subfolder, recipes and runbooks intact.
+- **Benchmarks:** the Spark Arena grid runs nightly — vanilla results follow, uncensored results the day after.
+
 ## The canonical lanes
 
 The seven lanes we run in production today, in recommendation order. Each row gives the exact model pack (public Hugging Face link, quantization), the serving topology, and the paired runbook so the lane is reproducible on your own Spark pair. The retired 1017 pair lives in the [recipe catalog](#recipe-catalog).
