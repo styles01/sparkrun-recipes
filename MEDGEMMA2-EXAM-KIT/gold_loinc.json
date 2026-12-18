@@ -1,0 +1,62 @@
+[
+ {
+  "system": "LOINC",
+  "q_name": "Hemoglobin A1c/Hemoglobin.total:MFr:Pt:Bld:Qn",
+  "gold": "4548-4",
+  "plain_hint": "Hemoglobin A1c/Hemoglobin.total in blood"
+ },
+ {
+  "system": "LOINC",
+  "q_name": "Thyrotropin:ACnc:Pt:Ser/Plas:Qn",
+  "gold": "3016-3",
+  "plain_hint": "Thyrotropin (TSH) in serum/plasma"
+ },
+ {
+  "system": "LOINC",
+  "q_name": "Creatinine:MCnc:Pt:Ser/Plas:Qn",
+  "gold": "2160-0",
+  "plain_hint": "Creatinine in serum/plasma"
+ },
+ {
+  "system": "LOINC",
+  "q_name": "Hemoglobin:MCnc:Pt:Bld:Qn",
+  "gold": "718-7",
+  "plain_hint": "Hemoglobin in blood"
+ },
+ {
+  "system": "LOINC",
+  "q_name": "Potassium:SCnc:Pt:Ser/Plas:Qn",
+  "gold": "2823-3",
+  "plain_hint": "Potassium in serum/plasma"
+ },
+ {
+  "system": "LOINC",
+  "q_name": "Troponin I.cardiac:MCnc:Pt:Ser/Plas:Qn",
+  "gold": "10839-9",
+  "plain_hint": "Cardiac troponin I in serum/plasma"
+ },
+ {
+  "system": "LOINC",
+  "q_name": "Glomerular filtration rate:ArVRat:Pt:Ser/Plas/Bld:Qn:Creatinine-based formula (CKD-EPI)/1.73 sq M",
+  "gold": "62238-1",
+  "plain_hint": "Creatinine-based glomerular filtration rate (eGFR) in serum/plasma/blood"
+ },
+ {
+  "system": "LOINC",
+  "q_name": "Natriuretic peptide.B prohormone N-Terminal:MCnc:Pt:Ser/Plas:Qn",
+  "gold": "33762-6",
+  "plain_hint": "NT-proBNP (N-terminal pro-B-type natriuretic peptide) in serum/plasma"
+ },
+ {
+  "ask_code": "2164-2",
+  "kind": "reverse",
+  "gold_desc": "Creatinine renal clearance, 24-hour urine collection",
+  "system": "LOINC"
+ },
+ {
+  "ask_code": "5902-2",
+  "kind": "reverse",
+  "gold_desc": "Prothrombin time, tissue factor induced",
+  "system": "LOINC"
+ }
+]

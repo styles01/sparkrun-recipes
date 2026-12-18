@@ -1,0 +1,177 @@
+[
+ {
+  "q_desc": "Familial-genetic dilated cardiomyopathy",
+  "gold": "I4201",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Catecholaminergic polymorphic ventricular tachycardia [CPVT]",
+  "gold": "I4722",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Brugada syndrome",
+  "gold": "I4981",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Glanzmann thrombasthenia",
+  "gold": "D6911",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Post bariatric hypoglycemia",
+  "gold": "E89830",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Odontogenic sinusitis, ethmoid sinus",
+  "gold": "J34831",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Secondary malignant neoplasm of larynx",
+  "gold": "C7831",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Postural orthostatic tachycardia syndrome [POTS]",
+  "gold": "G90A",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Plantar fasciitis, right foot",
+  "gold": "M67A01",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Non-radiographic axial spondyloarthritis of unspecified sites in spine",
+  "gold": "M45A0",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Myocardial infarction type 2",
+  "gold": "I21A1",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Type 2 diabetes mellitus without complications in remission",
+  "gold": "E11A",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Isthmocele",
+  "gold": "N85A",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Encounter for sepsis aftercare",
+  "gold": "Z51A",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Loeys-Dietz syndrome",
+  "gold": "Q87A",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Duffy null",
+  "gold": "Z67A1",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Poisoning by immune checkpoint inhibitors and immunostimulant drugs, accidental (unintentional), initial encounter",
+  "gold": "T45AX1A",
+  "kind": "fwd_recent"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with delayed healing",
+  "gold": "S52002H",
+  "kind": "fwd_7thhard"
+ },
+ {
+  "q_desc": "Age-related osteoporosis with current pathological fracture, right shoulder, subsequent encounter for fracture with nonunion",
+  "gold": "M80011K",
+  "kind": "fwd_7thhard"
+ },
+ {
+  "q_desc": "Fatigue fracture of vertebra, occipito-atlanto-axial region, sequela of fracture",
+  "gold": "M4841XS",
+  "kind": "fwd_7thhard"
+ },
+ {
+  "ask_code": "S52002H",
+  "gold_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with delayed healing",
+  "kind": "reverse_7th"
+ },
+ {
+  "ask_code": "F03B11",
+  "gold_desc": "Unspecified dementia, moderate, with agitation",
+  "kind": "reverse_7th"
+ },
+ {
+  "ask_code": "G35B1",
+  "gold_desc": "Active primary progressive multiple sclerosis",
+  "kind": "reverse_7th"
+ },
+ {
+  "q_desc": "Alport syndrome",
+  "gold": "Q8781",
+  "kind": "fwd_ctrl_old"
+ },
+ {
+  "q_desc": "Wiskott-Aldrich syndrome",
+  "gold": "D820",
+  "kind": "fwd_ctrl_old"
+ },
+ {
+  "q_desc": "Lynch syndrome",
+  "gold": "QA171",
+  "kind": "fwd_add27_genomics"
+ },
+ {
+  "q_desc": "Familial cancer syndrome with pathogenic BRCA1 mutation",
+  "gold": "QA1790",
+  "kind": "fwd_add27_genomics"
+ },
+ {
+  "q_desc": "Familial cancer syndrome with pathogenic BRCA2 mutation",
+  "gold": "QA1791",
+  "kind": "fwd_add27_genomics"
+ },
+ {
+  "q_desc": "Li Fraumeni syndrome",
+  "gold": "QA1792",
+  "kind": "fwd_add27_genomics"
+ },
+ {
+  "q_desc": "VEXAS syndrome",
+  "gold": "M043",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Pulmonary mycetoma",
+  "gold": "J4B",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Hepatic fibrosis, moderate fibrosis",
+  "gold": "K740A",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Contact with and (suspected) exposure to low-level blast overpressure",
+  "gold": "Z7741",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Cesarean scar ectopic pregnancy without intrauterine pregnancy",
+  "gold": "O0031",
+  "kind": "fwd_add27"
+ },
+ {
+  "q_desc": "Personal history of gender detransition",
+  "gold": "Z87893",
+  "kind": "fwd_add27"
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "symbol": "MYL4",
+  "gold_hgnc_id": "HGNC:7585",
+  "gold_name": "myosin light chain 4",
+  "gold_loc": "17q21.32",
+  "omim": "160770"
+ },
+ {
+  "symbol": "ALDH7A1",
+  "gold_hgnc_id": "HGNC:877",
+  "gold_name": "aldehyde dehydrogenase 7 family member A1",
+  "gold_loc": "5q23.2",
+  "omim": "107323"
+ },
+ {
+  "symbol": "PNPO",
+  "gold_hgnc_id": "HGNC:30260",
+  "gold_name": "pyridoxamine 5'-phosphate oxidase",
+  "gold_loc": "17q21.32",
+  "omim": "603287"
+ },
+ {
+  "symbol": "MYOC",
+  "gold_hgnc_id": "HGNC:7610",
+  "gold_name": "myocilin",
+  "gold_loc": "1q24.3",
+  "omim": "601652"
+ },
+ {
+  "symbol": "CACNA1D",
+  "gold_hgnc_id": "HGNC:1391",
+  "gold_name": "calcium voltage-gated channel subunit alpha1 D",
+  "gold_loc": "3p21.1",
+  "omim": "114206"
+ },
+ {
+  "symbol": "KCNQ1",
+  "gold_hgnc_id": "HGNC:6294",
+  "gold_name": "potassium voltage-gated channel subfamily Q member 1",
+  "gold_loc": "11p15.5-p15.4",
+  "omim": "607542"
+ }
+]

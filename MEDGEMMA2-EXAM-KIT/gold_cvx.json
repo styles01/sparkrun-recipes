@@ -1,0 +1,32 @@
+[
+ {
+  "system": "CVX",
+  "q_name": "MMR (measles, mumps, rubella) vaccine",
+  "gold": "03"
+ },
+ {
+  "system": "CVX",
+  "q_name": "MMRV vaccine",
+  "gold": "94"
+ },
+ {
+  "system": "CVX",
+  "q_name": "measles monovalent vaccine",
+  "gold": "05"
+ },
+ {
+  "system": "CVX",
+  "q_name": "SARS-CoV-2 (COVID-19) vaccine, unspecified formulation",
+  "gold": "213"
+ },
+ {
+  "system": "CVX",
+  "q_name": "influenza vaccine, unspecified formulation",
+  "gold": "88"
+ },
+ {
+  "system": "CVX",
+  "q_name": "vaccinia (smallpox, monkeypox) live vaccine",
+  "gold": "75"
+ }
+]

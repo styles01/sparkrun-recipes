@@ -1,0 +1,69 @@
+[
+ {
+  "q_name": "dofetilide",
+  "gold": "49247"
+ },
+ {
+  "q_name": "ivabradine",
+  "gold": "1649480"
+ },
+ {
+  "q_name": "apixaban",
+  "gold": "1364430"
+ },
+ {
+  "q_name": "dabigatran",
+  "gold": "1546356"
+ },
+ {
+  "q_name": "rivaroxaban",
+  "gold": "1114195"
+ },
+ {
+  "q_name": "sacubitril / valsartan",
+  "alt": [
+   "Entresto"
+  ],
+  "gold": "1656339"
+ },
+ {
+  "q_name": "pyridoxine",
+  "gold": "684879"
+ },
+ {
+  "q_name": "tixagevimab",
+  "gold": "2587300"
+ },
+ {
+  "q_name": "dabigatran etexilate",
+  "gold": "1037042"
+ },
+ {
+  "q_name": "lisinopril",
+  "gold": "29046"
+ },
+ {
+  "q_name": "metformin",
+  "gold": "6809"
+ },
+ {
+  "q_name": "warfarin",
+  "gold": "11289"
+ },
+ {
+  "q_name": "atorvastatin",
+  "gold": "83367"
+ },
+ {
+  "q_name": "levothyroxine",
+  "gold": "10582"
+ },
+ {
+  "q_name": "albuterol",
+  "gold": "435"
+ },
+ {
+  "q_name": "metoprolol",
+  "gold": "6918"
+ }
+]

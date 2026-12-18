@@ -1,0 +1,32 @@
+# SERVING — MedGemma 2 26B A4B exam lane (one-shot) — 2026-12-04
+
+## Host / door
+- Spark: spark1 (larryspark, 192.168.2.185) — port 8000, Mac door `http://192.168.2.185:8000`
+- Engine: llama.cpp `llama-server`, binary `/home/jaita/code/llama.cpp-qwen4exp/build/bin/llama-server` (aarch64 CUDA build)
+- Process started Fri Dec  4 22:33:46 2026 EST (relit after the oracle reclaim; originally staged by oracle ~22:06–22:30 EST 12-04)
+
+## EXACT LAUNCH COMMAND (captured verbatim from /proc/3854590/cmdline)
+```
+/home/jaita/code/llama.cpp-qwen4exp/build/bin/llama-server \
+  -m /home/jaita/MODELS/medgemma2-26b-a4b/medgemma-2-26B-A4B-it-Q8_0.gguf \
+  --host 0.0.0.0 --port 8000 --alias medgemma2-26b \
+  -c 65536 -np 4 -ngl 99 --flash-attn on --reasoning-budget 0 --no-webui
+```
+
+## Weights (L3 blob-verified on disk, 2026-12-04 ~23:05 EST)
+- Source repo: `ggml-org/medgemma-2-26B-A4B-it-GGUF` (community GGUF serving pack; official `google/medgemma-2-26B-A4B-it` = HAI-DEF gated, used only for probes/serve here)
+- File: `/home/jaita/MODELS/medgemma2-26b-a4b/medgemma-2-26B-A4B-it-Q8_0.gguf`
+- Bytes on disk: **26,859,860,928** (real blob, Q8_0 pack of the 25.2B-param A4B MoE)
+
+## Serving facts (verified live)
+- `GET /v1/models` → `medgemma2-26b` (owned_by llamacpp): n_ctx **65536 total** (4 parallel slots ⇒ 16384 each), n_vocab 262144, n_params 25,233,142,046, ftype **Q8_0**
+- GPU: single compute app (pid 3854590) resident, 28,438 MiB of spark1's 121GB unified pool — one-serious-model law: exam lane ALONE on spark1; spark2 idle, no lanes, no TP ranks.
+- Requests: temperature 0.0, OpenAI-compatible `/v1/chat/completions`, `--reasoning-budget 0` (thinking flattened, no separate reasoning channel), no webtools/retrieval — weights-only answering.
+- Neighbor on spark1 :8001 = `sparkgateway/sparkdash-llm-gateway.py` (James's sparkDash LLM gateway, GPU-less) — pre-existing estate infra, NOT part of the exam lane, left untouched.
+
+## Exam-drive parameters (gordon, from the Mac over LAN)
+```
+python3 run_probes.py --endpoint http://192.168.2.185:8000 --model medgemma2-26b \
+  --tag exam26b --workers 4 --max-tokens 900
+```
+Grading = LOCAL gold files only. No cloud, no retrieval for the model or the grader.

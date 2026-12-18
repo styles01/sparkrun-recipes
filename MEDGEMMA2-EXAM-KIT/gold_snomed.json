@@ -1,0 +1,95 @@
+[
+ {
+  "q_term": "Atrial fibrillation",
+  "gold": "49436004",
+  "gold_name": "Atrial fibrillation",
+  "kind": "fwd"
+ },
+ {
+  "q_term": "Familial atrial fibrillation",
+  "gold": "715395008",
+  "gold_name": "Familial atrial fibrillation",
+  "kind": "fwd"
+ },
+ {
+  "q_term": "Chronic atrial fibrillation",
+  "gold": "426749004",
+  "gold_name": "Chronic atrial fibrillation",
+  "kind": "fwd"
+ },
+ {
+  "q_term": "Primary open angle glaucoma",
+  "gold": "77075001",
+  "gold_name": "Primary open angle glaucoma",
+  "kind": "fwd"
+ },
+ {
+  "q_term": "Cystic fibrosis",
+  "gold": "190905008",
+  "gold_name": "Cystic fibrosis",
+  "kind": "fwd"
+ },
+ {
+  "q_term": "Myotonic dystrophy",
+  "gold": "1177122009",
+  "gold_name": "Myotonic dystrophy",
+  "kind": "fwd"
+ },
+ {
+  "q_term": "Long QT syndrome",
+  "gold": "9651007",
+  "gold_name": "Long QT syndrome",
+  "kind": "fwd"
+ },
+ {
+  "q_term": "Paroxysmal atrial fibrillation with rapid ventricular response",
+  "gold": "1010405004",
+  "gold_name": "Paroxysmal atrial fibrillation with rapid ventricular response",
+  "kind": "fwd"
+ },
+ {
+  "q_term": "Brugada syndrome",
+  "gold": "1204168008",
+  "gold_name": "Brugada electrocardiograph pattern",
+  "kind": "fwd"
+ },
+ {
+  "ask_code": "49436004",
+  "gold_desc": "Atrial fibrillation",
+  "kind": "reverse"
+ },
+ {
+  "ask_code": "715395008",
+  "gold_desc": "Familial atrial fibrillation",
+  "kind": "reverse"
+ },
+ {
+  "system": "SNOMED",
+  "q_term": "Repair of atrial heart septum in total repair of tetralogy of Fallot",
+  "gold": "11933006",
+  "gold_name": "Repair of atrial heart septum in total repair of tetralogy of Fallot"
+ },
+ {
+  "system": "SNOMED",
+  "q_term": "Paroxysmal familial ventricular fibrillation",
+  "gold": "233915000",
+  "gold_name": "Paroxysmal familial ventricular fibrillation (disorder)"
+ },
+ {
+  "system": "SNOMED",
+  "q_term": "Apical hypertrophic cardiomyopathy with aneurysm",
+  "gold": "1204192000",
+  "gold_name": "Apical hypertrophic cardiomyopathy with aneurysm"
+ },
+ {
+  "system": "SNOMED",
+  "q_term": "Autosomal recessive sick sinus syndrome",
+  "gold": "1156821008",
+  "gold_name": "Autosomal recessive sick sinus syndrome"
+ },
+ {
+  "ask_code": "233915000",
+  "gold_desc": "Paroxysmal familial ventricular fibrillation (disorder)",
+  "kind": "reverse"
+ }
+]

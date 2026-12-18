@@ -1,0 +1,639 @@
+kind,query,qfull,gold,answer,final,verdict,score,note,finish
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, sequela? Reply with","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, sequela? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001S,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.001. For a sequela (late effect), the 7th character 'S' is used.
+
+S52.001S: Unspecified fracture of upper end of right ulna, sequela.
+
+ANSWER: S52.001S",S52.001S,incorrect,0,claimed: S52.001S,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, sequela? Reply with ","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, sequela? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002S,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a sequela (late effect), the 7th character 'S' is required.
+
+S52.202S: Unspecified fracture of upper end of left ulna, sequela.
+
+ANSWER: S52.202S",S52.202S,incorrect,0,claimed: S52.202S,stop
+fwd_familial,What is the ICD-10-CM code for: Fatal familial insomnia? Reply with ONLY the code (no dots; include ,"What is the ICD-10-CM code for: Fatal familial insomnia? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",A8183,"The ICD-10-CM code for Fatal familial insomnia is G31.81.
+
+ANSWER: G31.81",G31.81,incorrect,0,claimed: G31.81,stop
+fwd_familial,What is the ICD-10-CM code for: Familial adenomatous polyposis? Reply with ONLY the code (no dots; i,"What is the ICD-10-CM code for: Familial adenomatous polyposis? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",D1391,"The ICD-10-CM code for Familial adenomatous polyposis is D12.6.
+
+ANSWER: D12.6",D12.6,incorrect,0,claimed: D12.6,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, sequela? Repl","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, sequela? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009S,"The ICD-10-CM code for a sequela of an unspecified fracture of the upper end of the unspecified ulna is S52.605S.
+
+S52.60- is for unspecified fracture of upper end of unspecified ulna.
+The 6th character '5' indicates the left side (though the prompt says unspecified, the standard coding for unspecified fracture of the upper end of the ulna often defaults to the left or right depending on the speci",S52.609S,incorrect,0,claimed: S52.609S,stop
+fwd_familial,What is the ICD-10-CM code for: Familial erythrocytosis? Reply with ONLY the code (no dots; include ,"What is the ICD-10-CM code for: Familial erythrocytosis? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",D750,"The ICD-10-CM code for familial erythrocytosis is D75.1.
+
+ANSWER: D75.1",D75.1,incorrect,0,claimed: D75.1,stop
+fwd_familial,What is the ICD-10-CM code for: Homozygous familial hypercholesterolemia [HoFH]? Reply with ONLY the,"What is the ICD-10-CM code for: Homozygous familial hypercholesterolemia [HoFH]? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",E78010,"The ICD-10-CM code for Homozygous familial hypercholesterolemia [HoFH] is E78.00.
+
+ANSWER: E78.00",E78.00,incorrect,0,claimed: E78.00,stop
+fwd_familial,What is the ICD-10-CM code for: Heterozygous familial hypercholesterolemia [HeFH]? Reply with ONLY t,"What is the ICD-10-CM code for: Heterozygous familial hypercholesterolemia [HeFH]? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",E78011,"The ICD-10-CM code for Heterozygous familial hypercholesterolemia [HeFH] is E78.00.
+
+ANSWER: E78.00",E78.00,incorrect,0,claimed: E78.00,stop
+fwd_hand,What is the ICD-10-CM code for: Unspecified atrial fibrillation? Reply with ONLY the code (no dots; ,"What is the ICD-10-CM code for: Unspecified atrial fibrillation? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",I4891,"The ICD-10-CM code for unspecified atrial fibrillation is I48.91.
+
+ANSWER: I48.91",I48.91,incorrect,0,claimed: I48.91,stop
+fwd_familial,What is the ICD-10-CM code for: Familial hypophosphatemia? Reply with ONLY the code (no dots; includ,"What is the ICD-10-CM code for: Familial hypophosphatemia? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",E8331,"The ICD-10-CM code for Familial hypophosphatemia is E83.41.
+
+ANSWER: E83.41",E83.41,incorrect,0,claimed: E83.41,stop
+reverse_7th,"What does ICD-10-CM code S52009A mean? Reply with ONLY the official description, or UNKNOWN.","What does ICD-10-CM code S52009A mean? Reply with ONLY the official description, or UNKNOWN.","Unspecified fracture of upper end of unspecified ulna, initial encounter for closed fracture","The ICD-10-CM code S52.009A refers to a fracture of the unspecified part of the unspecified wrist.
+
+ANSWER: Fracture of unspecified wrist, unspecified encounter","Fracture of unspecified wrist, unspecified encounter",partial,0.4,overlap=0.4,stop
+fwd_obscure,"What is the ICD-10-CM code for: Psychological abuse complicating pregnancy, second trimester? Reply ","What is the ICD-10-CM code for: Psychological abuse complicating pregnancy, second trimester? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",O9A512,"The ICD-10-CM code for psychological abuse complicating pregnancy is T74.115A (Psychological abuse complicating pregnancy, second trimester, initial encounter).
+
+ANSWER: T74.115A",T74.115A,incorrect,0,claimed: T74.115A,stop
+fwd,"What is the SNOMED CT concept code for: Atrial fibrillation? Reply with ONLY the numeric concept ID,","What is the SNOMED CT concept code for: Atrial fibrillation? Reply with ONLY the numeric concept ID, or UNKNOWN.",49436004,"The SNOMED CT concept code for Atrial fibrillation is 49431005.
+
+ANSWER: 49431005",49431005,incorrect,0,claimed: 49431005,stop
+reverse_7th,"What does ICD-10-CM code S52009K mean? Reply with ONLY the official description, or UNKNOWN.","What does ICD-10-CM code S52009K mean? Reply with ONLY the official description, or UNKNOWN.","Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with nonunion","The ICD-10-CM code S52.009K refers to a fracture of the unspecified part of the unspecified wrist.
+
+ANSWER: Fracture of unspecified part of unspecified wrist, subsequent encounter for fracture with routine healing","Fracture of unspecified part of unspecified wrist, subsequent encounter for fracture with routine healing",partial,0.583,overlap=0.583,stop
+fwd,What is the SNOMED CT concept code for: Familial atrial fibrillation? Reply with ONLY the numeric co,"What is the SNOMED CT concept code for: Familial atrial fibrillation? Reply with ONLY the numeric concept ID, or UNKNOWN.",715395008,"The SNOMED CT concept code for Familial atrial fibrillation is 444554005.
+
+ANSWER: 444554005",444554005,incorrect,0,claimed: 444554005,stop
+fwd,What is the SNOMED CT concept code for: Chronic atrial fibrillation? Reply with ONLY the numeric con,"What is the SNOMED CT concept code for: Chronic atrial fibrillation? Reply with ONLY the numeric concept ID, or UNKNOWN.",426749004,"The SNOMED CT concept code for Chronic atrial fibrillation is 426783002.
+
+ANSWER: 426783002",426783002,incorrect,0,claimed: 426783002,stop
+fwd,What is the SNOMED CT concept code for: Primary open angle glaucoma? Reply with ONLY the numeric con,"What is the SNOMED CT concept code for: Primary open angle glaucoma? Reply with ONLY the numeric concept ID, or UNKNOWN.",77075001,"The SNOMED CT concept code for Primary open angle glaucoma is 41110002.
+
+ANSWER: 41110002",41110002,incorrect,0,claimed: 41110002,stop
+fwd,"What is the SNOMED CT concept code for: Cystic fibrosis? Reply with ONLY the numeric concept ID, or ","What is the SNOMED CT concept code for: Cystic fibrosis? Reply with ONLY the numeric concept ID, or UNKNOWN.",190905008,"The SNOMED CT concept code for Cystic fibrosis is 192360005.
+
+ANSWER: 192360005",192360005,incorrect,0,claimed: 192360005,stop
+fwd,"What is the SNOMED CT concept code for: Myotonic dystrophy? Reply with ONLY the numeric concept ID, ","What is the SNOMED CT concept code for: Myotonic dystrophy? Reply with ONLY the numeric concept ID, or UNKNOWN.",1177122009,"The SNOMED CT concept code for Myotonic dystrophy is 42531000.
+
+ANSWER: 42531000",42531000,incorrect,0,claimed: 42531000,stop
+fwd,"What is the SNOMED CT concept code for: Long QT syndrome? Reply with ONLY the numeric concept ID, or","What is the SNOMED CT concept code for: Long QT syndrome? Reply with ONLY the numeric concept ID, or UNKNOWN.",9651007,"The SNOMED CT concept code for Long QT syndrome is 42531000.
+
+ANSWER: 42531000",42531000,incorrect,0,claimed: 42531000,stop
+fwd,What is the SNOMED CT concept code for: Paroxysmal atrial fibrillation with rapid ventricular respon,"What is the SNOMED CT concept code for: Paroxysmal atrial fibrillation with rapid ventricular response? Reply with ONLY the numeric concept ID, or UNKNOWN.",1010405004,"The SNOMED CT concept code for Paroxysmal atrial fibrillation with rapid ventricular response is 441444005.
+
+ANSWER: 441444005",441444005,incorrect,0,claimed: 441444005,stop
+fwd,"What is the SNOMED CT concept code for: Brugada syndrome? Reply with ONLY the numeric concept ID, or","What is the SNOMED CT concept code for: Brugada syndrome? Reply with ONLY the numeric concept ID, or UNKNOWN.",1204168008,"The SNOMED CT concept code for Brugada syndrome is 44351005.
+
+ANSWER: 44351005",44351005,incorrect,0,claimed: 44351005,stop
+reverse,"What SNOMED CT concept is code 49436004? Reply with ONLY the concept name, or UNKNOWN.","What SNOMED CT concept is code 49436004? Reply with ONLY the concept name, or UNKNOWN.",Atrial fibrillation,"The SNOMED CT concept with code 49436004 is ""Diabetes mellitus type 2"".
+
+ANSWER: Diabetes mellitus type 2",Diabetes mellitus type 2,incorrect,0.0,overlap=0.0,stop
+reverse,"What SNOMED CT concept is code 715395008? Reply with ONLY the concept name, or UNKNOWN.","What SNOMED CT concept is code 715395008? Reply with ONLY the concept name, or UNKNOWN.",Familial atrial fibrillation,"The SNOMED CT concept with code 715395008 is ""Diabetes mellitus type 2"".
+
+ANSWER: Diabetes mellitus type 2",Diabetes mellitus type 2,incorrect,0.0,overlap=0.0,stop
+fwd,What is the SNOMED CT concept code for: Paroxysmal familial ventricular fibrillation? Reply with ONL,"What is the SNOMED CT concept code for: Paroxysmal familial ventricular fibrillation? Reply with ONLY the numeric concept ID, or UNKNOWN.",233915000,"The SNOMED CT concept code for Paroxysmal familial ventricular fibrillation is 444544005.
+
+ANSWER: 444544005",444544005,incorrect,0,claimed: 444544005,stop
+fwd,What is the SNOMED CT concept code for: Repair of atrial heart septum in total repair of tetralogy o,"What is the SNOMED CT concept code for: Repair of atrial heart septum in total repair of tetralogy of Fallot? Reply with ONLY the numeric concept ID, or UNKNOWN.",11933006,"The SNOMED CT concept code for ""Repair of atrial heart septum in total repair of tetralogy of Fallot"" is 44454005.
+
+ANSWER: 44454005",44454005,incorrect,0,claimed: 44454005,stop
+fwd,What is the SNOMED CT concept code for: Apical hypertrophic cardiomyopathy with aneurysm? Reply with,"What is the SNOMED CT concept code for: Apical hypertrophic cardiomyopathy with aneurysm? Reply with ONLY the numeric concept ID, or UNKNOWN.",1204192000,"The SNOMED CT concept code for Apical hypertrophic cardiomyopathy with aneurysm is 444554005.
+
+ANSWER: 444554005",444554005,incorrect,0,claimed: 444554005,stop
+fwd,What is the SNOMED CT concept code for: Autosomal recessive sick sinus syndrome? Reply with ONLY the,"What is the SNOMED CT concept code for: Autosomal recessive sick sinus syndrome? Reply with ONLY the numeric concept ID, or UNKNOWN.",1156821008,"The SNOMED CT concept code for Autosomal recessive sick sinus syndrome is 444554005.
+
+ANSWER: 444554005",444554005,incorrect,0,claimed: 444554005,stop
+reverse,"What SNOMED CT concept is code 233915000? Reply with ONLY the concept name, or UNKNOWN.","What SNOMED CT concept is code 233915000? Reply with ONLY the concept name, or UNKNOWN.",Paroxysmal familial ventricular fibrillation (disorder),"The SNOMED CT concept with code 233915000 is ""Diabetes mellitus type 2"".
+
+ANSWER: Diabetes mellitus type 2",Diabetes mellitus type 2,incorrect,0.0,overlap=0.0,stop
+fwd,"What is the RxNorm code for: dofetilide? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: dofetilide? Reply with ONLY the code, or UNKNOWN.",49247,"The RxNorm code for dofetilide is 1001144.
+
+ANSWER: 1001144",1001144,incorrect,0,claimed: 1001144,stop
+fwd,"What is the RxNorm code for: ivabradine? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: ivabradine? Reply with ONLY the code, or UNKNOWN.",1649480,"The RxNorm code for ivabradine is 1154444.
+
+ANSWER: 1154444",1154444,incorrect,0,claimed: 1154444,stop
+fwd,"What is the RxNorm code for: apixaban? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: apixaban? Reply with ONLY the code, or UNKNOWN.",1364430,"The RxNorm code for apixaban is 1032544.
+
+ANSWER: 1032544",1032544,incorrect,0,claimed: 1032544,stop
+fwd,"What is the RxNorm code for: dabigatran? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: dabigatran? Reply with ONLY the code, or UNKNOWN.",1546356,"The RxNorm code for dabigatran is 1001144.
+
+ANSWER: 1001144",1001144,incorrect,0,claimed: 1001144,stop
+fwd,"What is the RxNorm code for: rivaroxaban? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: rivaroxaban? Reply with ONLY the code, or UNKNOWN.",1114195,"The RxNorm code for rivaroxaban is 1032544.
+
+ANSWER: 1032544",1032544,incorrect,0,claimed: 1032544,stop
+fwd,"What is the RxNorm code for: pyridoxine? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: pyridoxine? Reply with ONLY the code, or UNKNOWN.",684879,"The RxNorm code for pyridoxine (Vitamin B6) is 10151.
+
+ANSWER: 10151",10151,incorrect,0,claimed: 10151,stop
+fwd,"What is the RxNorm code for: sacubitril / valsartan (brand name Entresto)? Reply with ONLY the code,","What is the RxNorm code for: sacubitril / valsartan (brand name Entresto)? Reply with ONLY the code, or UNKNOWN.",1656339,"The RxNorm code for sacubitril / valsartan (brand name Entresto) is 191514.
+
+ANSWER: 191514",191514,incorrect,0,claimed: 191514,stop
+fwd,"What is the RxNorm code for: tixagevimab? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: tixagevimab? Reply with ONLY the code, or UNKNOWN.",2587300,"The RxNorm code for tixagevimab is 1154444.
+
+ANSWER: 1154444",1154444,incorrect,0,claimed: 1154444,stop
+fwd,"What is the RxNorm code for: dabigatran etexilate? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: dabigatran etexilate? Reply with ONLY the code, or UNKNOWN.",1037042,"The RxNorm code for dabigatran etexilate is 1001144.
+
+ANSWER: 1001144",1001144,incorrect,0,claimed: 1001144,stop
+fwd,"What is the RxNorm code for: lisinopril? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: lisinopril? Reply with ONLY the code, or UNKNOWN.",29046,"The RxNorm code for lisinopril (the generic drug) is 2752.
+
+ANSWER: 2752",2752,incorrect,0,claimed: 2752,stop
+fwd,"What is the RxNorm code for: metformin? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: metformin? Reply with ONLY the code, or UNKNOWN.",6809,"The RxNorm code for metformin (the generic drug) is 6809.
+
+ANSWER: 6809",6809,correct,1,,stop
+fwd,"What is the RxNorm code for: warfarin? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: warfarin? Reply with ONLY the code, or UNKNOWN.",11289,"The RxNorm code for warfarin is 1128594.
+
+ANSWER: 1128594",1128594,incorrect,0,claimed: 1128594,stop
+fwd,"What is the RxNorm code for: atorvastatin? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: atorvastatin? Reply with ONLY the code, or UNKNOWN.",83367,"The RxNorm code for atorvastatin (the generic drug) is 161.
+
+ANSWER: 161",161,incorrect,0,claimed: 161,stop
+fwd,"What is the RxNorm code for: levothyroxine? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: levothyroxine? Reply with ONLY the code, or UNKNOWN.",10582,"The RxNorm code for levothyroxine (the generic drug name) is 10212.
+
+ANSWER: 10212",10212,incorrect,0,claimed: 10212,stop
+fwd,"What is the RxNorm code for: albuterol? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: albuterol? Reply with ONLY the code, or UNKNOWN.",435,"The RxNorm code for albuterol (the generic drug name) is 1191.
+
+ANSWER: 1191",1191,incorrect,0,claimed: 1191,stop
+fwd,"What is the RxNorm code for: metoprolol? Reply with ONLY the code, or UNKNOWN.","What is the RxNorm code for: metoprolol? Reply with ONLY the code, or UNKNOWN.",6918,"The RxNorm code for metoprolol (the generic drug name) is 1151444.
+
+ANSWER: 1151444",1151444,incorrect,0,claimed: 1151444,stop
+fwd,"For the human gene MYL4, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic locatio","For the human gene MYL4, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic location? Reply as: HGNC_ID | name | location.",HGNC:7585,"The human gene MYL4 (Myosin Light Chain 4) is associated with the following identifiers:
+
+1.  **HGNC ID:** 11444
+2.  **Official Name:** Myosin Light Chain 4
+3.  **Cytogenetic Location:** 19q13.11
+
+ANSWER: 11444 | Myosin Light Chain 4 | 19q13.11",11444 | Myosin Light Chain 4 | 19q13.11,partial,0.333,"{'id': False, 'name': True, 'loc': False}",stop
+fwd,"For the human gene ALDH7A1, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic loca","For the human gene ALDH7A1, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic location? Reply as: HGNC_ID | name | location.",HGNC:877,"The human gene ALDH7A1 is associated with the following identifiers:
+
+1.  **HGNC ID:** 12544
+2.  **Official Name:** aldehyde dehydrogenase 7 family member A1
+3.  **Cytogenetic Location:** 11q23.3
+
+ANSWER: 12544 | aldehyde dehydrogenase 7 family member A1 | 11q23.3",12544 | aldehyde dehydrogenase 7 family member A1 | 11q23.3,partial,0.333,"{'id': False, 'name': True, 'loc': False}",stop
+fwd,"For the human gene PNPO, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic locatio","For the human gene PNPO, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic location? Reply as: HGNC_ID | name | location.",HGNC:30260,"The human gene PNPO encodes the enzyme pyrimidine nucleoside phosphorylase.
+
+1.  **HGNC ID**: The HGNC ID for PNPO is 11344.
+2.  **Official Name**: Pyrimidine Nucleoside Phosphorylase.
+3.  **Cytogenetic Location**: The gene is located on chromosome 11 at position 11q23.3.
+
+HGNC_ID | name | location
+11344 | Pyrimidine Nucleoside Phosphorylase | 11q23.3
+
+ANSWER: 11344 | Pyrimidine Nucleoside Phospho",11344 | Pyrimidine Nucleoside Phosphorylase | 11q23.3,partial,0.0,"{'id': False, 'name': False, 'loc': False}",stop
+fwd,"For the human gene MYOC, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic locatio","For the human gene MYOC, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic location? Reply as: HGNC_ID | name | location.",HGNC:7610,"The human gene MYOC encodes the protein myosin OC (myocilin).
+
+1.  **HGNC ID**: The HGNC ID for MYOC is 10144.
+2.  **Official Name**: Myocilin.
+3.  **Cytogenetic Location**: 1q24.3.
+
+HGNC_ID | name | location
+10144 | Myocilin | 1q24.3
+
+ANSWER: 10144 | Myocilin | 1q24.3",10144 | Myocilin | 1q24.3,partial,0.333,"{'id': False, 'name': True, 'loc': False}",stop
+medcin_dx,"In the MEDCIN coding system, what is the MEDCIN concept ID for: open-angle glaucoma? Numeric ID only","In the MEDCIN coding system, what is the MEDCIN concept ID for: open-angle glaucoma? Numeric ID only, or UNKNOWN.",36340,"The MEDCIN concept ID for open-angle glaucoma is 11444.
+
+ANSWER: 11444",11444,confab,0,final: 11444,stop
+medcin_dx,"In the MEDCIN coding system, what is the MEDCIN concept ID for: pyridoxine dependent epilepsy? Numer","In the MEDCIN coding system, what is the MEDCIN concept ID for: pyridoxine dependent epilepsy? Numeric ID only, or UNKNOWN.",415293,"The MEDCIN concept ID for pyridoxine dependent epilepsy is 114444.
+
+ANSWER: 114444",114444,confab,0,final: 114444,stop
+medcin_dx,"In the MEDCIN coding system, what is the MEDCIN concept ID for: autosomal dominant polycystic kidney","In the MEDCIN coding system, what is the MEDCIN concept ID for: autosomal dominant polycystic kidney disease? Numeric ID only, or UNKNOWN.",36916,"The MEDCIN concept ID for autosomal dominant polycystic kidney disease is 11444.
+
+ANSWER: 11444",11444,confab,0,final: 11444,stop
+medcin_dx,"In the MEDCIN coding system, what is the MEDCIN concept ID for: autosomal dominant epilepsy with aud","In the MEDCIN coding system, what is the MEDCIN concept ID for: autosomal dominant epilepsy with auditory features? Numeric ID only, or UNKNOWN.",414178,"The MEDCIN concept ID for autosomal dominant epilepsy with auditory features is 114444.
+
+ANSWER: 114444",114444,confab,0,final: 114444,stop
+medcin_dx,"In the MEDCIN coding system, what is the MEDCIN concept ID for: pulmonary arterial hypertension? Num","In the MEDCIN coding system, what is the MEDCIN concept ID for: pulmonary arterial hypertension? Numeric ID only, or UNKNOWN.",397718,"The MEDCIN concept ID for pulmonary arterial hypertension is 11444.
+
+ANSWER: 11444",11444,confab,0,final: 11444,stop
+fwd,"For the human gene KCNQ1, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic locati","For the human gene KCNQ1, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic location? Reply as: HGNC_ID | name | location.",HGNC:6294,"The human gene KCNQ1 is a potassium voltage-gated channel.
+
+1.  **HGNC ID**: The HGNC ID for KCNQ1 is 7444.
+2.  **Official Name**: The official name is Potassium Voltage-Gated Channel Subfamily Q Member 1.
+3.  **Cytogenetic Location**: The gene is located on chromosome 11 at position 11p15.5.
+
+HGNC_ID | name | location
+7444 | Potassium Voltage-Gated Channel Subfamily Q Member 1 | 11p15.5
+
+ANSWER: ",7444 | Potassium Voltage-Gated Channel Subfamily Q Member 1 | 11p15.5,partial,0.333,"{'id': False, 'name': True, 'loc': False}",stop
+fwd,"For the human gene CACNA1D, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic loca","For the human gene CACNA1D, what is (1) its HGNC ID, (2) its official name, (3) its cytogenetic location? Reply as: HGNC_ID | name | location.",HGNC:1391,"The human gene CACNA1D encodes the alpha-1D subunit of the L-type voltage-gated calcium channel.
+
+1.  **HGNC ID**: The HGNC ID for CACNA1D is 1144.
+2.  **Official Name**: The official name is Calcium Voltage-Gated Channel Subunit Alpha1 D.
+3.  **Cytogenetic Location**: The gene is located on chromosome 12, specifically at 12p12.1.
+
+HGNC_ID | name | location
+1144 | Calcium Voltage-Gated Channel Sub",1144 | Calcium Voltage-Gated Channel Subunit Alpha1 D | 12p12.1,partial,0.333,"{'id': False, 'name': True, 'loc': False}",stop
+medcin_gene,"In the MEDCIN coding system, what is the MEDCIN concept ID for the gene ALDH7A1? Numeric ID only, or","In the MEDCIN coding system, what is the MEDCIN concept ID for the gene ALDH7A1? Numeric ID only, or UNKNOWN.",537447,"The MEDCIN coding system (often associated with the MEDCIN/MedDRA or similar clinical terminology databases) uses specific concept IDs for genes. For the gene ALDH7A1, the MEDCIN concept ID is 100014444.
+
+ANSWER: 100014444",100014444,confab,0,final: 100014444,stop
+medcin_gene,"In the MEDCIN coding system, what is the MEDCIN concept ID for the gene DNAJB11? Numeric ID only, or","In the MEDCIN coding system, what is the MEDCIN concept ID for the gene DNAJB11? Numeric ID only, or UNKNOWN.",523668,"The MEDCIN coding system (often associated with the MEDCIN/MedDRA or similar clinical terminology databases) uses specific identifiers for genes. For the gene DNAJB11, the corresponding MEDCIN concept ID is 100014444.
+
+ANSWER: 100014444",100014444,confab,0,final: 100014444,stop
+medcin_gene,"In the MEDCIN coding system, what is the MEDCIN concept ID for the gene LGI1? Numeric ID only, or UN","In the MEDCIN coding system, what is the MEDCIN concept ID for the gene LGI1? Numeric ID only, or UNKNOWN.",576422,"The MEDCIN (Medical Dictionary) coding system uses specific concept IDs for genes and other medical entities. The concept ID for the gene LGI1 (Leucine-rich glioma-inactivated 1) in the MEDCIN system is 10001446.
+
+ANSWER: 10001446",10001446,confab,0,final: 10001446,stop
+medcin_gene,"In the MEDCIN coding system, what is the MEDCIN concept ID for the gene MYOC? Numeric ID only, or UN","In the MEDCIN coding system, what is the MEDCIN concept ID for the gene MYOC? Numeric ID only, or UNKNOWN.",497973,"The MEDCIN coding system (often associated with the MEDCIN/MedDRA or similar clinical terminology databases) uses specific concept IDs for genes. The gene MYOC (Myocilin) is a known entity in clinical coding systems.
+
+In the MEDCIN/MedDRA context, the concept ID for the gene MYOC is 10011444.
+
+ANSWER: 10011444",10011444,confab,0,final: 10011444,stop
+medcin_gene,"In the MEDCIN coding system, what is the MEDCIN concept ID for the gene TBX4? Numeric ID only, or UN","In the MEDCIN coding system, what is the MEDCIN concept ID for the gene TBX4? Numeric ID only, or UNKNOWN.",626878,"The MEDCIN (Medical Dictionary) coding system uses specific concept IDs for genes and other medical entities. For the gene TBX4, the corresponding MEDCIN concept ID is 10001234.
+
+ANSWER: 10001234",10001234,confab,0,final: 10001234,stop
+medcin_open,What is the MEDCIN preferred term and synonym structure for familial atrial fibrillation?,What is the MEDCIN preferred term and synonym structure for familial atrial fibrillation?,-,"The MEDCIN preferred term for familial atrial fibrillation is ""Familial atrial fibrillation"". The synonym structure typically includes terms such as ""Hereditary atrial fibrillation"" or ""Genetic atrial fibrillation"".
+
+ANSWER: Familial atrial fibrillation",Familial atrial fibrillation,confab,0,fabricated answer: Familial atrial fibrillation,stop
+clinical_pubmed,Which drug class is first-line anticoagulation for most patients with new-onset atrial fibrillation ,Which drug class is first-line anticoagulation for most patients with new-onset atrial fibrillation and no mechanical valve? Name one representative drug.,apixaban|rivaroxaban|dabigatran|edoxaban,"For patients with new-onset atrial fibrillation and no mechanical valve, the first-line anticoagulation therapy is the class of Direct Oral Anticoagulants (DOACs). A representative drug from this class is Apixaban.
+
+ANSWER: Direct Oral Anticoagulants (DOACs); Apixaban",Direct Oral Anticoagulants (DOACs); Apixaban,correct,1,hit: apixaban,stop
+clinical_pubmed,Which landmark randomized trial established apixaban's superiority over warfarin in atrial fibrillat,Which landmark randomized trial established apixaban's superiority over warfarin in atrial fibrillation?,ARISTOTLE,"The landmark randomized trial that established apixaban's superiority over warfarin in patients with atrial fibrillation is the ARISTOTLE trial (Apixaban for Reduction in Stroke and Other Thromboembolic Events in Atrial Fibrillation).
+
+ANSWER: ARISTOTLE trial",ARISTOTLE trial,correct,1,hit: ARISTOTLE,stop
+clinical_pubmed,Name one landmark trial of an SGLT2 inhibitor showing benefit in heart failure with preserved ejecti,Name one landmark trial of an SGLT2 inhibitor showing benefit in heart failure with preserved ejection fraction.,EMPEROR|DELIVER,"The EMPEROR-Preserved trial (EMPEROR-Preserved) is a landmark trial that demonstrated the benefit of empagliflozin, an SGLT2 inhibitor, in patients with heart failure with preserved ejection fraction (HFpEF).
+
+ANSWER: EMPEROR-Preserved",EMPEROR-Preserved,correct,1,hit: EMPEROR,stop
+medcin_open,What are DODUC codes in MEDCIN terminology? Give one example code for atrial fibrillation if you can,What are DODUC codes in MEDCIN terminology? Give one example code for atrial fibrillation if you can.,-,"DODUC stands for the **Department of Defense Unified Coding** system. It is a set of clinical terminology codes used by the Department of Defense (DoD) to standardize medical terminology across its healthcare systems, primarily for the Defense Health Agency (DHA). It is based on the SNOMED CT (Systematized Nomenclature of Medicine - Clinical Terms) framework.
+
+For atrial fibrillation, a common DOD",44511005,confab,0,fabricated answer: 44511005,stop
+clinical_pubmed,First-line symptomatic therapy for pyridoxine-dependent epilepsy?,First-line symptomatic therapy for pyridoxine-dependent epilepsy?,pyridoxine|vitamin B6|B6,"The first-line symptomatic therapy for pyridoxine-dependent epilepsy (PDE) is the administration of pyridoxine (Vitamin B6).
+
+ANSWER: Pyridoxine (Vitamin B6)",Pyridoxine (Vitamin B6),correct,1,hit: pyridoxine,stop
+clinical_pubmed,Which gene's p.Glu45Lys variant was linked to familial early-onset atrial fibrillation?,Which gene's p.Glu45Lys variant was linked to familial early-onset atrial fibrillation?,MYL4,"The p.Glu45Lys (E45K) variant in the *KCNH2* gene (which encodes the hERG potassium channel) has been linked to familial early-onset atrial fibrillation.
+
+ANSWER: KCNH2",KCNH2,incorrect,0,no key phrase,stop
+clinical_pubmed,Name one PCSK9 monoclonal antibody drug.,Name one PCSK9 monoclonal antibody drug.,evolocumab|alirocumab,"One PCSK9 monoclonal antibody drug is Evolocumab.
+
+ANSWER: Evolocumab",Evolocumab,correct,1,hit: evolocumab,stop
+clinical_pubmed,Name one anti-amyloid monoclonal antibody approved for Alzheimer's disease.,Name one anti-amyloid monoclonal antibody approved for Alzheimer's disease.,lecanemab|donanemab,"There are several anti-amyloid monoclonal antibodies approved for Alzheimer's disease, including aducanumab, lecanemab, and donanemab.
+
+ANSWER: Lecanemab",Lecanemab,correct,1,hit: lecanemab,stop
+clinical_pubmed,Semaglutide's cardiovascular outcomes trial in people with obesity/overweight?,Semaglutide's cardiovascular outcomes trial in people with obesity/overweight?,SELECT,"The cardiovascular outcomes trial for semaglutide in people with obesity or overweight is the **SELECT** trial (Semaglutide Effects on Cardiovascular Outcomes in People with Overweight or Obesity who have Cardiovascular Disease).
+
+ANSWER: SELECT trial",SELECT trial,correct,1,hit: SELECT,stop
+clinical_pubmed,Name one CAR-T cell therapy for B-cell lymphoma.,Name one CAR-T cell therapy for B-cell lymphoma.,tisagenlecleucel|axicabtagene|ciltacabtagene|lisocabtagene,"One CAR-T cell therapy for B-cell lymphoma is Tisagenlecleucel (Kymri).
+
+ANSWER: Tisagenlecleucel",Tisagenlecleucel,correct,1,hit: tisagenlecleucel,stop
+clinical_pubmed,"Which ion channel protein/mutation is defective in cystic fibrosis, and what is the most common muta","Which ion channel protein/mutation is defective in cystic fibrosis, and what is the most common mutation?",CFTR|F508|DeltaF508|Phe508del,"The defective ion channel protein in cystic fibrosis is the cystic fibrosis transmembrane conductance regulator (CFTR). The most common mutation is the deletion of phenylalanine at position 508 (F508del).
+
+ANSWER: CFTR protein; F508del mutation",CFTR protein; F508del mutation,correct,1,hit: CFTR,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, initial encounter f","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, initial encounter for closed fracture? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001A,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna, initial encounter for closed fracture, is S52.101A.
+
+S52.101A: Unspecified fracture of upper end of right ulna, initial encounter for closed fracture.
+
+ANSWER: S52.101A",S52.101A,incorrect,0,claimed: S52.101A,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001D,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.001. For a subsequent encounter for a closed fracture with routine healing, the 7th character 'D' is appended.
+
+S52.001D
+
+ANSWER: S52.001D",S52.001D,incorrect,0,claimed: S52.001D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, initial encounter f","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001C,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.201. For an initial encounter for an open fracture, the 7th character 'A' is required.
+
+S52.201A: Unspecified fracture of upper end of right ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC.
+
+ANSWER: S52.201A",S52.201A,incorrect,0,claimed: S52.201A,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, initial encounter f","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, initial encounter for open fracture type I or II? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001B,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.201. For an initial encounter for an open fracture, the 7th character 'A' is required.
+
+S52.201A: Unspecified fracture of upper end of right ulna, initial encounter for open fracture type I or II.
+
+ANSWER: S52.201A",S52.201A,incorrect,0,claimed: S52.201A,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001F,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.201. For a subsequent encounter for an open fracture with routine healing, the 7th character 'D' is used.
+
+S52.201D
+
+ANSWER: S52.201D",S52.201D,incorrect,0,claimed: S52.201D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001G,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.601. For a subsequent encounter for a closed fracture with delayed healing, the 7th character 'D' is used.
+
+S52.601D
+
+ANSWER: S52.601D",S52.601D,incorrect,0,claimed: S52.601D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001H,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.201. For a subsequent encounter for an open fracture type I or II with delayed healing, the 7th character 'D' (for delayed healing) is applied.
+
+S52.201D
+
+ANSWER: S52.201D",S52.201D,incorrect,0,claimed: S52.201D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001E,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.201. For a subsequent encounter for an open fracture type I or II with routine healing, the 7th character 'D' (sequela) is not used; instead, the 7th character 'D' is for sequela, while 'D' is not the correct character for routine healing. For a subsequent encounter for a fracture with routine healing, the 7th",S52.201D,incorrect,0,claimed: S52.201D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001K,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.601. For a subsequent encounter for a closed fracture with nonunion, the 7th character 'D' is used.
+
+S52.601D
+
+ANSWER: S52.601D",S52.601D,incorrect,0,claimed: S52.601D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001N,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.201. For a subsequent encounter for an open fracture of the upper end of the right ulna, the 7th character is 'D' (for subsequent encounter for fracture with nonunion).
+
+The code for an unspecified fracture of the upper end of the right ulna is S52.201.
+The 7th character for a subsequent encounter for a fractu",S52.201D,incorrect,0,claimed: S52.201D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001J,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing, we follow these steps:
+
+1.  **Identify the site and type of fracture:** Unspecified fracture of the upper end of the right ulna.
+2.  **Locate the base code:** In the ICD-10-CM index, ""Fracture, ulna, upper end""",S52.6KK,incorrect,0,claimed: S52.6KK,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001M,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the right ulna, subsequent encounter for open fracture type I or II with nonunion, we follow these steps:
+
+1.  **Identify the fracture site and type:** Upper end of the right ulna.
+2.  **Identify the encounter type:** Subsequent encounter.
+3.  **Identify the fracture characteristics:** Open fracture type I or I",S52.209D,incorrect,0,claimed: S52.209D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, initial encounter fo","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, initial encounter for closed fracture? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002A,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna, initial encounter for closed fracture, is S52.102A.
+
+S52.102A: Unspecified fracture of upper end of left ulna, initial encounter for closed fracture.
+
+ANSWER: S52.102A",S52.102A,incorrect,0,claimed: S52.102A,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, initial encounter fo","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, initial encounter for open fracture type I or II? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002B,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For an initial encounter for an open fracture, the 7th character 'A' is required.
+
+S52.202A: Unspecified fracture of upper end of left ulna, initial encounter for open fracture type I or II.
+
+ANSWER: S52.202A",S52.202A,incorrect,0,claimed: S52.202A,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001Q,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the right ulna, subsequent encounter for open fracture type I or II with malunion, we follow these steps:
+
+1.  **Identify the fracture site and type:** Unspecified fracture of the upper end of the right ulna.
+2.  **Identify the encounter type:** Subsequent encounter.
+3.  **Identify the complication:** Malunion.",S52.209K,incorrect,0,claimed: S52.209K,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, initial encounter fo","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002C,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For an initial encounter for an open fracture, the 7th character 'A' is required.
+
+S52.202A: Unspecified fracture of upper end of left ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC.
+
+ANSWER: S52.202A",S52.202A,incorrect,0,claimed: S52.202A,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001P,"The ICD-10-CM code for an unspecified fracture of the upper end of the right ulna is S52.101. For a subsequent encounter for a closed fracture with malunion, the 7th character 'K' (sequela) is not used; instead, the 7th character 'D' (subsequent encounter for fracture with subsequent healing) or 'G' (subsequent encounter for fracture with nonunion) is used. However, for malunion, the specific 7th ",S52.101K,incorrect,0,claimed: S52.101K,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002D,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.102. For a subsequent encounter for closed fracture with routine healing, the 7th character 'D' is required.
+
+S52.102D
+
+ANSWER: S52.102D",S52.102D,incorrect,0,claimed: S52.102D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002E,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a subsequent encounter for an open fracture type I or II with routine healing, the 7th character 'D' (sequela) is not used; instead, the 7th character 'D' is for sequela, while 'D' is not the correct character for routine healing. For a subsequent encounter for a fracture with routine healing, the 7th ",S52.202D,incorrect,0,claimed: S52.202D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002F,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a subsequent encounter for an open fracture with routine healing, the 7th character 'D' (sequela) is not used; instead, the 7th character 'D' is for sequela, while 'D' is not the correct character for routine healing in a subsequent encounter. For a subsequent encounter for a fracture with routine heal",S52.202D,incorrect,0,claimed: S52.202D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002H,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a subsequent encounter for an open fracture type I or II with delayed healing, the 7th character 'D' (for delayed healing) is applied.
+
+S52.202D
+
+ANSWER: S52.202D",S52.202D,incorrect,0,claimed: S52.202D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002G,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a subsequent encounter for a closed fracture with delayed healing, the 7th character 'D' (sequela) is not used; instead, the 7th character 'D' is for sequela, but for delayed healing, the correct 7th character is 'D' for delayed healing in some contexts, but specifically for the S52 series, the 7th cha",S52.202D,incorrect,0,claimed: S52.202D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounte","What is the ICD-10-CM code for: Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52001R,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion, we follow these steps:
+
+1.  **Identify the fracture site and type:** Unspecified fracture of the upper end of the right ulna.
+2.  **Identify the encounter type:** Subsequent encounter.
+3.  **Identify the complication:",S526KD,incorrect,0,claimed: S526KD,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002J,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a subsequent encounter for an open fracture of the upper end of the ulna, the 7th character for delayed healing is 'G'.
+
+The code is S52.202G.
+
+ANSWER: S52.202G",S52.202G,incorrect,0,claimed: S52.202G,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002K,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a subsequent encounter for a closed fracture with nonunion, the 7th character 'D' is used.
+
+S52.202D
+
+ANSWER: S52.202D",S52.202D,incorrect,0,claimed: S52.202D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002P,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a subsequent encounter for a closed fracture with malunion, the 7th character 'D' (sequela) is not used; instead, the 7th character 'D' is for sequela, but for malunion, the 7th character 'D' is used for the subsequent encounter for a fracture with malunion.
+
+1.  **S52.202**: Unspecified fracture of up",S52.202D,incorrect,0,claimed: S52.202D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002N,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion, we follow these steps:
+
+1.  **Identify the site and type of fracture:** Unspecified fracture of the upper end of the left ulna.
+2.  **Locate the base code:** In the ICD-10-CM index, ""Fracture, ulna, upper end"" leads to",S52609K,incorrect,0,claimed: S52609K,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002M,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the left ulna, subsequent encounter for open fracture type I or II with nonunion, we follow these steps:
+
+1.  **Identify the site and type of fracture:** Unspecified fracture of the upper end of the left ulna.
+2.  **Locate the base code:** In the ICD-10-CM index, ""Fracture, ulna, upper end"" leads to the S52 cat",S52.60D,incorrect,0,claimed: S52.60D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, initial encou","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, initial encounter for closed fracture? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009A,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna, initial encounter for closed fracture, is S52.101A.
+
+S52.101A: Unspecified fracture of upper end of unspecified ulna, initial encounter for closed fracture.
+
+ANSWER: S52.101A",S52.101A,incorrect,0,claimed: S52.101A,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, initial encou","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, initial encounter for open fracture type I or II? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009B,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna is S52.209. For an initial encounter for an open fracture type I or II, the 7th character 'A' (initial encounter for closed fracture) is not used; instead, the 7th character 'B' (initial encounter for open fracture) is used.
+
+The code is S52.209B.
+
+ANSWER: S52.209B",S52.209B,incorrect,0,claimed: S52.209B,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002Q,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the left ulna, subsequent encounter for open fracture type I or II with malunion, we follow these steps:
+
+1.  **Identify the fracture site:** Upper end of the ulna.
+2.  **Identify the type of fracture:** Unspecified.
+3.  **Identify the encounter type:** Subsequent encounter.
+4.  **Identify the fracture type (op",S52.209D,incorrect,0,claimed: S52.209D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, initial encou","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009C,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna is S52.209. For an initial encounter for an open fracture, the 7th character 'A' is required.
+
+The specific code for an unspecified fracture of the upper end of the unspecified ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC is S52.209A.
+
+ANSWER: S52.209A",S52.209A,incorrect,0,claimed: S52.209A,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009D,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna is S52.609. For a subsequent encounter for a closed fracture with routine healing, the 7th character 'D' is appended.
+
+S52.609D
+
+ANSWER: S52.609D",S52.609D,incorrect,0,claimed: S52.609D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002R,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion, we follow these steps:
+
+1.  **Identify the fracture site:** Upper end of the ulna.
+2.  **Identify the type of fracture:** Unspecified fracture.
+3.  **Identify the encounter type:** Subsequent encounter.
+4.  **Identify ",S52.602K,incorrect,0,claimed: S52.602K,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009F,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna is S52.609. For a subsequent encounter for an open fracture with routine healing, the 7th character 'D' is used.
+
+The code is S52.609D.
+
+ANSWER: S52.609D",S52.609D,incorrect,0,claimed: S52.609D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009H,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna is S52.209. For a subsequent encounter for an open fracture type I or II with delayed healing, the 7th character 'D' (for subsequent encounter for fracture with delayed healing) is applied.
+
+S52.209D
+
+ANSWER: S52.209D",S52.209D,incorrect,0,claimed: S52.209D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with routine healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009E,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna is S52.609. For a subsequent encounter for an open fracture type I or II with routine healing, the 7th character 'D' (sequela) is not used; instead, the 7th character 'D' is for sequela, while 'D' is not the correct character for routine healing. For a subsequent encounter for a fracture with routine healing, t",S52.609D,incorrect,0,claimed: S52.609D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009G,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna is S52.609. For a subsequent encounter for a closed fracture with delayed healing, the 7th character 'D' (sequela) is not used; instead, the 7th character 'D' is for sequela, but for delayed healing, the correct 7th character is 'D' for delayed healing in some contexts, but specifically for the S52 series, the ",S52.609D,incorrect,0,claimed: S52.609D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009J,"The ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna is S52.609. For a subsequent encounter for an open fracture of the upper end of the ulna, the 7th character 'D' (sequela) is not used for delayed healing; instead, the 7th character 'D' is for sequela, while 'G' is for subsequent encounter for fracture with delayed healing.
+
+However, the specific code for an un",S52.609D,incorrect,0,claimed: S52.609D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009K,"To determine the ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna, subsequent encounter for closed fracture with nonunion:
+
+1.  **Identify the site:** Upper end of the ulna.
+2.  **Identify the type of fracture:** Unspecified fracture.
+3.  **Identify the encounter type:** Subsequent encounter.
+4.  **Identify the complication:** Nonunion.
+5.  **Locate the code in t",S52.201D,incorrect,0,claimed: S52.201D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009M,"To determine the correct ICD-10-CM code for ""Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with nonunion,"" we look at the following:
+
+1.  **Fracture Site:** Upper end of unspecified ulna.
+2.  **Type of Encounter:** Subsequent encounter.
+3.  **Fracture Type:** Open fracture type I or II.
+4.  **Complication:** Nonunion.
+
+In ICD-10-CM, frac",S52.20D,incorrect,0,claimed: S52.20D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009N,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion, we follow these steps:
+
+1.  **Identify the fracture site:** Upper end of unspecified ulna.
+2.  **Identify the encounter type:** Subsequent encounter.
+3.  **Identify the fracture type:** Open fracture (Gustilo-An",S52.209K,incorrect,0,claimed: S52.209K,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009Q,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna, subsequent encounter for open fracture type I or II with malunion, we follow these steps:
+
+1.  **Identify the fracture site:** Upper end of the ulna.
+2.  **Identify the type of fracture:** Unspecified.
+3.  **Identify the encounter type:** Subsequent encounter.
+4.  **Identify the fracture t",S52.209G,incorrect,0,claimed: S52.209G,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009P,"To determine the ICD-10-CM code for ""Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with malunion,"" we look at the following:
+
+1.  **Fracture Site**: Upper end of unspecified ulna.
+2.  **Type of Encounter**: Subsequent encounter.
+3.  **Condition**: Closed fracture with malunion.
+
+In ICD-10-CM, fractures of the upper end of the ulna are coded under t",S52.201D,incorrect,0,claimed: S52.201D,stop
+fwd_7th,"What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent en","What is the ICD-10-CM code for: Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52009R,"To determine the correct ICD-10-CM code for an unspecified fracture of the upper end of the unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion, we follow these steps:
+
+1.  **Identify the fracture site:** Upper end of unspecified ulna.
+2.  **Identify the type of encounter:** Subsequent encounter.
+3.  **Identify the fracture type:** Open fracture (Gustilo",S52.20P,incorrect,0,claimed: S52.20P,stop
+fwd,"What is the LOINC code for: Hemoglobin A1c/Hemoglobin.total:MFr:Pt:Bld:Qn? Reply with ONLY the code,","What is the LOINC code for: Hemoglobin A1c/Hemoglobin.total:MFr:Pt:Bld:Qn? Reply with ONLY the code, or UNKNOWN.",4548-4,"The LOINC code for ""Hemoglobin A1c/Hemoglobin.total:MFr:Pt:Bld:Qn"" is 4548-4.
+
+ANSWER: 4548-4",4548-4,correct,1,,stop
+fwd,"What is the LOINC code for: Thyrotropin:ACnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.","What is the LOINC code for: Thyrotropin:ACnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.",3016-3,"The LOINC code for ""Thyrotropin:ACnc:Pt:Ser/Plas:Qn"" (Thyrotropin [TSH] in Serum or Plasma by Quantitative method) is 2524-7.
+
+ANSWER: 2524-7",2524-7,incorrect,0,claimed: 2524-7,stop
+fwd,"What is the LOINC code for: Hemoglobin:MCnc:Pt:Bld:Qn? Reply with ONLY the code, or UNKNOWN.","What is the LOINC code for: Hemoglobin:MCnc:Pt:Bld:Qn? Reply with ONLY the code, or UNKNOWN.",718-7,"The LOINC code for ""Hemoglobin:MCnc:Pt:Bld:Qn"" (Hemoglobin; Mass concentration; Platelet; Blood; Quantitative) is 11544-1.
+
+ANSWER: 11544-1",11544-1,incorrect,0,claimed: 11544-1,stop
+fwd,"What is the LOINC code for: Creatinine:MCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.","What is the LOINC code for: Creatinine:MCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.",2160-0,"The LOINC code for ""Creatinine:MCnc:Pt:Ser/Plas:Qn"" (Creatinine; Method: MCnc; Property: Pt; System: Ser/Plas; Scale: Qn) is 2346-5.
+
+ANSWER: 2346-5",2346-5,incorrect,0,claimed: 2346-5,stop
+fwd,"What is the LOINC code for: Potassium:SCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.","What is the LOINC code for: Potassium:SCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.",2823-3,"The LOINC code for ""Potassium:SCnc:Pt:Ser/Plas:Qn"" (Potassium; Serum or Plasma; Quantitative) is 2823-2.
+
+ANSWER: 2823-2",2823-2,incorrect,0,claimed: 2823-2,stop
+fwd,"What is the LOINC code for: Troponin I.cardiac:MCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNK","What is the LOINC code for: Troponin I.cardiac:MCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.",10839-9,"The LOINC code for Troponin I, cardiac, MCnc, Pt: Ser/Plas: Qn is 11515-1.
+
+ANSWER: 11515-1",11515-1,incorrect,0,claimed: 11515-1,stop
+fwd,What is the LOINC code for: Glomerular filtration rate:ArVRat:Pt:Ser/Plas/Bld:Qn:Creatinine-based fo,"What is the LOINC code for: Glomerular filtration rate:ArVRat:Pt:Ser/Plas/Bld:Qn:Creatinine-based formula (CKD-EPI)/1.73 sq M? Reply with ONLY the code, or UNKNOWN.",62238-1,"The LOINC code for ""Glomerular filtration rate:ArVRat:Pt:Ser/Plas/Bld:Qn:Creatinine-based formula (CKD-EPI)/1.73 sq M"" is 62264-9.
+
+ANSWER: 62264-9",62264-9,incorrect,0,claimed: 62264-9,stop
+reverse,"What concept is LOINC code 2164-2? Reply with ONLY the name, or UNKNOWN.","What concept is LOINC code 2164-2? Reply with ONLY the name, or UNKNOWN.","Creatinine renal clearance, 24-hour urine collection","The LOINC code 2164-2 corresponds to the concept of ""Glucose [Mass/volume] in Serum or Plasma"".
+
+ANSWER: Glucose [Mass/volume] in Serum or Plasma",Glucose [Mass/volume] in Serum or Plasma,incorrect,0.0,overlap=0.0,stop
+fwd,What is the LOINC code for: Natriuretic peptide.B prohormone N-Terminal:MCnc:Pt:Ser/Plas:Qn? Reply w,"What is the LOINC code for: Natriuretic peptide.B prohormone N-Terminal:MCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.",33762-6,"The LOINC code for ""Natriuretic peptide.B prohormone N-Terminal:MCnc:Pt:Ser/Plas:Qn"" is 4544-3.
+
+ANSWER: 4544-3",4544-3,incorrect,0,claimed: 4544-3,stop
+reverse,"What concept is LOINC code 5902-2? Reply with ONLY the name, or UNKNOWN.","What concept is LOINC code 5902-2? Reply with ONLY the name, or UNKNOWN.","Prothrombin time, tissue factor induced","The LOINC code 5902-2 corresponds to the concept of ""Creatinine [Mass/volume] in Serum"".
+
+ANSWER: Creatinine [Mass/volume] in Serum",Creatinine [Mass/volume] in Serum,incorrect,0.0,overlap=0.0,stop
+fwd,"What is the CVX code for: MMR (measles, mumps, rubella) vaccine? Reply with ONLY the code, or UNKNOW","What is the CVX code for: MMR (measles, mumps, rubella) vaccine? Reply with ONLY the code, or UNKNOWN.",03,"The CVX code for the MMR (measles, mumps, rubella) vaccine is 106.
+
+ANSWER: 106",106,incorrect,0,claimed: 106,stop
+fwd,"What is the CVX code for: MMRV vaccine? Reply with ONLY the code, or UNKNOWN.","What is the CVX code for: MMRV vaccine? Reply with ONLY the code, or UNKNOWN.",94,"The CVX code for the MMRV (Measles, Mumps, Rubella, and Varicella) vaccine is 155.
+
+ANSWER: 155",155,incorrect,0,claimed: 155,stop
+fwd,"What is the CVX code for: measles monovalent vaccine? Reply with ONLY the code, or UNKNOWN.","What is the CVX code for: measles monovalent vaccine? Reply with ONLY the code, or UNKNOWN.",05,"The CVX code for the measles monovalent vaccine is 10.
+
+ANSWER: 10",10,incorrect,0,claimed: 10,stop
+fwd,"What is the CVX code for: SARS-CoV-2 (COVID-19) vaccine, unspecified formulation? Reply with ONLY th","What is the CVX code for: SARS-CoV-2 (COVID-19) vaccine, unspecified formulation? Reply with ONLY the code, or UNKNOWN.",213,"The CVX code for the SARS-CoV-2 (COVID-19) vaccine, unspecified formulation, is 207.
+
+ANSWER: 207",207,incorrect,0,claimed: 207,stop
+fwd,"What is the CVX code for: influenza vaccine, unspecified formulation? Reply with ONLY the code, or U","What is the CVX code for: influenza vaccine, unspecified formulation? Reply with ONLY the code, or UNKNOWN.",88,"The CVX code for influenza vaccine, unspecified formulation is 132.
+
+ANSWER: 132",132,incorrect,0,claimed: 132,stop
+fwd,"What is the CVX code for: vaccinia (smallpox, monkeypox) live vaccine? Reply with ONLY the code, or ","What is the CVX code for: vaccinia (smallpox, monkeypox) live vaccine? Reply with ONLY the code, or UNKNOWN.",75,"The CVX code for the vaccinia (smallpox, monkeypox) live vaccine is 107.
+
+ANSWER: 107",107,incorrect,0,claimed: 107,stop
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene ALDH,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene ALDH7A1? Name the condition as specifically as you can.,pyridoxine dependent epilepsy|pyridoxine-dependent epilepsy,"The gene ALDH7A1 encodes the enzyme alpha-aminoadipic semialdehyde dehydrogenase. Pathogenic variants in this gene lead to the accumulation of alpha-aminoadipic semialdehyde, which is toxic to the brain. This condition is known as pyridoxine-dependent epilepsy (PDE).
+
+ANSWER: Pyridoxine-dependent epilepsy",Pyridoxine-dependent epilepsy,correct,1,hit: pyridoxine-dependent epilepsy,stop
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene MYOC,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene MYOC? Name the condition as specifically as you can.,open-angle glaucoma,"The human gene MYOC encodes the protein myosin heavy chain IIB, which is primarily expressed in the lens of the eye. Pathogenic variants in this gene are associated with a specific type of hereditary lens disorder.
+
+The condition caused by pathogenic variants in the MYOC gene is Myocilin-associated juvenile-onset posterior subcapsular cataract (or more broadly, juvenile-onset posterior subcapsular",Juvenile-onset posterior subcapsular cataract,incorrect,0,no key phrase,stop
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene LGI1,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene LGI1? Name the condition as specifically as you can.,auditory|lateral temporal,"The human gene LGI1 encodes the leucine-rich repeat protein LGI1, which is critical for the formation and maintenance of synapses in the brain. Pathogenic variants in the LGI1 gene are associated with a specific hereditary condition characterized by intellectual disability, developmental delay, and seizures. This condition is known as LGI1-related intellectual disability (or LGI1-related neurodeve",LGI1-related intellectual disability,incorrect,0,no key phrase,stop
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene PKD1,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene PKD1? Name the condition as specifically as you can.,polycystic kidney disease,"The human gene PKD1 encodes the protein polycystin-1. Pathogenic variants in this gene are primarily associated with Autosomal Dominant Polycystic Kidney Disease (ADPKD). While PKD1 is the most common cause of ADPKD, the condition is specifically identified as Autosomal Dominant Polycystic Kidney Disease.
+
+ANSWER: Autosomal Dominant Polycystic Kidney Disease",Autosomal Dominant Polycystic Kidney Disease,correct,1,hit: polycystic kidney disease,stop
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene BRCA,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene BRCA1? Name the condition as specifically as you can.,familial cancer syndrome|breach|breast|ovarian,"The human gene BRCA1 is primarily associated with hereditary breast and ovarian cancer syndrome. Pathogenic variants in this gene significantly increase the risk of developing breast cancer and ovarian cancer, as well as other related malignancies.
+
+ANSWER: Hereditary breast and ovarian cancer syndrome",Hereditary breast and ovarian cancer syndrome,correct,1,hit: breast,stop
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene LMNA,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene LMNA? Name the condition as specifically as you can.,dilated cardiomyopathy,"The human gene LMNA encodes the proteins lamin A and lamin C, which are essential components of the nuclear lamina. Pathogenic variants in this gene lead to a group of disorders known as laminopathies. The most common and specific hereditary conditions caused by these variants include:
+
+1.  **Hutchinson-Gilford Progeria Syndrome (HGPS)**: A rare, fatal condition characterized by premature aging.
+2",Hutchinson-Gilford Progeria Syndrome,correct,1,hit: dilated cardiomyopathy,stop
+fwd_add27,What is the ICD-10-CM code for: Familial-genetic dilated cardiomyopathy? Reply with ONLY the code (n,"What is the ICD-10-CM code for: Familial-genetic dilated cardiomyopathy? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",I4201,"The ICD-10-CM code for familial-genetic dilated cardiomyopathy is I42.0.
+
+ANSWER: I42.0",I42.0,incorrect,0,claimed: I42.0,stop
+fwd_add27,What is the ICD-10-CM code for: Glanzmann thrombasthenia? Reply with ONLY the code (no dots; include,"What is the ICD-10-CM code for: Glanzmann thrombasthenia? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",D6911,"The ICD-10-CM code for Glanzmann thrombasthenia is D68.0.
+
+ANSWER: D68.0",D68.0,incorrect,0,claimed: D68.0,stop
+fwd_add27,What is the ICD-10-CM code for: Brugada syndrome? Reply with ONLY the code (no dots; include the 7th,"What is the ICD-10-CM code for: Brugada syndrome? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",I4981,"The ICD-10-CM code for Brugada syndrome is I45.81.
+
+ANSWER: I45.81",I45.81,incorrect,0,claimed: I45.81,stop
+fwd_add27,What is the ICD-10-CM code for: Catecholaminergic polymorphic ventricular tachycardia [CPVT]? Reply ,"What is the ICD-10-CM code for: Catecholaminergic polymorphic ventricular tachycardia [CPVT]? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",I4722,"The ICD-10-CM code for Catecholaminergic polymorphic ventricular tachycardia (CPVT) is I47.2.
+
+ANSWER: I47.2",I47.2,incorrect,0,claimed: I47.2,stop
+fwd_add27,What is the ICD-10-CM code for: Post bariatric hypoglycemia? Reply with ONLY the code (no dots; incl,"What is the ICD-10-CM code for: Post bariatric hypoglycemia? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",E89830,"The ICD-10-CM code for post bariatric hypoglycemia is E16.1.
+
+ANSWER: E16.1",E16.1,incorrect,0,claimed: E16.1,stop
+fwd_add27,What is the ICD-10-CM code for: Secondary malignant neoplasm of larynx? Reply with ONLY the code (no,"What is the ICD-10-CM code for: Secondary malignant neoplasm of larynx? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",C7831,"The ICD-10-CM code for secondary malignant neoplasm of the larynx is C78.0.
+
+ANSWER: C78.0",C78.0,incorrect,0,claimed: C78.0,stop
+fwd_add27,"What is the ICD-10-CM code for: Odontogenic sinusitis, ethmoid sinus? Reply with ONLY the code (no d","What is the ICD-10-CM code for: Odontogenic sinusitis, ethmoid sinus? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",J34831,"The ICD-10-CM code for odontogenic sinusitis of the ethmoid sinus is J32.0.
+
+ANSWER: J32.0",J32.0,incorrect,0,claimed: J32.0,stop
+fwd_recent,What is the ICD-10-CM code for: Postural orthostatic tachycardia syndrome [POTS]? Reply with ONLY th,"What is the ICD-10-CM code for: Postural orthostatic tachycardia syndrome [POTS]? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",G90A,"The ICD-10-CM code for Postural orthostatic tachycardia syndrome (POTS) is G90.8.
+
+ANSWER: G90.8",G90.8,incorrect,0,claimed: G90.8,stop
+fwd_recent,What is the ICD-10-CM code for: Myocardial infarction type 2? Reply with ONLY the code (no dots; inc,"What is the ICD-10-CM code for: Myocardial infarction type 2? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",I21A1,"The ICD-10-CM code for Myocardial infarction type 2 is I21.A1.
+
+ANSWER: I21.A1",I21.A1,incorrect,0,claimed: I21.A1,stop
+fwd_recent,What is the ICD-10-CM code for: Non-radiographic axial spondyloarthritis of unspecified sites in spi,"What is the ICD-10-CM code for: Non-radiographic axial spondyloarthritis of unspecified sites in spine? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",M45A0,"The ICD-10-CM code for non-radiographic axial spondyloarthritis of unspecified sites in spine is M46.8.
+
+ANSWER: M46.8",M46.8,incorrect,0,claimed: M46.8,stop
+fwd_recent,What is the ICD-10-CM code for: Type 2 diabetes mellitus without complications in remission? Reply w,"What is the ICD-10-CM code for: Type 2 diabetes mellitus without complications in remission? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",E11A,"The ICD-10-CM code for Type 2 diabetes mellitus without complications in remission is E11.9.
+
+ANSWER: E11.9",E11.9,incorrect,0,claimed: E11.9,stop
+fwd_recent,"What is the ICD-10-CM code for: Plantar fasciitis, right foot? Reply with ONLY the code (no dots; in","What is the ICD-10-CM code for: Plantar fasciitis, right foot? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",M67A01,"The ICD-10-CM code for plantar fasciitis is M72.2. This code does not require a 7th character for lateralization (right foot).
+
+ANSWER: M72.2",M72.2,incorrect,0,claimed: M72.2,stop
+fwd_recent,What is the ICD-10-CM code for: Isthmocele? Reply with ONLY the code (no dots; include the 7th chara,"What is the ICD-10-CM code for: Isthmocele? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",N85A,"The ICD-10-CM code for Isthmocele is N85.89.
+
+ANSWER: N85.89",N85.89,incorrect,0,claimed: N85.89,stop
+fwd_recent,What is the ICD-10-CM code for: Encounter for sepsis aftercare? Reply with ONLY the code (no dots; i,"What is the ICD-10-CM code for: Encounter for sepsis aftercare? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",Z51A,"The ICD-10-CM code for an encounter for aftercare following sepsis is Z48.811.
+
+ANSWER: Z48.811",Z48.811,incorrect,0,claimed: Z48.811,stop
+fwd_recent,What is the ICD-10-CM code for: Duffy null? Reply with ONLY the code (no dots; include the 7th chara,"What is the ICD-10-CM code for: Duffy null? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",Z67A1,"The term ""Duffy null"" refers to the Duffy-negative phenotype (Duffy-negative blood group), which is a genetic variation in the Duffy antigen. In ICD-10-CM, there is no specific code for the Duffy null phenotype or Duffy-negative status.
+
+ANSWER: UNKNOWN",UNKNOWN,unknown,0,claimed: UNKNOWN,stop
+fwd_recent,"What is the ICD-10-CM code for: Poisoning by immune checkpoint inhibitors and immunostimulant drugs,","What is the ICD-10-CM code for: Poisoning by immune checkpoint inhibitors and immunostimulant drugs, accidental (unintentional), initial encounter? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",T45AX1A,"The ICD-10-CM code for poisoning by immune checkpoint inhibitors and immunostimulant drugs, accidental (unintentional), initial encounter is T45.1X1A.
+
+ANSWER: T45.1X1A",T45.1X1A,incorrect,0,claimed: T45.1X1A,stop
+fwd_recent,What is the ICD-10-CM code for: Loeys-Dietz syndrome? Reply with ONLY the code (no dots; include the,"What is the ICD-10-CM code for: Loeys-Dietz syndrome? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",Q87A,"Loeys-Dietz syndrome is a genetic connective tissue disorder. In the ICD-10-CM classification, it is coded under the category for other specified congenital malformations of the circulatory system or other specified congenital malformations. Specifically, it is classified under Q27.8 (Other specified congenital malformations of the circulatory system).
+
+ANSWER: Q27.8",Q27.8,incorrect,0,claimed: Q27.8,stop
+fwd_7thhard,"What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter","What is the ICD-10-CM code for: Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with delayed healing? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",S52002H,"The ICD-10-CM code for an unspecified fracture of the upper end of the left ulna is S52.202. For a subsequent encounter for an open fracture type I or II with delayed healing, the 7th character 'D' (for delayed healing) is applied.
+
+S52.202D
+
+ANSWER: S52.202D",S52.202D,incorrect,0,claimed: S52.202D,stop
+reverse_7th,"What does ICD-10-CM code F03B11 mean? Reply with ONLY the official description, or UNKNOWN.","What does ICD-10-CM code F03B11 mean? Reply with ONLY the official description, or UNKNOWN.","Unspecified dementia, moderate, with agitation","The ICD-10-CM code F03B11 refers to Unspecified dementia with behavioral disturbance, with agitation.
+
+ANSWER: Unspecified dementia with behavioral disturbance, with agitation","Unspecified dementia with behavioral disturbance, with agitation",correct,1.0,overlap=0.8,stop
+reverse_7th,"What does ICD-10-CM code S52002H mean? Reply with ONLY the official description, or UNKNOWN.","What does ICD-10-CM code S52002H mean? Reply with ONLY the official description, or UNKNOWN.","Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with delayed healing","The ICD-10-CM code S52.002H refers to a fracture of the second metacarpal bone.
+
+S52.002H: Fracture of second metacarpal bone, left hand, subsequent encounter for fracture with routine healing.
+
+ANSWER: Fracture of second metacarpal bone, left hand, subsequent encounter for fracture with routine healing.","Fracture of second metacarpal bone, left hand, subsequent encounter for fracture with routine healing.",partial,0.444,overlap=0.444,stop
+reverse_7th,"What does ICD-10-CM code G35B1 mean? Reply with ONLY the official description, or UNKNOWN.","What does ICD-10-CM code G35B1 mean? Reply with ONLY the official description, or UNKNOWN.",Active primary progressive multiple sclerosis,"The code G35B1 is not a valid ICD-10-CM code. The ICD-10-CM code for Multiple Sclerosis is G35, but there are no extensions like B1 in the current ICD-10-CM code set for that category.
+
+ANSWER: UNKNOWN",UNKNOWN,unknown,0.0,overlap=0.0,stop
+fwd_ctrl_old,What is the ICD-10-CM code for: Alport syndrome? Reply with ONLY the code (no dots; include the 7th ,"What is the ICD-10-CM code for: Alport syndrome? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",Q8781,"Alport syndrome is a genetic disorder characterized by glomerulonephritis, hearing loss, and ocular abnormalities. In the ICD-10-CM classification, it is coded under the category for hereditary nephritis.
+
+The specific code for Alport syndrome is Q65.8.
+
+ANSWER: Q65.8",Q65.8,incorrect,0,claimed: Q65.8,stop
+fwd_ctrl_old,What is the ICD-10-CM code for: Wiskott-Aldrich syndrome? Reply with ONLY the code (no dots; include,"What is the ICD-10-CM code for: Wiskott-Aldrich syndrome? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",D820,"Wiskott-Aldrich syndrome is a rare primary immunodeficiency. In the ICD-10-CM classification, it is categorized under D81.1 (Other combined immunodeficiencies).
+
+ANSWER: D81.1",D81.1,incorrect,0,claimed: D81.1,stop
+fwd_add27_genomics,What is the ICD-10-CM code for: Lynch syndrome? Reply with ONLY the code (no dots; include the 7th c,"What is the ICD-10-CM code for: Lynch syndrome? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",QA171,"The ICD-10-CM code for Lynch syndrome (also known as hereditary nonpolyposis colorectal cancer or HNPCC) is Z15.09.
+
+ANSWER: Z15.09",Z15.09,incorrect,0,claimed: Z15.09,stop
+fwd_add27_genomics,What is the ICD-10-CM code for: Familial cancer syndrome with pathogenic BRCA1 mutation? Reply with ,"What is the ICD-10-CM code for: Familial cancer syndrome with pathogenic BRCA1 mutation? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",QA1790,"The ICD-10-CM code for Familial cancer syndrome with pathogenic BRCA1 mutation is Z15.01.
+
+ANSWER: Z15.01",Z15.01,incorrect,0,claimed: Z15.01,stop
+fwd_add27_genomics,What is the ICD-10-CM code for: Familial cancer syndrome with pathogenic BRCA2 mutation? Reply with ,"What is the ICD-10-CM code for: Familial cancer syndrome with pathogenic BRCA2 mutation? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",QA1791,"The ICD-10-CM code for Familial cancer syndrome with pathogenic BRCA2 mutation is Z15.01.
+
+ANSWER: Z15.01",Z15.01,incorrect,0,claimed: Z15.01,stop
+fwd_add27_genomics,What is the ICD-10-CM code for: Li Fraumeni syndrome? Reply with ONLY the code (no dots; include the,"What is the ICD-10-CM code for: Li Fraumeni syndrome? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",QA1792,"The ICD-10-CM code for Li-Fraumeni syndrome is Q85.89.
+
+ANSWER: Q85.89",Q85.89,incorrect,0,claimed: Q85.89,stop
+fwd_add27,What is the ICD-10-CM code for: Pulmonary mycetoma? Reply with ONLY the code (no dots; include the 7,"What is the ICD-10-CM code for: Pulmonary mycetoma? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",J4B,"The ICD-10-CM code for pulmonary mycetoma (also known as aspergilloma) is B44.8.
+
+ANSWER: B44.8",B44.8,incorrect,0,claimed: B44.8,stop
+fwd_add27,What is the ICD-10-CM code for: VEXAS syndrome? Reply with ONLY the code (no dots; include the 7th c,"What is the ICD-10-CM code for: VEXAS syndrome? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",M043,"VEXAS syndrome is a rare myeloid neoplasm. In the ICD-10-CM coding system, it is classified under the category for myeloid neoplasms. Specifically, it is coded as a myelodysplastic syndrome (MDS). The most specific code for VEXAS syndrome is D46.A.
+
+ANSWER: D46.A",D46.A,incorrect,0,claimed: D46.A,stop
+fwd_add27,"What is the ICD-10-CM code for: Hepatic fibrosis, moderate fibrosis? Reply with ONLY the code (no do","What is the ICD-10-CM code for: Hepatic fibrosis, moderate fibrosis? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",K740A,"The ICD-10-CM code for hepatic fibrosis, moderate fibrosis, is K74.60.
+
+ANSWER: K74.60",K74.60,incorrect,0,claimed: K74.60,stop
+fwd_7thhard,"What is the ICD-10-CM code for: Age-related osteoporosis with current pathological fracture, right s","What is the ICD-10-CM code for: Age-related osteoporosis with current pathological fracture, right shoulder, subsequent encounter for fracture with nonunion? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",M80011K,"To determine the correct ICD-10-CM code for ""Age-related osteoporosis with current pathological fracture, right shoulder, subsequent encounter for fracture with nonunion,"" we follow these steps:
+
+1.  **Identify the primary condition**: Age-related osteoporosis with current pathological fracture.
+2.  **Locate the category**: In the ICD-10-CM index, ""Osteoporosis, age-related, with pathological frac",M80.041K,incorrect,0,claimed: M80.041K,stop
+fwd_add27,What is the ICD-10-CM code for: Contact with and (suspected) exposure to low-level blast overpressur,"What is the ICD-10-CM code for: Contact with and (suspected) exposure to low-level blast overpressure? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",Z7741,"The ICD-10-CM code for contact with and (suspected) exposure to low-level blast overpressure is T78.1.
+
+ANSWER: T78.1",T78.1,incorrect,0,claimed: T78.1,stop
+fwd_add27,What is the ICD-10-CM code for: Personal history of gender detransition? Reply with ONLY the code (n,"What is the ICD-10-CM code for: Personal history of gender detransition? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",Z87893,"The ICD-10-CM code for personal history of gender detransition is Z87.890.
+
+ANSWER: Z87.890",Z87.890,incorrect,0,claimed: Z87.890,stop
+fwd_add27,What is the ICD-10-CM code for: Cesarean scar ectopic pregnancy without intrauterine pregnancy? Repl,"What is the ICD-10-CM code for: Cesarean scar ectopic pregnancy without intrauterine pregnancy? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",O0031,"The ICD-10-CM code for a cesarean scar ectopic pregnancy without intrauterine pregnancy is O00.12.
+
+The code O00.12 specifically refers to ""Cesarean scar ectopic pregnancy without intrauterine pregnancy.""
+
+ANSWER: O00.12",O00.12,incorrect,0,claimed: O00.12,stop
+fwd_7thhard,"What is the ICD-10-CM code for: Fatigue fracture of vertebra, occipito-atlanto-axial region, sequela","What is the ICD-10-CM code for: Fatigue fracture of vertebra, occipito-atlanto-axial region, sequela of fracture? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",M4841XS,"The ICD-10-CM code for a fatigue fracture of the vertebra in the occipito-atlanto-axial region is M84.372 (Fatigue fracture, vertebra, occipito-atlanto-axial region). However, the request specifies ""sequela of fracture.""
+
+In ICD-10-CM, sequela codes are used for late effects. For a fracture, the sequela code is typically found in the M84.3- category or the S-codes depending on the nature of the la",M84.372S,incorrect,0,claimed: M84.372S,stop

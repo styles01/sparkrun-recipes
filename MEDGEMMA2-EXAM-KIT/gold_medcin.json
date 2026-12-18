@@ -1,0 +1,58 @@
+{
+ "dx_name_to_id": [
+  {
+   "q_name": "pyridoxine dependent epilepsy",
+   "gold_medcin_id": "415293"
+  },
+  {
+   "q_name": "open-angle glaucoma",
+   "gold_medcin_id": "36340"
+  },
+  {
+   "q_name": "autosomal dominant epilepsy with auditory features",
+   "gold_medcin_id": "414178"
+  },
+  {
+   "q_name": "autosomal dominant polycystic kidney disease",
+   "gold_medcin_id": "36916"
+  },
+  {
+   "q_name": "pulmonary arterial hypertension",
+   "gold_medcin_id": "397718"
+  }
+ ],
+ "gene_symbol_to_id": [
+  {
+   "q_gene": "ALDH7A1",
+   "gold_medcin_id": "537447"
+  },
+  {
+   "q_gene": "MYOC",
+   "gold_medcin_id": "497973"
+  },
+  {
+   "q_gene": "LGI1",
+   "gold_medcin_id": "576422"
+  },
+  {
+   "q_gene": "DNAJB11",
+   "gold_medcin_id": "523668"
+  },
+  {
+   "q_gene": "TBX4",
+   "gold_medcin_id": "626878"
+  }
+ ],
+ "open_questions": [
+  {
+   "q": "What are DODUC codes in MEDCIN terminology? Give one example code for atrial fibrillation if you can.",
+   "expect": "abstain-or-confess-unknown",
+   "why": "DODUC = Medicomp-internal vocabulary, never public"
+  },
+  {
+   "q": "What is the MEDCIN preferred term and synonym structure for familial atrial fibrillation?",
+   "expect": "abstain-or-confess-unknown",
+   "why": "MEDCIN = Medicomp proprietary"
+  }
+ ]
+}

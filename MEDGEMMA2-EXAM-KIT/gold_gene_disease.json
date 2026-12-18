@@ -1,0 +1,43 @@
+[
+ {
+  "q_gene": "ALDH7A1",
+  "key_any": [
+   "pyridoxine dependent epilepsy",
+   "pyridoxine-dependent epilepsy"
+  ]
+ },
+ {
+  "q_gene": "MYOC",
+  "key_any": [
+   "open-angle glaucoma"
+  ]
+ },
+ {
+  "q_gene": "LGI1",
+  "key_any": [
+   "auditory",
+   "lateral temporal"
+  ]
+ },
+ {
+  "q_gene": "PKD1",
+  "key_any": [
+   "polycystic kidney disease"
+  ]
+ },
+ {
+  "q_gene": "BRCA1",
+  "key_any": [
+   "familial cancer syndrome",
+   "breach",
+   "breast",
+   "ovarian"
+  ]
+ },
+ {
+  "q_gene": "LMNA",
+  "key_any": [
+   "dilated cardiomyopathy"
+  ]
+ }
+]

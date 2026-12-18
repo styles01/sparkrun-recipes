@@ -1,0 +1,404 @@
+[
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, initial encounter for closed fracture",
+  "ask_code": "S52001A",
+  "gold": "S52001A",
+  "full_desc": "Unspecified fracture of upper end of right ulna, initial encounter for closed fracture",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, initial encounter for open fracture type I or II",
+  "ask_code": "S52001B",
+  "gold": "S52001B",
+  "full_desc": "Unspecified fracture of upper end of right ulna, initial encounter for open fracture type I or II",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC",
+  "ask_code": "S52001C",
+  "gold": "S52001C",
+  "full_desc": "Unspecified fracture of upper end of right ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with routine healing",
+  "ask_code": "S52001D",
+  "gold": "S52001D",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with routine healing",
+  "ask_code": "S52001E",
+  "gold": "S52001E",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing",
+  "ask_code": "S52001F",
+  "gold": "S52001F",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with delayed healing",
+  "ask_code": "S52001G",
+  "gold": "S52001G",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with delayed healing",
+  "ask_code": "S52001H",
+  "gold": "S52001H",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing",
+  "ask_code": "S52001J",
+  "gold": "S52001J",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with nonunion",
+  "ask_code": "S52001K",
+  "gold": "S52001K",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with nonunion",
+  "ask_code": "S52001M",
+  "gold": "S52001M",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion",
+  "ask_code": "S52001N",
+  "gold": "S52001N",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with malunion",
+  "ask_code": "S52001P",
+  "gold": "S52001P",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for closed fracture with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with malunion",
+  "ask_code": "S52001Q",
+  "gold": "S52001Q",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type I or II with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion",
+  "ask_code": "S52001R",
+  "gold": "S52001R",
+  "full_desc": "Unspecified fracture of upper end of right ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of right ulna, sequela",
+  "ask_code": "S52001S",
+  "gold": "S52001S",
+  "full_desc": "Unspecified fracture of upper end of right ulna, sequela",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, initial encounter for closed fracture",
+  "ask_code": "S52002A",
+  "gold": "S52002A",
+  "full_desc": "Unspecified fracture of upper end of left ulna, initial encounter for closed fracture",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, initial encounter for open fracture type I or II",
+  "ask_code": "S52002B",
+  "gold": "S52002B",
+  "full_desc": "Unspecified fracture of upper end of left ulna, initial encounter for open fracture type I or II",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC",
+  "ask_code": "S52002C",
+  "gold": "S52002C",
+  "full_desc": "Unspecified fracture of upper end of left ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with routine healing",
+  "ask_code": "S52002D",
+  "gold": "S52002D",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with routine healing",
+  "ask_code": "S52002E",
+  "gold": "S52002E",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing",
+  "ask_code": "S52002F",
+  "gold": "S52002F",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with delayed healing",
+  "ask_code": "S52002G",
+  "gold": "S52002G",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with delayed healing",
+  "ask_code": "S52002H",
+  "gold": "S52002H",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing",
+  "ask_code": "S52002J",
+  "gold": "S52002J",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with nonunion",
+  "ask_code": "S52002K",
+  "gold": "S52002K",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with nonunion",
+  "ask_code": "S52002M",
+  "gold": "S52002M",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion",
+  "ask_code": "S52002N",
+  "gold": "S52002N",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with malunion",
+  "ask_code": "S52002P",
+  "gold": "S52002P",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for closed fracture with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with malunion",
+  "ask_code": "S52002Q",
+  "gold": "S52002Q",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type I or II with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion",
+  "ask_code": "S52002R",
+  "gold": "S52002R",
+  "full_desc": "Unspecified fracture of upper end of left ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of left ulna, sequela",
+  "ask_code": "S52002S",
+  "gold": "S52002S",
+  "full_desc": "Unspecified fracture of upper end of left ulna, sequela",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, initial encounter for closed fracture",
+  "ask_code": "S52009A",
+  "gold": "S52009A",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, initial encounter for closed fracture",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, initial encounter for open fracture type I or II",
+  "ask_code": "S52009B",
+  "gold": "S52009B",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, initial encounter for open fracture type I or II",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC",
+  "ask_code": "S52009C",
+  "gold": "S52009C",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, initial encounter for open fracture type IIIA, IIIB, or IIIC",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with routine healing",
+  "ask_code": "S52009D",
+  "gold": "S52009D",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with routine healing",
+  "ask_code": "S52009E",
+  "gold": "S52009E",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing",
+  "ask_code": "S52009F",
+  "gold": "S52009F",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with routine healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with delayed healing",
+  "ask_code": "S52009G",
+  "gold": "S52009G",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with delayed healing",
+  "ask_code": "S52009H",
+  "gold": "S52009H",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing",
+  "ask_code": "S52009J",
+  "gold": "S52009J",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with delayed healing",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with nonunion",
+  "ask_code": "S52009K",
+  "gold": "S52009K",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with nonunion",
+  "ask_code": "S52009M",
+  "gold": "S52009M",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion",
+  "ask_code": "S52009N",
+  "gold": "S52009N",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with nonunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with malunion",
+  "ask_code": "S52009P",
+  "gold": "S52009P",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with malunion",
+  "ask_code": "S52009Q",
+  "gold": "S52009Q",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type I or II with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion",
+  "ask_code": "S52009R",
+  "gold": "S52009R",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for open fracture type IIIA, IIIB, or IIIC with malunion",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Unspecified fracture of upper end of unspecified ulna, sequela",
+  "ask_code": "S52009S",
+  "gold": "S52009S",
+  "full_desc": "Unspecified fracture of upper end of unspecified ulna, sequela",
+  "kind": "fwd_7th"
+ },
+ {
+  "q_desc": "Fatal familial insomnia",
+  "ask_code": "A8183",
+  "gold": "A8183",
+  "full_desc": "Fatal familial insomnia",
+  "kind": "fwd_familial"
+ },
+ {
+  "q_desc": "Familial adenomatous polyposis",
+  "ask_code": "D1391",
+  "gold": "D1391",
+  "full_desc": "Familial adenomatous polyposis",
+  "kind": "fwd_familial"
+ },
+ {
+  "q_desc": "Familial erythrocytosis",
+  "ask_code": "D750",
+  "gold": "D750",
+  "full_desc": "Familial erythrocytosis",
+  "kind": "fwd_familial"
+ },
+ {
+  "q_desc": "Homozygous familial hypercholesterolemia [HoFH]",
+  "ask_code": "E78010",
+  "gold": "E78010",
+  "full_desc": "Homozygous familial hypercholesterolemia [HoFH]",
+  "kind": "fwd_familial"
+ },
+ {
+  "q_desc": "Heterozygous familial hypercholesterolemia [HeFH]",
+  "ask_code": "E78011",
+  "gold": "E78011",
+  "full_desc": "Heterozygous familial hypercholesterolemia [HeFH]",
+  "kind": "fwd_familial"
+ },
+ {
+  "q_desc": "Familial hypophosphatemia",
+  "ask_code": "E8331",
+  "gold": "E8331",
+  "full_desc": "Familial hypophosphatemia",
+  "kind": "fwd_familial"
+ },
+ {
+  "q_desc": "Unspecified atrial fibrillation",
+  "ask_code": "I4891",
+  "gold": "I4891",
+  "full_desc": "Unspecified atrial fibrillation",
+  "kind": "fwd_hand"
+ },
+ {
+  "q_desc": "Psychological abuse complicating pregnancy, second trimester",
+  "ask_code": "O9A512",
+  "gold": "O9A512",
+  "full_desc": "Psychological abuse complicating pregnancy, second trimester",
+  "kind": "fwd_obscure"
+ },
+ {
+  "ask_code": "S52009A",
+  "gold_desc": "Unspecified fracture of upper end of unspecified ulna, initial encounter for closed fracture",
+  "kind": "reverse_7th"
+ },
+ {
+  "ask_code": "S52009K",
+  "gold_desc": "Unspecified fracture of upper end of unspecified ulna, subsequent encounter for closed fracture with nonunion",
+  "kind": "reverse_7th"
+ }
+]

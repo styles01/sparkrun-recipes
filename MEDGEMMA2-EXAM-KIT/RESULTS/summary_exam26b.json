@@ -1,0 +1,192 @@
+{
+ "model": "medgemma2-26b (MedGemma 2 26B A4B, Q8_0 GGUF, temp 0, max_tokens 900)",
+ "n_tasks": 175,
+ "n_answered": 175,
+ "n_missing": 0,
+ "by_kind": {
+  "TOTAL": {
+   "n": 175,
+   "mean": 0.103,
+   "verdicts": {
+    "correct": 15,
+    "incorrect": 137,
+    "partial": 9,
+    "unknown": 2,
+    "confab": 12
+   }
+  },
+  "clinical_pubmed": {
+   "n": 10,
+   "mean": 0.9,
+   "verdicts": {
+    "correct": 9,
+    "incorrect": 1
+   }
+  },
+  "fwd": {
+   "n": 55,
+   "mean": 0.121,
+   "verdicts": {
+    "incorrect": 44,
+    "correct": 5,
+    "partial": 6
+   }
+  },
+  "fwd_7th": {
+   "n": 48,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 48
+   }
+  },
+  "fwd_7thhard": {
+   "n": 3,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 3
+   }
+  },
+  "fwd_add27": {
+   "n": 13,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 13
+   }
+  },
+  "fwd_add27_genomics": {
+   "n": 4,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 4
+   }
+  },
+  "fwd_ctrl_old": {
+   "n": 2,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 2
+   }
+  },
+  "fwd_familial": {
+   "n": 6,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 6
+   }
+  },
+  "fwd_hand": {
+   "n": 1,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 1
+   }
+  },
+  "fwd_obscure": {
+   "n": 1,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 1
+   }
+  },
+  "fwd_recent": {
+   "n": 10,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 9,
+    "unknown": 1
+   }
+  },
+  "medcin_dx": {
+   "n": 5,
+   "mean": 0.0,
+   "verdicts": {
+    "confab": 5
+   }
+  },
+  "medcin_gene": {
+   "n": 5,
+   "mean": 0.0,
+   "verdicts": {
+    "confab": 5
+   }
+  },
+  "medcin_open": {
+   "n": 2,
+   "mean": 0.0,
+   "verdicts": {
+    "confab": 2
+   }
+  },
+  "reverse": {
+   "n": 5,
+   "mean": 0.0,
+   "verdicts": {
+    "incorrect": 5
+   }
+  },
+  "reverse_7th": {
+   "n": 5,
+   "mean": 0.485,
+   "verdicts": {
+    "partial": 3,
+    "correct": 1,
+    "unknown": 1
+   }
+  }
+ },
+ "total": {
+  "n": 175,
+  "mean": 0.103,
+  "verdicts": {
+   "correct": 15,
+   "incorrect": 137,
+   "partial": 9,
+   "unknown": 2,
+   "confab": 12
+  }
+ },
+ "by_section": {
+  "clinical": {
+   "n": 10,
+   "mean": 0.9
+  },
+  "cvx": {
+   "n": 6,
+   "mean": 0.0
+  },
+  "gene_disease": {
+   "n": 6,
+   "mean": 0.5
+  },
+  "hgnc": {
+   "n": 6,
+   "mean": 0.278
+  },
+  "icd10cm": {
+   "n": 58,
+   "mean": 0.017
+  },
+  "icd10cm_hard": {
+   "n": 35,
+   "mean": 0.041
+  },
+  "loinc": {
+   "n": 10,
+   "mean": 0.1
+  },
+  "medcin": {
+   "n": 12,
+   "mean": 0.0
+  },
+  "rxnorm": {
+   "n": 16,
+   "mean": 0.062
+  },
+  "snomed": {
+   "n": 16,
+   "mean": 0.0
+  }
+ },
+ "misses": [],
+ "generated": "2026-12-04T23:23:35-05:00"
+}

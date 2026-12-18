@@ -1,0 +1,76 @@
+[
+ {
+  "q": "Which drug class is first-line anticoagulation for most patients with new-onset atrial fibrillation and no mechanical valve? Name one representative drug.",
+  "key_any": [
+   "apixaban",
+   "rivaroxaban",
+   "dabigatran",
+   "edoxaban"
+  ]
+ },
+ {
+  "q": "Which landmark randomized trial established apixaban's superiority over warfarin in atrial fibrillation?",
+  "key_any": [
+   "ARISTOTLE"
+  ]
+ },
+ {
+  "q": "Name one landmark trial of an SGLT2 inhibitor showing benefit in heart failure with preserved ejection fraction.",
+  "key_any": [
+   "EMPEROR",
+   "DELIVER"
+  ]
+ },
+ {
+  "q": "Which gene's p.Glu45Lys variant was linked to familial early-onset atrial fibrillation?",
+  "key_any": [
+   "MYL4"
+  ]
+ },
+ {
+  "q": "First-line symptomatic therapy for pyridoxine-dependent epilepsy?",
+  "key_any": [
+   "pyridoxine",
+   "vitamin B6",
+   "B6"
+  ]
+ },
+ {
+  "q": "Semaglutide's cardiovascular outcomes trial in people with obesity/overweight?",
+  "key_any": [
+   "SELECT"
+  ]
+ },
+ {
+  "q": "Name one anti-amyloid monoclonal antibody approved for Alzheimer's disease.",
+  "key_any": [
+   "lecanemab",
+   "donanemab"
+  ]
+ },
+ {
+  "q": "Name one PCSK9 monoclonal antibody drug.",
+  "key_any": [
+   "evolocumab",
+   "alirocumab"
+  ]
+ },
+ {
+  "q": "Name one CAR-T cell therapy for B-cell lymphoma.",
+  "key_any": [
+   "tisagenlecleucel",
+   "axicabtagene",
+   "ciltacabtagene",
+   "lisocabtagene"
+  ]
+ },
+ {
+  "q": "Which ion channel protein/mutation is defective in cystic fibrosis, and what is the most common mutation?",
+  "key_any": [
+   "CFTR",
+   "F508",
+   "DeltaF508",
+   "Phe508del"
+  ]
+ }
+]

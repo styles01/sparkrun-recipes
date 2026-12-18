@@ -1,0 +1,94 @@
+recipe_version: "2"
+name: medgemma-2-26b-a4b-nvfp4
+description: "MedGemma-2 26B A4B NVFP4 (ModelOpt) — multimodal medical, vLLM, 262144 ctx, single GB10"
+model: biltiqai/medgemma-2-26B-A4B-it-NVFP4
+runtime: vllm-distributed
+container: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+maintainer: styles01
+
+metadata:
+  author: styles01
+  created: "2026-12-05"
+  updated: "2026-12-05"
+  tags:
+    - medgemma
+    - gemma4
+    - 26b
+    - a4b
+    - nvfp4
+    - multimodal
+    - medical
+    - dgx-spark
+    - gb10
+  runbook: runbooks/medgemma-2-26b.md
+
+solo_only: false
+cluster_only: false
+
+min_nodes: 1
+max_nodes: 1
+
+executor_config:
+  user: root
+  shm_size: 32gb
+  # vllm/vllm-openai declares ENTRYPOINT ["vllm","serve"]; blank it so the
+  # runner can hand its own command through.
+  entrypoint: ""
+
+defaults:
+  port: 8000
+  host: 0.0.0.0
+  tensor_parallel: 1
+  gpu_memory_utilization: 0.85
+  max_model_len: 262144
+  max_num_seqs: 10
+  kv_cache_dtype: auto
+  served_model_name: biltiqai/medgemma-2-26B-A4B-it-NVFP4
+  trust_remote_code: true
+  enable_prefix_caching: true
+
+metadata_notes: |
+  CONTEXT BUG FIXED (2026-12-05). The first submission capped max_model_len at
+  32768, so the four deepest arena cells (d32768, d65535, d100000) returned
+  HTTP 400 "maximum context length is 32768" and produced NO decode numbers -
+  12 of 28 cells empty. The model supports 262144 natively (text_config
+  max_position_embeddings), so that cap was gratuitous. Now served at 262144.
+
+  KV arithmetic for this pack (30 layers: 5 full-attention + 25 sliding-window
+  1024, 8 kv_heads x 256 head_dim, bf16):
+    kv bytes/token = 5 * 8 * 256 * 2 * 2 = 40 KB
+    one full 262144 sequence   = 10.7 GB
+    ten concurrent full sequences = 107 GB  (only 5 layers grow; the other 25
+    are capped at the 1024 sliding window, which is why this is affordable)
+  Weights ~18.8 GB. gpu-memory-utilization 0.85 leaves room for the pool at
+  max_num_seqs 10. The arena sends ~2K prompts against a configured window, so
+  c=10 x d100000 does not need ten full 100K resident sequences.
+
+  Arch is Gemma4ForConditionalGeneration; vllm/vllm-openai:qwen4 registers it.
+
+  WHY THIS PACK AND NOT nativ-community: every nativ-community MedGemma pack
+  adds a side-channel tensor to the embedding (embed_tokens.biases for affine
+  4-bit, embed_tokens.scales for mxfp4/nvfp4). vLLM's Gemma4Model defines only
+  embed_tokens.weight -- both in our image and upstream main -- so they die at
+  load with "There is no module or parameter named 'embed_tokens.biases'".
+  The biltiqai pack carries only embed_tokens.weight, so it loads clean.
+  Measured on spark1: 28.7 tok/s c=1, 120.0 tok/s aggregate at c=10 (16-cell
+  run at the old 32K cap).
+
+command: |
+  vllm serve {model} \
+    --served-model-name biltiqai/medgemma-2-26B-A4B-it-NVFP4 \
+    --host 0.0.0.0 \
+    --port 8000 \
+    --trust-remote-code \
+    --enable-prefix-caching \
+    --tensor-parallel-size 1 \
+    --max-model-len 262144 \
+    --gpu-memory-utilization 0.85 \
+    --max-num-seqs 10
+
+benchmark:
+  framework: community
+  notes: |
+    NVFP4 weights are not the BF16 baseline: these are this quant's numbers.
+    No accuracy evals were run on this pack by us.

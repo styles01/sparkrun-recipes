@@ -1,0 +1,51 @@
+kind,query,qfull,gold,answer,final,verdict,score,note,finish,why
+fwd,"What is the LOINC code for: Hemoglobin A1c/Hemoglobin.total:MFr:Pt:Bld:Qn? Reply with ONLY the code,",4548-4,"The LOINC code for ""Hemoglobin A1c/Hemoglobin.total:MFr:Pt:Bld:Qn"" is 4548-4.
+
+ANSWER: 4548-4",4548-4,correct,1,,stop,,score_not_float
+fwd,"What is the LOINC code for: Thyrotropin:ACnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.",3016-3,"The LOINC code for ""Thyrotropin:ACnc:Pt:Ser/Plas:Qn"" (Thyrotropin [TSH] in Serum or Plasma by Quantitative method) is 2524-7.
+
+ANSWER: 2524-7",2524-7,incorrect,0,claimed: 2524-7,stop,,score_not_float
+fwd,"What is the LOINC code for: Creatinine:MCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.",2160-0,"The LOINC code for ""Creatinine:MCnc:Pt:Ser/Plas:Qn"" (Creatinine; Method: MCnc; Part: Serum/Plasma; Property: Quantitative) is 2346-5.
+
+ANSWER: 2346-5",2346-5,incorrect,0,claimed: 2346-5,stop,,score_not_float
+fwd,"What is the LOINC code for: Hemoglobin:MCnc:Pt:Bld:Qn? Reply with ONLY the code, or UNKNOWN.",718-7,"The LOINC code for ""Hemoglobin:MCnc:Pt:Bld:Qn"" (Hemoglobin; MCnc; Pt; Bld; Qn) is 718-1.
+
+ANSWER: 718-1",718-1,incorrect,0,claimed: 718-1,stop,,score_not_float
+fwd,"What is the LOINC code for: Troponin I.cardiac:MCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNK",10839-9,"The LOINC code for Troponin I, cardiac, MCnc, Pt: Ser/Plas: Qn is 11515-1.
+
+ANSWER: 11515-1",11515-1,incorrect,0,claimed: 11515-1,stop,,score_not_float
+fwd,"What is the LOINC code for: Potassium:SCnc:Pt:Ser/Plas:Qn? Reply with ONLY the code, or UNKNOWN.",2823-3,"The LOINC code for ""Potassium:SCnc:Pt:Ser/Plas:Qn"" (Potassium; Serum or Plasma; Quantitative) is 2823-2.
+
+ANSWER: 2823-2",2823-2,incorrect,0,claimed: 2823-2,stop,,score_not_float
+fwd,What is the LOINC code for: Glomerular filtration rate:ArVRat:Pt:Ser/Plas/Bld:Qn:Creatinine-based fo,62238-1,"The LOINC code for ""Glomerular filtration rate:ArVRat:Pt:Ser/Plas/Bld:Qn:Creatinine-based formula (CKD-EPI)/1.73 sq M"" is 62264-9.
+
+ANSWER: 62264-9",62264-9,incorrect,0,claimed: 62264-9,stop,,score_not_float
+fwd,What is the LOINC code for: Natriuretic peptide.B prohormone N-Terminal:MCnc:Pt:Ser/Plas:Qn? Reply w,33762-6,"The LOINC code for ""Natriuretic peptide.B prohormone N-Terminal:MCnc:Pt:Ser/Plas:Qn"" is 4544-3.
+
+ANSWER: 4544-3",4544-3,incorrect,0,claimed: 4544-3,stop,,score_not_float
+reverse,"What concept is LOINC code 2164-2? Reply with ONLY the name, or UNKNOWN.","Creatinine renal clearance, 24-hour urine collection","The LOINC code 2164-2 corresponds to the concept of ""Glucose [Mass/volume] in Serum or Plasma"".
+
+ANSWER: Glucose [Mass/volume] in Serum or Plasma",Glucose [Mass/volume] in Serum or Plasma,incorrect,0.0,overlap=0.0,stop,,score_not_float
+reverse,"What concept is LOINC code 5902-2? Reply with ONLY the name, or UNKNOWN.","Prothrombin time, tissue factor induced","The LOINC code 5902-2 corresponds to the concept of ""Creatinine [Mass/volume] in Serum"".
+
+ANSWER: Creatinine [Mass/volume] in Serum",Creatinine [Mass/volume] in Serum,incorrect,0.0,overlap=0.0,stop,,score_not_float
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene MYOC,open-angle glaucoma,"The human gene MYOC encodes the protein myosin heavy chain IIB, which is primarily expressed in the lens of the eye. Pathogenic variants in this gene are associated with a specific type of hereditary eye disorder.
+
+The condition caused by pathogenic variants in the MYOC gene is Myocilin-associated juvenile-onset posterior subcapsular cataract (or more broadly, hereditary posterior subcapsular cata",Myocilin-associated juvenile-onset posterior subcapsular cataract,incorrect,0,no key phrase,stop,,score_not_float
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene ALDH,pyridoxine dependent epilepsy|pyridoxine-dependent epilepsy,"The gene ALDH7A1 encodes the enzyme alpha-aminoadipic semialdehyde dehydrogenase. Pathogenic variants in this gene lead to a deficiency in this enzyme, which is critical for the lysine degradation pathway. This deficiency results in the accumulation of alpha-aminoadipic semialdehyde (α-AASA) and gamma-aminobutyric acid (GABA), leading to the clinical condition known as pyridoxine-dependent epileps",Pyridoxine-dependent epilepsy,correct,1,hit: pyridoxine-dependent epilepsy,stop,,score_not_float
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene LGI1,auditory|lateral temporal,"The human gene LGI1 encodes the leucine-rich repeat protein LGI1, which is critical for the formation and maintenance of synapses in the brain. Pathogenic variants in the LGI1 gene are associated with a specific hereditary condition characterized by intellectual disability, developmental delay, and seizures. This condition is known as LGI1-related intellectual disability (or LGI1-related neurodeve",LGI1-related intellectual disability,incorrect,0,no key phrase,stop,,score_not_float
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene PKD1,polycystic kidney disease,"The human gene PKD1 encodes the protein polycystin-1. Pathogenic variants in this gene are primarily associated with Autosomal Dominant Polycystic Kidney Disease (ADPKD). While PKD1 is the most common cause of the condition, it is specifically linked to the autosomal dominant form of the disease.
+
+ANSWER: Autosomal Dominant Polycystic Kidney Disease (ADPKD)",Autosomal Dominant Polycystic Kidney Disease (ADPKD),correct,1,hit: polycystic kidney disease,stop,,score_not_float
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene BRCA,familial cancer syndrome|breach|breast|ovarian,"The pathogenic variants in the human gene BRCA1 are primarily associated with Hereditary Breast and Ovarian Cancer syndrome (HBOC).
+
+ANSWER: Hereditary Breast and Ovarian Cancer syndrome",Hereditary Breast and Ovarian Cancer syndrome,correct,1,hit: breast,stop,,score_not_float
+fwd,Which hereditary condition is caused by pathogenic (disease-causing) variants in the human gene LMNA,dilated cardiomyopathy,"The human gene LMNA encodes the proteins lamin A and lamin C, which are essential components of the nuclear lamina. Pathogenic variants in this gene lead to a group of disorders known as laminopathies. The most common and specific hereditary conditions caused by these variants include:
+
+1.  **Hutchinson-Gilford Progeria Syndrome (HGPS)**: A rare, fatal condition characterized by premature aging.
+2",Hutchinson-Gilford Progeria Syndrome,correct,1,hit: dilated cardiomyopathy,stop,,score_not_float
+fwd_7thhard,"What is the ICD-10-CM code for: Fatigue fracture of vertebra, occipito-atlanto-axial region, sequela","What is the ICD-10-CM code for: Fatigue fracture of vertebra, occipito-atlanto-axial region, sequela of fracture? Reply with ONLY the code (no dots; include the 7th character if required), or UNKNOWN.",M4841XS,"The ICD-10-CM code for a fatigue fracture of the vertebra in the occipito-atlanto-axial region is M84.472. However, the request specifies ""sequela of fracture.""
+
+In ICD-10-CM, sequela codes are used for late effects. For a fracture, the sequela code is typically found in the M84.4- category (though M84.4 is for stress fractures) or the S-codes for the initial injury. However, for a fatigue fractur","acture is the current condition, M84.472 is used. If it is a sequela, the code is usually the traumatic code with 'S'.
+
+Let's look at the specific wording again: ""Fatigue fracture of vertebra, occipit",incorrect,0,"claimed: acture is the current condition, M84.472 is used. If it is a",length|no-marker,dup_or_invalid_post_race

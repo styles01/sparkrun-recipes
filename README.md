@@ -113,7 +113,7 @@ See [SPARKRUN-REFERENCE.md](SPARKRUN-REFERENCE.md) for the CLI reference and [be
 One row per tracked recipe — provider, model + variant, date; newest first per family, retired last. Notes column = best-for, shape, and current verified status. Runbook-only pairings (no recipe) sit at the bottom.
 | Provider | Model, variant | Date | Runbook | Recipe | Notes |
 |---|---|---|---|---|---|
-| ***DeepSeek**** | | | | | |
+| **DeepSeek** · **7 recipes** | | | | | |
 | DeepSeek | DeepSeek 4.1 Flash 1214 Uncensored TP2 — EXL3 2.79 bpw · Uncensored | 2026-12-17 | [`deepseek-v41-1214-uncensored-tp2.md`](runbooks/deepseek-v41-1214-uncensored-tp2.md) | [`deepseek-v41-1214-uncensored-tp2.yaml`](recipes/deepseek-v41-1214-uncensored-tp2.yaml) | — |
 | DeepSeek | DeepSeek 4.1 Flash 1214 vanilla TP2 — EXL3 2.79 bpw | 2026-12-17 | [`deepseek-v41-1214-vanilla-tp2.md`](runbooks/deepseek-v41-1214-vanilla-tp2.md) | [`deepseek-v41-1214-vanilla-tp2.yaml`](recipes/deepseek-v41-1214-vanilla-tp2.yaml) | — |
 | DeepSeek | DeepSeek V4-Flash 0731 DS4 CUDA | 2026-10-27 | — | [`deepseek-v4-flash-0731-ds4.yaml`](recipes/deepseek-v4-flash-0731-ds4.yaml) | — |
@@ -121,7 +121,7 @@ One row per tracked recipe — provider, model + variant, date; newest first per
 | DeepSeek | DeepSeek V4-Flash 0731 vision-exp (experimental) | 2026-10-27 | [`deepseek-v4-flash-vision-exp-ds4-experimental.md`](runbooks/deepseek-v4-flash-vision-exp-ds4-experimental.md) | [`deepseek-v4-flash-vision-exp-ds4-experimental.yaml`](recipes/deepseek-v4-flash-vision-exp-ds4-experimental.yaml) | — |
 | DeepSeek | DeepSeek 4.1 Flash 1017 uncensoring twin TP2 — EXL3 2.9 bpw · Uncensored · retired 2026-12-17 | 2026-10-27 | [`deepseek-v41-1017-ablit-tp2.md`](runbooks/deepseek-v41-1017-ablit-tp2.md) | [`deepseek-v41-1017-ablit-tp2.yaml`](recipes/deepseek-v41-1017-ablit-tp2.yaml) | — |
 | DeepSeek | DeepSeek 4.1 Flash 1017 EXL3 TP2 — EXL3 2.9 bpw · retired 2026-12-17 | 2026-10-27 | [`deepseek-v41-1017-exl3-tp2.md`](runbooks/deepseek-v41-1017-exl3-tp2.md) | [`deepseek-v41-1017-exl3-tp2.yaml`](recipes/deepseek-v41-1017-exl3-tp2.yaml) | — |
-| ***Qwen**** | | | | | |
+| **Qwen** · **22 recipes** | | | | | |
 | Qwen | Qwen3.8 Flash Next mtp3 draftvocab47k | 2026-12-17 | [`qwen38-flash-next-mtp3-draftvocab47k.md`](runbooks/qwen38-flash-next-mtp3-draftvocab47k.md) | [`qwen38-flash-next-mtp3-draftvocab47k.yaml`](recipes/qwen38-flash-next-mtp3-draftvocab47k.yaml) | Alternate agent lane (vLLM); 125B-A6B NVFP4 · 262K · MTP k=3 + 47k draft vocab · FP8 KV; Passed all 28 cells of our v27 benchmark suite (Arena run 1789171536939) |
 | Qwen | Qwen3.8 Flash Next TensorFold | 2026-12-17 | [`qwen38-flash-next-tensorfold.md`](runbooks/qwen38-flash-next-tensorfold.md) | [`qwen38-flash-next-tensorfold.yaml`](recipes/qwen38-flash-next-tensorfold.yaml) | — |
 | Qwen | Qwen 122B DFlash v2.6 | 2026-10-27 | [`qwen-122b.md`](runbooks/qwen-122b.md) | [`qwen-122b.yaml`](recipes/qwen-122b.yaml) | The long-running 122B serving lane; 3 lanes; Stays valid per its runbook |
@@ -144,12 +144,12 @@ One row per tracked recipe — provider, model + variant, date; newest first per
 | Qwen | Qwen3.8 Flash Next vLLM NVFP4 | 2026-10-27 | — | [`qwen3.8-flash-next-vllm-nvfp4.yaml`](recipes/qwen3.8-flash-next-vllm-nvfp4.yaml) | — |
 | Qwen | Qwen3.8 Flash Next DS4 | 2026-10-27 | [`qwen38-flash-next-ds4.md`](runbooks/qwen38-flash-next-ds4.md) | [`qwen38-flash-next-ds4.yaml`](recipes/qwen38-flash-next-ds4.yaml) | Short-context single-stream speed; ~36.7 tok/s decode @ ≤32K · single lane; Measured locally |
 | Qwen | Qwen3.8-Flash-Next EXL3 native MTP — EXL3 native MTP | 2026-10-27 | [`qwen38-flash-next-exl3-native.md`](runbooks/qwen38-flash-next-exl3-native.md) | [`qwen38-flash-next-exl3-native.yaml`](recipes/qwen38-flash-next-exl3-native.yaml) | — |
-| ***GLM**** | | | | | |
+| **GLM** · **4 recipes** | | | | | |
 | GLM | GLM-5.3-Flash EXL3 K2 (one-Spark) — EXL3 K2 | 2026-10-27 | [`glm-5.3-flash-exl3-k2.md`](runbooks/glm-5.3-flash-exl3-k2.md) | [`glm-5.3-flash-exl3-k2.yaml`](recipes/glm-5.3-flash-exl3-k2.yaml) | — |
 | GLM | GLM-5.3-Flash Q2 MTP text (experimental) — Q2 MTP | 2026-10-27 | [`glm-5.3-flash-q2-mtp-text-experimental.md`](runbooks/glm-5.3-flash-q2-mtp-text-experimental.md) | [`glm-5.3-flash-q2-mtp-text-experimental.yaml`](recipes/glm-5.3-flash-q2-mtp-text-experimental.yaml) | — |
 | GLM | GLM-5.3 B12x fallback | 2026-10-22 | — | [`glm53-b12x-fallback.yaml`](recipes/glm53-b12x-fallback.yaml) | — |
 | GLM | GLM-5.3 Flare | 2026-10-22 | — | [`glm53-flare.yaml`](recipes/glm53-flare.yaml) | — |
-| ***Ling**** | | | | | |
+| **Ling** · **7 recipes** | | | | | |
 | Ling | Ling-3.0-flash-Sante FP4 TP1 | 2026-12-17 | [`ling30-flash-sante-fp4-tp1.md`](runbooks/ling30-flash-sante-fp4-tp1.md) | [`ling30-flash-sante-fp4-tp1.yaml`](recipes/ling30-flash-sante-fp4-tp1.yaml) | — |
 | Ling | LingSante-3.1 air-VL MXFP4 SGLang | 2026-12-17 | — | [`lingsante31-airvl-mxfp4-sglang.yaml`](recipes/lingsante31-airvl-mxfp4-sglang.yaml) | — |
 | Ling | Ling-3.0-Flash INT4 vLLM | 2026-10-27 | [`ling-3.0-flash-int4.md`](runbooks/ling-3.0-flash-int4.md) | [`ling-3.0-flash-int4.yaml`](recipes/ling-3.0-flash-int4.yaml) | Balanced long-context agent work; 124B MoE / 5.1B active · 256K · 2 lanes; Native Arena route |
@@ -157,15 +157,16 @@ One row per tracked recipe — provider, model + variant, date; newest first per
 | Ling | Ling-3.0-Flash vLLM | 2026-10-27 | — | [`ling-3.0-flash-vllm.yaml`](recipes/ling-3.0-flash-vllm.yaml) | — |
 | Ling | Ling-3.0-flash-Sante FP4 arena | 2026-10-27 | — | [`ling30-flash-sante-fp4-arena.yaml`](recipes/ling30-flash-sante-fp4-arena.yaml) | — |
 | Ling | Ling-3.0-flash-Sante FP8 TP2 | 2026-10-27 | — | [`ling30-flash-sante-fp8-tp2.yaml`](recipes/ling30-flash-sante-fp8-tp2.yaml) | — |
-| ***Nemotron**** | | | | | |
+| **Nemotron** · **4 recipes** | | | | | |
 | Nemotron | Nemotron 3.5 Lightning 30B A3B NVFP4 | 2026-12-17 | [`nemotron-3.5-lightning-30b-a3b-nvfp4.md`](runbooks/nemotron-3.5-lightning-30b-a3b-nvfp4.md) | [`nemotron-3.5-lightning-30b-a3b-nvfp4.yaml`](recipes/nemotron-3.5-lightning-30b-a3b-nvfp4.yaml) | 100K multi-agent lane; 30B A3B NVFP4 |
 | Nemotron | Nemotron 3.5 Bolt 74B A9B 24GB | 2026-10-27 | — | [`nemotron-3.5-bolt-74b-a9b-24gb.yaml`](recipes/nemotron-3.5-bolt-74b-a9b-24gb.yaml) | — |
 | Nemotron | Nemotron 3.5 Super-VL NVFP4 | 2026-10-27 | — | [`nemotron-3.5-super-vl-nvfp4.yaml`](recipes/nemotron-3.5-super-vl-nvfp4.yaml) | — |
 | Nemotron | Nemotron-3.5-Super-VL-120B NVFP4 | 2026-10-27 | [`nemotron-super-120b-nvfp4.md`](runbooks/nemotron-super-120b-nvfp4.md) | [`nemotron-super-120b-nvfp4.yaml`](recipes/nemotron-super-120b-nvfp4.yaml) | — |
-| ***MedGemma**** | | | | | |
+| **MedGemma** · **3 recipes** | | | | | |
+| [`medgemma-2-26b-a4b-nvfp4.yaml`](recipes/medgemma-2-26b-a4b-nvfp4.yaml) | MedGemma 2 26B A4B NVFP4 (ModelOpt, multimodal) · 2026-12-05 recipe, 2026-12-04 exam | — (recipe + [exam kit & results](MEDGEMMA2-EXAM-KIT/EXAM.md)) | 262K ctx · single GB10 · vLLM v0.35.0 pinned · model [biltiqai/medgemma-2-26B-A4B-it-NVFP4](https://huggingface.co/biltiqai/medgemma-2-26B-A4B-it-NVFP4) |
 | MedGemma | MedGemma 27B MediComp | 2026-10-27 | [`medgemma-27b-medicomp.md`](runbooks/medgemma-27b-medicomp.md) | [`medgemma-27b-medicomp.yaml`](recipes/medgemma-27b-medicomp.yaml) | — |
 | MedGemma | MedGemma 27B | 2026-10-27 | [`medgemma-27b.md`](runbooks/medgemma-27b.md) | [`medgemma-27b.yaml`](recipes/medgemma-27b.yaml) | Medical-domain lane; Sibling recipes, no documented ranking |
-| ***Other**** | | | | | |
+| **Other** · **12 recipes** | | | | | |
 | Other | Kolibri1 vLLM plugin | 2026-12-17 | — | [`kolibri1-vllm-plugin.yaml`](recipes/kolibri1-vllm-plugin.yaml) | — |
 | Other | Muse-Glimmer 30B | 2026-12-17 | [`muse-glimmer-30b.md`](runbooks/muse-glimmer-30b.md) | [`muse-glimmer-30b.yaml`](recipes/muse-glimmer-30b.yaml) | SGLang creative lane; 131K-class |
 | Other | Sage A15 | 2026-12-17 | [`sage-a15.md`](runbooks/sage-a15.md) | [`sage-a15.yaml`](recipes/sage-a15.yaml) | — |
