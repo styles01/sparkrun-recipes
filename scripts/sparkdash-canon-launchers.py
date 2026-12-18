@@ -33,12 +33,13 @@ export TEXT_ONLY=0
 export SPEC='{"method":"dspark","num_speculative_tokens":6,"draft_parallel_config":{"tensor_parallel_size":2}}'
 export UTIL=0.85 MAX_SEQS=3 KV_BYTES=2820000000
 export IMAGE=dsv41-serve:v52rc
-export SERVED='dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit GLM-5.3-Flash-EXL3 vision'
+export SERVED='dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit vision'
 exec bash scripts/launch/dsv41_tp2.sh up
 ''',
         notes="CANONICAL DAILY DRIVER. ABLIT twin, TP2 both Sparks, 3x250k, DSpark k=6, v52rc image. "
-              "Serves 5 names incl the vision alias and the GLM compat shim. Heat cap must be run "
-              "separately (needs sudo, the runner cannot).",
+              "Serves 4 names (crown names + the vision stable alias). Owner order #8 2026-12-16: "
+              "cross-vendor aliases are REMOVED and forbidden - one vendor per lane, truthfully named. "
+              "Heat cap must be run separately (needs sudo, the runner cannot).",
     ),
     "qwen-fn": dict(
         name="Qwen3.8-Flash-Next (TensorFold, Mia)",
@@ -131,3 +132,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def _push():
+    import subprocess
+    subprocess.run(["scp", "-q", CFG, f"{SSH_TARGET}:{CFG_REMOTE}"], check=True)
