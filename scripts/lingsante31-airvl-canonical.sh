@@ -143,6 +143,7 @@ PY
         --moe-runner-backend flashinfer_mxfp4 \
         --reasoning-parser auto --tool-call-parser auto \
         --trust-remote-code \
+        --enable-metrics \
         --context-length "$CTX" \
         --json-model-override-args \
           '{"rope_scaling":{"rope_type":"yarn","factor":2.0,"rope_theta":6000000,"partial_rotary_factor":0.5,"original_max_position_embeddings":131072}}' \
