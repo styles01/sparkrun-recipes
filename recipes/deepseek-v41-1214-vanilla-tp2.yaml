@@ -1,18 +1,37 @@
-# Recipe: deepseek-v41-1214-vanilla-tp2 (ds41 TP2 lane, 1214 build, VANILLA reference)
-# PUBLISHED — the pre-ablit reference lane (boot55-class proven boot).
-model: /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217  # local assembled pack (spark1+spark2); HF id pinned 42dc8b09 for provenance   # CONFIRMED: published at aitamedia 2026-12-17 (card commit c5e8832)
+# Recipe: deepseek-v41-1214-vanilla-tp2 (DS4.1 1214 vanilla reference lane)
+#
+# Status: PUBLISHED (HF rev 42dc8b09, card commit c5e8832) — pre-ablit reference lane (boot55-class proven boot).
+# Full writeup: runbooks/deepseek-v41-1214-vanilla-tp2.md
+#
+# ARENA SHAPE (follows deepseek-v41-1017-exl3-tp2 — Ling-3.0's accepted 2-node recipe):
+# - model: the LOCAL assembled pack (BOTH nodes, byte-identical to HF rev 42dc8b09; avoids the
+#   runner's model-distribution re-download — spark2 has no disk for a second copy).
+# - served_model_name = the HF id (arena identity; llama-benchy calls that name).
+# - executor_config.entrypoint="" — the v6-runner image's ENTRYPOINT is already cleared, but keep
+#   the explicit "" so any image swap stays runner-safe.
+# - KV: --kv-cache-memory-bytes 1400000000 = the ONLY proven-fit pool on the 1214 pack
+#   (2.82G RED under traffic boot54; 1.5G BANNED boots 49+50).
+
+recipe_version: "4"
+name: deepseek-v41-1214-vanilla-tp2
+description: >
+  DeepSeek-V4.1-Flash-1214 EXL3 2.79bpw VANILLA reference on two DGX Sparks (TP2, RoCE).
+  SudoingX v6 engine (vLLM 6e517b15 lineage + patch 0039 whole-prompt tokenize), 262K context,
+  vision on, pre-ablit refusal baseline.
+
+model: /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217
 runbook: runbooks/deepseek-v41-1214-vanilla-tp2.md
 model_revision: "main"
 runtime: vllm-distributed
 maintainer: styles01
-description: "DeepSeek-V4.1-Flash-1214 VANILLA reference (pre-ablit post-merge base; 0 plain-BF16 modules) on 2x DGX Spark. Image dsv41-serve:v6 (sudoingX lineage + patch 0039 whole-prompt tokenize; loads the 1214 pack). TP=2, KV 1.4G, DSpark spec k=6 TP2-drafter, 262K context."
+
 metadata:
   created: "2026-12-17"
   status: "published-hf-2026-12-17"
   tags: [deepseek, v4.1-flash, 1214, vanilla, exl3, dsv41, gb10, tp2]
   quantization: "exl3 2.79bpw trunk (no ablit edit)"
-  pack_identity: "dir /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217 (BOTH nodes); index sha256 187edaf9b43b == pre-ablit; tree 406,749,975,343 B; vanilla overlays 27/27 sha from trash/ablit1214-avifenesh-vanilla-v5"
-  engine_image: "dsv41-serve:v6 (runner wrapper: dsv41-serve:v6-runner, ENTRYPOINT cleared)"
+  pack_identity: "dir /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217 (BOTH nodes); index sha256 187edaf9b43b == pre-ablit; tree 406,749,975,343 B"
+  engine_image: "dsv41-serve:v6 (runner wrapper dsv41-serve:v6-runner, ENTRYPOINT cleared)"
 
 solo_only: false
 min_nodes: 2
@@ -25,6 +44,9 @@ requirements:
   gpu_compute_capability: "12.1"
   exclusive_spark_lane: true
 
+executor_config:
+  entrypoint: ""
+
 defaults:
   port: 8000
   host: "0.0.0.0"
@@ -32,12 +54,53 @@ defaults:
   max_model_len: 262144
   max_num_seqs: 3
   gpu_memory_utilization: 0.85
-  kv_bytes: 1400000000          # same proven-fit law as the uncensored pack
   max_num_batched_tokens: 2048
-  served_model_name: DeepSeek-4.1-Flash
-  speculative_config: '{"method":"dspark","num_speculative_tokens":6,"draft_parallel_config":{"tensor_parallel_size":2}}'
+  served_model_name: aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw
+
+spec:
+  method: dspark
+  num_speculative_tokens: 6
+  draft_parallel_config:
+    tensor_parallel_size: 2
 
 env:
   VLLM_EXL3_MOE_SMOE_SHARED: "1"
   VLLM_EXL3_MOE_FUSED: "1"
+  VLLM_DSPARK_ROUND_MS: "31.9,35.2,38.6,42.6,45.3,48.1,51.0"  # depth 0..6, MEASURED on TP2-drafter boots
+  VLLM_DSPARK_DRAFT_MS: "0"
+  VLLM_DSPARK_DEPTH_POLICY: conf
+  VLLM_DSPARK_LOCAL_ARGMAX: "1"
+  VLLM_EXL3_MOE_PARALLEL_GROUPS: "1"
+  EXL3_MOE_COOP_WIDE: "1"
+  EXL3_INT8_GEMV: "0"
+  EXL3_L2PF: "attn,moe,next"
+  EXL3_L2PF_HC: "1"
+  EXL3_RDMA_AR: "1"
+  EXL3_ROUTER: "1"
+  EXL3_MROW_GROUPED: "1"
+  EXL3_SMOE_FLAGS: "-DSMOE_RUNFLAGS=1"
+  VLLM_EXL3_MOE_TF_PROMPT: "1"
+  VLLM_DSV41_MHC_OVERLAP: "1"
+  VLLM_DSPARK_MARKOV_CACHE: "/cache/runtime/markov_top_tokens.json"
+  VLLM_ENGRAM_DISK_SPIN_MS: "1000"
+  VLLM_SHORT_CTX_BOUNDS: "512,1025"
+  TORCH_EXTENSIONS_DIR: "/cache/runtime/torch_extensions"
   HF_HOME: /cache/huggingface
+
+command: |
+  vllm serve /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217 \
+    --host {host} \
+    --port {port} \
+    --tensor-parallel-size {tensor_parallel} \
+    --gpu-memory-utilization {gpu_memory_utilization} \
+    --max-model-len {max_model_len} \
+    --max-num-seqs {max_num_seqs} \
+    --max-num-batched-tokens 2048 \
+    --served-model-name {served_model_name} \
+    --kv-cache-memory-bytes 1400000000 \
+    --engram-config '{"cpu_offload":true,"dp_shared_memory":false,"disk_offload":true,"disk_threads":256}' \
+    --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY"}' \
+    --kernel-config '{"enable_flashinfer_autotune":false}' \
+    --enable-auto-tool-choice \
+    --tool-call-parser deepseek_v41 \
+    --reasoning-parser deepseek_v41
