@@ -19,7 +19,7 @@ description: >
   SudoingX v6 engine (vLLM 6e517b15 lineage + patch 0039 whole-prompt tokenize), 262K context,
   vision on, pre-ablit refusal baseline.
 
-model: /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217
+model: aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw
 runbook: runbooks/deepseek-v41-1214-vanilla-tp2.md
 model_revision: "main"
 runtime: vllm-distributed
@@ -31,12 +31,12 @@ metadata:
   tags: [deepseek, v4.1-flash, 1214, vanilla, exl3, dsv41, gb10, tp2]
   quantization: "exl3 2.79bpw trunk (no ablit edit)"
   pack_identity: "dir /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217 (BOTH nodes); index sha256 187edaf9b43b == pre-ablit; tree 406,749,975,343 B"
-  engine_image: "dsv41-serve:v6 (runner wrapper dsv41-serve:v6-runner, ENTRYPOINT cleared)"
+  engine_image: "ghcr.io/styles01/dsv41-serve:v6-runner (public; wrapper over dsv41-serve:v6, ENTRYPOINT cleared)"
 
 solo_only: false
 min_nodes: 2
 max_nodes: 2
-container: dsv41-serve:v6-runner
+container: ghcr.io/styles01/dsv41-serve:v6-runner
 cluster_only: true
 
 requirements:
@@ -88,7 +88,7 @@ env:
   HF_HOME: /cache/huggingface
 
 command: |
-  vllm serve /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217 \
+  vllm serve aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw \
     --host {host} \
     --port {port} \
     --tensor-parallel-size {tensor_parallel} \
