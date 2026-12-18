@@ -12,12 +12,12 @@ metadata:
   tags: [deepseek, v4.1-flash, 1214, vanilla, exl3, dsv41, gb10, tp2]
   quantization: "exl3 2.79bpw trunk (no ablit edit)"
   pack_identity: "dir /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217 (BOTH nodes); index sha256 187edaf9b43b == pre-ablit; tree 406,749,975,343 B; vanilla overlays 27/27 sha from trash/ablit1214-avifenesh-vanilla-v5"
-  engine_image: "dsv41-serve:v6"
+  engine_image: "dsv41-serve:v6 (runner wrapper: dsv41-serve:v6-runner, ENTRYPOINT cleared)"
 
 solo_only: false
 min_nodes: 2
 max_nodes: 2
-container: dsv41-serve:v6
+container: dsv41-serve:v6-runner
 cluster_only: true
 
 requirements:
