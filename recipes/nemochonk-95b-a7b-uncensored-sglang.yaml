@@ -1,0 +1,34 @@
+# Nemochonk-95B-A7B-Uncensored — SERVE RECIPE (staged 2026-12-17, NOT fired)
+
+# Model: OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored (Mistral 5 Nano Preview
+# 95.2B total / 6.7B active MoE, MXFP4 experts, FP8 e4m3 acts, vision+text, 1M ctx native,
+# directional-ablation applied by upstream: 72 tensors, dense writers of blocks 8-35).
+# Weights already on disk (spark1): /home/jaita/models/nemochonk-95b-a7b-uncensored
+# (63.3 GB; blob-verify against the HF tree before ANY boot).
+# NOTE: no HF container; runtime = local image + these files.
+
+recipe_name: nemochonk-95b-a7b-uncensored-sglang
+model_dir: /home/jaita/models/nemochonk-95b-a7b-uncensored
+context: 262144            # native 1M — capped to estate standard; 1M needs a KV budget we do not have
+lane_port: 8000
+topology: TP1 (single GB10 — ~63 GB weights fits one node)
+served_names: 'nemochonk95 NanoChonk-95B-A7B-Unc'   # truthful only
+owner_gate: REQUIRED       # SERVE = teardown of the resident lane first (serve-order law)
+
+runtime:
+  container: lmsysorg/sglang:dev-Ling-3.0-flash-VL   # @20753cb4 — PROVEN on-box for MXFP4 MoE on GB10
+  container_fallback: vllm/vllm-openai:v0.35.0       # stock vLLM mxfp4/fp8 path (untested on this arch)
+  attention: flashinfer_mxfp4                        # explicit, mirrors the Ling-Sante lane
+  spec_decoding: none                                # Mistral MTP drafter present in ckpt; NOT enabled on first boot
+  flags: --trust-remote-code --json-model-override-args '{"moe_experts_fake_quant":"mxfp4"}'
+kv_note: no fixed KV pin yet — first boot sizes via --mem-fraction-static 0.85 then MEASURES;
+         the OOM math gate (torch probe ≥110 GiB free of 121.69) still applies pre-boot on spark1.
+
+rules_built_in:
+  - drain-gate: wait until vLLM num_requests running+waiting == 0; FORCE_CLEAR reserved for owner
+  - teardown-first: kill-lanes.sh removes EVERY serving container on BOTH nodes before any load
+  - sparkDash: left up (compose), launchers list verified post-swap
+  - model: load weights, wait /v1/models answers with the truthful names only
+  - heat caps: heatcap.sh on the serving node immediately after ready (GPU 2200 + CPU 2808000)
+  - live generation: SPARK-ONLINE probe must return text, finish=stop, else FAIL
+  - NO decisiv/keepalive sidecars on this lane (dsv41-specific contract, not this family)
