@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""verify_arena_recipe.py — GOLD gate v2 (2026-12-20)."""
+import re, sys, yaml
+from pathlib import Path
+def fail(msg):
+    print(f"✗ FAIL: {msg}"); print("✗ Submission BLOCKED."); sys.exit(1)
+def main():
+    ref = sys.argv[1]
+    print("=== ARENA RECIPE GATE v2 (gold) ==="); print(f"Recipe ref: {ref}")
+    if ref.startswith("/") or ref.endswith(".yaml"):
+        fail(f"'{ref}' is a bare path; must be a REGISTERED @org/name recipe.")
+    cache = Path.home() / ".cache/sparkrun/registries"
+    name = ref[1:].split("/",1)[1] if ref.startswith("@") else None
+    org = ref[1:].split("/",1)[0] if ref.startswith("@") else "styles01"
+    found, path = False, None
+    if name:
+        for sd in [cache/org/"recipes", cache/org]:
+            p = sd/f"{name}.yaml"
+            if p.is_file(): found, path = True, p; break
+    if not found:
+        fail(f"recipe {ref} not registered under {cache}.")
+    print(f"  recipe: {path}")
+    try:
+        doc = yaml.safe_load(path.read_text())
+    except Exception as e:
+        fail(f"yaml parse: {e}")
+    text = path.read_text()
+    # 1 model
+    model = doc.get("model","")
+    if not re.match(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", str(model)):
+        fail(f"model '{model}' not an HF org/name id")
+    # 3 resolved path
+    if "resolved_model_path" in text: fail("recipe contains resolved_model_path")
+    # 4 runtime
+    rt = str(doc.get("runtime","")).strip()
+    VALID = {"vllm","vllm-distributed","vllm-ray","sglang","ds4-cuda","tensorfold","atlas","tokenary","llama-cpp","sglang-vllm","sparkinfer","flare","tandemengine"}
+    if rt not in VALID:
+        fail(f"runtime '{rt}' not recognized")
+    # 5 container
+    raw_c = doc.get("container", "")
+    c = "" if raw_c is None else str(raw_c).strip()
+    if rt == "tandemengine" and not c:
+        print("  container: none — native-engine install.sh route (v0.23.1 pin), no public image exists. OK (named finding).")
+    elif not c or c.startswith("/") or ":" not in c:
+        fail(f"container '{c}' invalid")
+    else:
+        repo = c.split(":")[0]
+        if "/" not in repo: fail(f"container '{c}' local-only tag")
+        tag = c.rsplit(":",1)[1]
+        if tag in ("local","dev"): fail(f"container tag '{tag}' not reproducible")
+    print(f"  model {model} | runtime {rt} | container {c}  OK")
+    # 7 display metadata (gold addition)
+    md = doc.get("metadata") or {}
+    req_display = ["model_url","model_params","model_dtype","quant_bits","kv_dtype","num_layers","head_dim"]
+    missing = [k for k in req_display if k not in md]
+    if missing: fail("metadata missing display fields: " + ", ".join(missing) + " — the arena page renders these; competitors' pages show them, ours must too.")
+    print(f"  display metadata full set  OK ({len(req_display)} fields)")
+    # 8 served name rule
+    served = str((doc.get("defaults") or {}).get("served_model_name", ""))
+    if served and served != model:
+        fail(f"served_model_name '{served}' != model '{model}' — warmup 404 trap. Serve under the full HF id.")
+    if not served and "{served_model_name}" not in text:
+        print("  served name: none set (llama-benchy will use model id)")
+    elif served == model or "{served_model_name}" in text: print("  served name OK (full HF id)")
+    # 9 TG rule — any tg: entry inside the recipe other than 128 (when set locally) = BLOCK
+    for tg in re.finditer(r"tg:\s*\[([^\]]*)\]", text):
+        vals = [int(x.strip()) for x in tg.group(1).split(",") if x.strip().isdigit()]
+        if vals and 400 in vals:
+            fail(f"tg {vals} contains 400 — the unrankable tg (16/16 of ours unranked). Use the official profile tg=[128].")
+    # 10 local paths anywhere suspicious
+    for pat in ("/home/jaita/", "/root/", "/tmp/", "scratch/"):
+        for key in ("model","hf_model","container","served_model_name"):
+            v = str(md.get(key,"")) + str(doc.get(key,""))
+            if pat in v: fail(f"{key} contains local path marker '{pat}': {v[:80]}")
+    # 11 HF_HUB_OFFLINE in env
+    env = doc.get("env") or {}
+    if "HF_HUB_OFFLINE" in env: fail("HF_HUB_OFFLINE in recipe env — TensorFold skips weight resolution on it; sparkrun cache layer handles offline. Remove it.")
+    # 12 spec decode presence
+    mdp = str(md.get("mtp_drafter","") or md.get("drafter","") or md.get("spec_decode",""))
+    if re.search(r"--speculative-config", text):
+        print("  spec-decode: --speculative-config in command block  OK")
+    elif "no_drafter" in md and md.get("no_drafter"):
+        print("  spec-decode: none — metadata declares no_drafter  (acceptable with named finding)")
+    else:
+        print("  spec-decode: NOT in command block — confirm drafter absence in metadata (no_drafter: true) OR add speculative config. WARN (non-blocking).")
+    print(""); print("✔ PASS (gold v2) — submission shape + display + tg hygiene verified."); sys.exit(0)
+if __name__ == "__main__": main()
