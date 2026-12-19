@@ -12,6 +12,7 @@ metadata:
   model_params: "26B A4B"
   model_dtype: "nvfp4"
   quant_bits: 4
+  kv_dtype: "fp8"
   model_max_len: 262144
   inference_style: "openai-chat-stream-v1"
   author: styles01
