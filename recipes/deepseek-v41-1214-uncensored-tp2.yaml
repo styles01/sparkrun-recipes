@@ -51,7 +51,7 @@ defaults:
   gpu_memory_utilization: 0.85
   kv_bytes: 1400000000          # PROVEN-FIT ONLY on the 1214 pack: 1.4e9 = proven (boot51/53/55/arm2); 1.5e9 BANNED (boot49+50 kills); 2.82e9 RED under real traffic (boot54)
   max_num_batched_tokens: 2048
-  served_model_name: DeepSeek-4.1-Flash   # wire name Loca serves; aliases dsv41/dsf ride along via SERVED set
+  served_model_name: "aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED"   # arena law = full HF id; live lane aliases ride via the SERVED env set
   speculative_config: '{"method":"dspark","num_speculative_tokens":6,"draft_parallel_config":{"tensor_parallel_size":2}}'
 
 env:
