@@ -29,7 +29,10 @@ B64 = base64.b64encode(make_png()).decode()
 PROMPT = ("This image has two solid color halves. Name them exactly. "
           "Answer in the form: LEFT=<color> RIGHT=<color>")
 
-for model in ["vision", "GLM-5.3-Flash-EXL3", "dsv41", "DeepSeek-4.1-Flash-Ablit"]:
+# 2026-12-16 truthful-naming law (t_dd885da0): GLM-5.3-Flash-EXL3 was removed from
+# the dsv41 lane (owner order #8) — probing a dead alias probes a lie. Default list
+# probes the LIVE lane's names (pass names to probe as argv[1]).
+for model in ["vision", "dsv41", "DeepSeek-4.1-Flash-Ablit"]:
     body = json.dumps({
         "model": model,
         "messages": [{"role": "user", "content": [

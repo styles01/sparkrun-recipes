@@ -13,13 +13,22 @@ runtime: vllm-distributed
 maintainer: styles01
 description: "DeepSeek-V4.1-Flash-1214 UNCENSORED (ablit-v4 pack: avifenesh 1214 capture + estate edit s=1.0; 54 plain-BF16 modules attn.wo_b x27 + ffn.shared_experts.w2 x27, layers 10-36) on 2x DGX Spark (GB10). v6 engine = sudoingX 6e517b15 lineage + patch 0039 (whole-prompt tokenize), image dsv41-serve:v6-ablitp (v6 base sha 263d86097817 + ONE forward-ported plugin file carrying the plain-BF16 route). TP=2 over ConnectX, KV 1.4G, DSpark spec k=6 TP2-drafter, 262K context."
 metadata:
-  created: "2026-12-17"
-  status: "published-hf-2026-12-17"
-  tags: [deepseek, v4.1-flash, 1214, uncensored, exl3, dsv41, gb10, tp2, ablit]
-  quantization: "exl3 2.79bpw trunk + 54 plain-BF16 modules"
+  maintainer: "styles01 <james@aitamedia.dev>"
+  model_url: "https://huggingface.co/aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED"
+  model_params: "203B"
+  model_dtype: "exl3"
+  quant_bits: 3
+  num_layers: 40
+  num_kv_heads: 1
+  head_dim: 512
+  kv_dtype: "fp8"
+  attention_layers: 40
+  model_max_len: 262144
+  inference_style: "openai-chat-stream-v1"
   pack_identity: "dir /home/jaita/models/dsv41-1214-avifenesh-2.79bpw; index sha256 b3f3bbd5e0e2; MANIFEST md5 6e189ded; tree 408,744,226,022 B; 113/113 sha-OK both nodes"
   engine_repo: "https://github.com/sudoingX/dgx-spark-deepseek-v41"
   engine_image: "dsv41-serve:v6-ablitp (image ae7043dd29e7; base dsv41-serve:v6 sha 263d86097817 + forward-ported dist-packages/vllm_exl3_moe/config.py v6-native 297 lines + plain-BF16 route)"
+  tags: [deepseek, v4.1-flash, 1214, uncensored, ablit, exl3, dsv41, gb10, tp2]
 
 solo_only: false
 min_nodes: 2

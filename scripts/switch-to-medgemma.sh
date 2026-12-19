@@ -1,190 +1,87 @@
-#!/bin/bash
-# switch-to-medgemma.sh — MedGemma 27B FP8 on 1× DGX Spark (GB10) + SparkDash
-#
-# Recipe source: AI-Scribe corpus formatter (docs/CORPUS.md, ADRs 0004/0005/0008)
-# Tested on <spark-host> — 4,961/4,963 MTSamples notes completed
-#
-# Pre-flight checklist (ADR-006): kills all inference, clears caches, safe launch
-set -euo pipefail
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# Cold-boot GB10 Docker CUDA guard; see scripts/lib/spark-docker-cuda-preflight.sh.
-GPU_PREFLIGHT="$SCRIPT_DIR/lib/spark-docker-cuda-preflight.sh"
-[ -f "$GPU_PREFLIGHT" ] || GPU_PREFLIGHT="$HOME/sparkrun-recipes/scripts/lib/spark-docker-cuda-preflight.sh"
-source "$GPU_PREFLIGHT"
-
+#!/usr/bin/env bash
+# switch-to-medgemma2.sh — medgemma-2-26B-A4B-it (official BF16 weights + FP8 KV) on 1x GB10.
+# FINAL CONSOLIDATED CONFIG (Medhi lock 2026-12-15): --max-num-seqs 32 --max-model-len 49152
+#   --gpu-memory-utilization 0.92, FP8 KV cache, prefix caching ON, vLLM, :8000, 0.0.0.0.
+# NOTE: upstream ships BF16 only (no FP8 weights) -> BF16 weights (~51.6GiB) + FP8 KV.
+#       GMU 0.92 leaves ~9-10GB host — AUTO-STEPS TO 0.88 if host free < 6GiB at load check.
+# Fleet Rule 16: refuses to boot unless PREFLIGHT-SPARKLANE.sh passes.
+# MEMCG CAP LAW: container capped at 115g (no swap headroom) so an over-budget boot
+# dies as a clean in-container OOMKill instead of wedging the host (sshd/console trip).
+set -u
 PORT="${PORT:-8000}"
-IMAGE="${IMAGE:-vllm-node:latest}"
-CONTAINER_NAME="medgemma-spark"
-MODEL_PATH="${MODEL_PATH:-$HOME/models/medgemma-27b-fp8}"
-SERVED_NAME="${SERVED_NAME:-medgemma}"
-MAX_LEN="${MAX_MODEL_LEN:-5000}"
-MAX_SEQS="${MAX_NUM_SEQS:-48}"
-GMU="${GPU_MEMORY_UTILIZATION:-0.65}"
+IMAGE="${IMAGE:-vllm/vllm-openai:latest}"
+MEMCAP_G="${MEMCAP_G:-115}"
+CONTAINER_NAME="medgemma2-spark"
+MODEL_PATH="${MODEL_PATH:-$HOME/MODELS/LLMs/medgemma-2-26b-a4b-it-BF16}"
+SERVED_NAME="${SERVED_NAME:-medgemma-2}"
+MAX_LEN="${MAX_MODEL_LEN:-49152}"
+GMU="${GPU_MEMORY_UTILIZATION-0.92}"
+GMU_ARGS=()
+[ -n "$GMU" ] && GMU_ARGS=(--gpu-memory-utilization "$GMU")
+SEQS="${MAX_NUM_SEQS:-32}"
+KV_MEMORY="${KV_CACHE_MEMORY:-}"  # optional explicit KV budget (bytes); overrides GMU-backed sizing
+KV_ARGS=()
+[ -n "$KV_MEMORY" ] && KV_ARGS=(--kv-cache-memory "$KV_MEMORY")
+BLOCKS_OVR="${NUM_GPU_BLOCKS_OVERRIDE:-}"  # optional exact KV block cap (disables extensible KV)
+BLOCKS_ARGS=()
+[ -n "$BLOCKS_OVR" ] && BLOCKS_ARGS=(--num-gpu-blocks-override "$BLOCKS_OVR")
+PF="$HOME/sparkrun-recipes/scripts/launch/preflight-sparklane.sh"
+[ -f "$PF" ] || { echo "[m2] PREFLIGHT GATE MISSING ($PF) — refusing (Fleet Rule 16)"; exit 1; }
 
-echo "[medgemma] === PRE-FLIGHT CHECKLIST (ADR-006) ==="
+echo "[m2] === FLEET RULE 16 GATE ==="
+HOST_IP=192.168.2.14 bash "$PF" spark2 "$MODEL_PATH" \
+  PORTS="${PORT} 5555" CONTAINER="$CONTAINER_NAME" || { echo "[m2] GATE BLOCKED — no boot."; exit 1; }
 
-echo "[medgemma] 1. Killing inference containers (NOT sparkDash)..."
-docker rm -f qwen-spark qwen35b-spark puzzle-spark medgemma-spark nemotron-75 nemotron-puzzle-75b 2>/dev/null || true
-ps aux | grep -E "vllm serve" | grep -v grep | awk '{print $2}' | xargs kill -9 2>/dev/null || true
-for scope in $(systemctl --user list-units --type=scope --no-legend 2>/dev/null | grep "run-r" | awk '{print $1}'); do
-  echo "[medgemma] Aborting orphaned scope: $scope"
-  systemctl --user stop "$scope" 2>/dev/null || true
-done
-sleep 5
-
-echo "[medgemma] 2. Checking free memory..."
-free -g | head -2
-
-echo "[medgemma] 3. Clearing caches..."
-rm -rf ~/.cache/flashinfer/* 2>/dev/null || true
-rm -rf ~/.cache/huggingface/.vllm_cache/torch_compile_cache 2>/dev/null || true
-
-echo "[medgemma] === LAUNCHING MEDGEMMA 27B FP8 ==="
-echo "[medgemma] Image:  ${IMAGE}"
-echo "[medgemma] Model:  ${MODEL_PATH}"
-echo "[medgemma] Served: ${SERVED_NAME}"
-echo "[medgemma] Ctx:    ${MAX_LEN}"
-echo "[medgemma] Seqs:   ${MAX_SEQS}"
-echo "[medgemma] GMU:    ${GMU}"
-echo ""
-
-# Verify model exists
-if [ ! -d "$MODEL_PATH" ]; then
-  echo "[medgemma] ❌ Model not found at ${MODEL_PATH}"
-  exit 1
+# host-memory auto-step (GB10 unified: NVRM carve + host daemons need headroom)
+FREE_MB=$(free -m | awk '/Mem:/{print $7}')
+if [ "${FREE_MB:-0}" -lt 6144 ] && [ "$GMU" = "0.92" ]; then
+  echo "[m2] host only ${FREE_MB}MiB free — auto-stepping GMU 0.92 -> 0.88 (OOM-storm guard)"
+  GMU=0.88
 fi
 
-require_spark_docker_cuda "${IMAGE}"
+echo "[m2] === LAUNCH medgemma-2 GMU=$GMU len=$MAX_LEN seqs=$SEQS ==="
+docker rm -f "$CONTAINER_NAME" 2>/dev/null || true
 docker run -d \
-  --name "${CONTAINER_NAME}" \
+  --name "$CONTAINER_NAME" \
   --privileged \
   --gpus all \
+  --memory "${MEMCAP_G}g" --memory-swap "${MEMCAP_G}g" \
   --restart unless-stopped \
   -p "${PORT}:8000" \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
   -v "${MODEL_PATH}:/model:ro" \
   -e HF_HOME=/root/.cache/huggingface \
   -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-  "${IMAGE}" \
-  vllm serve /model \
+"${IMAGE}" \
+  /model \
     --served-model-name "${SERVED_NAME}" \
     --host 0.0.0.0 \
     --port 8000 \
-    --trust-remote-code \
     --max-model-len "${MAX_LEN}" \
+    --max-num-seqs "${SEQS}" \
+    "${GMU_ARGS[@]}" \
     --kv-cache-dtype fp8 \
-    --gpu-memory-utilization "${GMU}" \
-    --max-num-seqs "${MAX_SEQS}" \
-    --attention-backend flashinfer \
-    --enable-prefix-caching
+    --enable-prefix-caching \
+    "${KV_ARGS[@]}" \
+    "${BLOCKS_ARGS[@]}"
 
-echo "[medgemma] Container started. Model load + compile: ~3-5 min."
-echo ""
-
-echo "[medgemma] Waiting for health check..."
-for i in $(seq 1 120); do
+echo "[m2] container up; waiting for load + KV line (arch-check: Gemma-4 MoE on this vllm tag)"
+for i in $(seq 1 90); do
   if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
-    docker logs "${CONTAINER_NAME}" 2>&1 | tail -30
-    echo "[medgemma] ❌ Container exited during load."
-    exit 1
+    echo "[m2] CONTAINER DIED during load:"; docker logs "$CONTAINER_NAME" 2>&1 | tail -25; exit 1
   fi
   if curl -sf "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1; then
-    echo "[medgemma] ✅ Server READY on port ${PORT}"
-    break
+    echo "[m2] ✅ READY on :${PORT}"
+    docker logs "$CONTAINER_NAME" 2>&1 | grep -iE "KV cache|Available KV|Maximum concurrency|Model loading took" | tail -6
+    # === STT/diarization sidecar (STANDING ORDER 2, card t_3d38ece8) ===
+    # co-resident whisper-large-v3 + NeMo sortformer diarizer on :8010, plain process.
+    if [ "${STT_AUTOSTART:-1}" != "0" ] && [ -f /home/jaita/stt-server/start-stt.sh ]; then
+      echo "[m2] STT sidecar autostart (:8010)"
+      setsid nohup bash /home/jaita/stt-server/start-stt.sh >> /home/jaita/stt-server/logs/startup.log 2>&1 < /dev/null \
+        || echo "[m2] stt sidecar launch FAILED"
+    fi
+    exit 0
   fi
-  sleep 5
+  sleep 10
 done
-
-curl -sf "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1 || {
-  echo "[medgemma] ❌ Server not ready within 10 min. Check: docker logs ${CONTAINER_NAME}"
-  exit 1
-}
-
-echo "[medgemma] === MEMORY AUDIT ==="
-docker logs "${CONTAINER_NAME}" 2>&1 | grep -E "Model loading took|Available KV cache|Estimated CUDA graph|GPU KV cache size|Maximum concurrency"
-
-echo "[medgemma] Verifying served model name..."
-curl -s "http://127.0.0.1:${PORT}/v1/models" | python3 -c "import sys,json; d=json.load(sys.stdin); print('Model:', d['data'][0]['id'])"
-
-echo ""
-echo "[medgemma] === LAUNCHING SPARKDASH ==="
-docker rm -f sparkDash 2>/dev/null || true
-sleep 2
-
-# Rebuild frontend before launching (ensures dist/ is current)
-if [ -d "$HOME/sparkDash" ]; then
-  echo "[medgemma] Rebuilding SparkDash frontend..."
-  cd "$HOME/sparkDash"
-  docker build --target builder -t sparkdash-builder:tmp . 2>&1 | tail -3
-  # Extract fresh dist from builder image
-  docker create --name sparkdash-extract sparkdash-builder:tmp 2>/dev/null
-  rm -rf ./dist/*
-  docker cp sparkdash-extract:/app/dist/. ./dist/ 2>/dev/null
-  docker rm sparkdash-extract 2>/dev/null
-  docker rmi sparkdash-builder:tmp 2>/dev/null || true
-  echo "[medgemma] Frontend rebuilt."
-  cd "$HOME"
-fi
-
-# Ensure LlmProbe uses 'localhost' not 'host.docker.internal' (Linux --network host fix)
-if [ -f "$HOME/sparkDash/server/collectors/LlmProbe.js" ]; then
-  if grep -q "host.docker.internal" "$HOME/sparkDash/server/collectors/LlmProbe.js" 2>/dev/null; then
-    echo "[medgemma] Fixing LlmProbe.js: host.docker.internal → localhost (Linux --network host)"
-    sed -i 's/host\.docker\.internal/localhost/g' "$HOME/sparkDash/server/collectors/LlmProbe.js"
-  fi
-fi
-
-# Ensure sparks.json has llmPort (not just llmPorts array)
-if [ -f "$HOME/sparkDash/config/sparks.json" ]; then
-  if ! python3 -c "import json; d=json.load(open('$HOME/sparkDash/config/sparks.json')); exit(0 if 'llmPort' in d['sparks'][0] else 1)" 2>/dev/null; then
-    echo "[medgemma] Fixing sparks.json: adding llmPort field..."
-    cp "$HOME/sparkDash/config/sparks.json" /tmp/sparks_fix.json
-    python3 -c "
-import json
-with open('/tmp/sparks_fix.json') as f:
-    d = json.load(f)
-s = d['sparks'][0]
-if 'llmPort' not in s:
-    ports = s.get('llmPorts', [8000])
-    s['llmPort'] = ports[0] if ports else 8000
-with open('/tmp/sparks_fix.json', 'w') as f:
-    json.dump(d, f, indent=2)
-"
-    cp /tmp/sparks_fix.json "$HOME/sparkDash/config/sparks.json" 2>/dev/null || true
-  fi
-fi
-
-if [ -d "$HOME/sparkDash" ]; then
-  docker run -d \
-    --name sparkDash \
-    --network host \
-    --privileged \
-    --restart unless-stopped \
-    -v "$HOME/sparkDash/server:/app/server" \
-    -v "$HOME/sparkDash/dist:/app/dist:ro" \
-    -v /proc:/host/proc:ro \
-    -v /sys:/host/sys:ro \
-    -v /:/host/root:ro \
-    -v /usr/bin/nvidia-smi:/usr/bin/nvidia-smi:ro \
-    -v /usr/lib/aarch64-linux-gnu/libnvidia-ml.so.1:/usr/lib/aarch64-linux-gnu/libnvidia-ml.so.1:ro \
-    -v "$HOME/sparkDash/config:/app/config" \
-    -e PORT=5555 \
-    -e LLM_PORT=8000 \
-    -e NODE_ENV=production \
-    -e HOST_PROC_PATH=/host/proc \
-    -e HOST_SYS_PATH=/host/sys \
-    -e HOST_ROOT_PATH=/host/root \
-    sparkdash-sparkdash \
-    node --watch server/index.js
-
-  echo "[medgemma] ✅ SparkDash launched on :5555"
-  echo "[medgemma]   dashboard: http://<spark-host>:5555"
-else
-  echo "[medgemma] ⚠️ ~/sparkDash not found — skipping dashboard launch"
-fi
-
-echo ""
-echo "[medgemma] ✅ Done. Served as: ${SERVED_NAME}"
-echo "[medgemma] Expected: ~336+ tok/s aggregate (256 seqs), ~7 tok/s per request"
-echo "[medgemma] Memory-bandwidth-bound at 27GB FP8 weights — batch size is the throughput lever"
-echo "[medgemma] SparkDash: http://<spark-host>:5555"
+echo "[m2] ❌ not ready in 15 min"; docker logs "$CONTAINER_NAME" 2>&1 | tail -20; exit 1

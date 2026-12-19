@@ -128,6 +128,10 @@ if [ "$MODE" = vanilla ]; then
   sshx 'docker rm -f dsv41-serve >/dev/null 2>&1; echo teardown-s1'
   ssh2 'docker rm -f dsv41-serve >/dev/null 2>&1; echo teardown-s2'
   sleep 5
+  # ---------- 7a. PART-2 piggyback (owner order 2026-12-17): medgemma-2 FP8 ladder on the drained GPU ----------
+  echo "== part-2: medgemma-2 FP8 ladder $(date '+%T')"
+  sshx 'bash /home/jaita/dl_mia/mg2_fp8_ladder.sh'
+  tg "1214 window part-2 (medgemma-2 FP8 ladder) finished — receipts lane-logs/mg2-fp8"
   sshx 'bash /home/jaita/lane-logs/goal-battery/restore-ablit-1214.sh | tail -4'
   UP2=0
   for i in $(seq 1 60); do sleep 10; sshx 'curl -s -m 5 http://127.0.0.1:8000/v1/models | grep -q DeepSeek-4.1-Flash' && { UP2=1; break; }; done

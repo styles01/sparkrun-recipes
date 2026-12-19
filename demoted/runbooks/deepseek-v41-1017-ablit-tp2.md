@@ -1,8 +1,8 @@
 # Runbook: deepseek-v41-1017-ablit-tp2 (the abliterated 1017 lane)
-> **Recipe contract:** [`recipes/deepseek-v41-1017-ablit-tp2.yaml`](../recipes/deepseek-v41-1017-ablit-tp2.yaml)
+> **Recipe contract:** [`recipes/deepseek-v41-1017-ablit-tp2.yaml`](../../recipes/deepseek-v41-1017-ablit-tp2.yaml)
 
 Production-trial lane on two DGX Spark GB10 (sm_121) nodes since 2026-10-20. This is the
-serving variant of [deepseek-v41-1017-exl3-tp2](../recipes/deepseek-v41-1017-exl3-tp2.yaml):
+serving variant of [deepseek-v41-1017-exl3-tp2](../../recipes/deepseek-v41-1017-exl3-tp2.yaml):
 same Sudosu engine lineage, but loaded from the **dealignai 1017 abliteration pack** with a
 loader-side fix instead of a weights-side one. Decision to keep canon or cede to this lane is
 the owner's, to be made on real use, not benchmarks.
@@ -59,7 +59,9 @@ shared_experts touch general reasoning — pack card MMLU-500 −4.2pp, STEM −
   **1,060,858 tokens, 4.05× concurrency @ 262K ctx**, `MAX_SEQS=4`, `UTIL=0.85`.
 - Spec: `SPEC='{"method":"dspark","num_speculative_tokens":6,"draft_parallel_config":{"tensor_parallel_size":2}}'`
   — TP2 drafter.
-- SERVED (verbatim, no auto-alias): `dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit GLM-5.3-Flash-EXL3 vision`.
+- SERVED (verbatim, no auto-alias): `dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit vision`
+  (owner order #8 2026-12-16: the GLM-5.3-Flash-EXL3 cross-vendor alias is REMOVED — dsv41_tp2.sh
+  strips any non-DeepSeek name and truth-checks /v1/models == SERVED post-boot).
   **Alias law:** every vision-capable lane serves the stable `vision` alias — count names at
   boot; the launcher will happily serve a short set and break aux consumers silently.
 - Boot gates before declaring up: `/v1/models` name count, KV pool == pin,
@@ -76,7 +78,7 @@ SPEC='{"method":"dspark","num_speculative_tokens":6,"draft_parallel_config":{"te
 UTIL=0.85 MAX_SEQS=4 KV_BYTES=4000000000 \
 DOCKER_ENV='VLLM_EXL3_MOE_SMOE_SHARED=1 VLLM_EXL3_MOE_FUSED=1' \
 IMAGE=dsv41-serve:v52rc \
-SERVED='dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit GLM-5.3-Flash-EXL3 vision' \
+SERVED='dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit vision' \
 bash scripts/launch/dsv41_tp2.sh up
 
 # stop — only after the drain gate read 0/0. Never force.
@@ -86,7 +88,7 @@ bash stop-dsv41.sh   # effect-verify: port + containers gone on BOTH nodes
 # LANE-REGISTRY.yaml → retired: dsv41-1017-ours-canon
 cd /home/jaita/dsv41_recipe && \
 MODEL_DIR=/home/jaita/models/dsv41-1017-ours IMAGE=ghcr.io/styles01/dsv41-1017-exl3-2x-dgx-sparks:v2 \
-SERVED='dsv41 DeepSeek-4.1-Flash GLM-5.3-Flash-EXL3 vision' bash scripts/launch/dsv41_tp2.sh up
+SERVED='dsv41 DeepSeek-4.1-Flash vision' bash scripts/launch/dsv41_tp2.sh up
 ```
 
 ## 6. Windows discipline

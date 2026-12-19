@@ -26,10 +26,22 @@ runtime: vllm-distributed
 maintainer: styles01
 
 metadata:
-  created: "2026-12-17"
-  status: "published-hf-2026-12-17"
-  tags: [deepseek, v4.1-flash, 1214, vanilla, exl3, dsv41, gb10, tp2]
+  maintainer: "styles01 <james@aitamedia.dev>"
+  model_url: "https://huggingface.co/aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw"
+  model_params: "203B"
+  model_dtype: "exl3"
   quantization: "exl3 2.79bpw trunk (no ablit edit)"
+  quant_bits: 3
+  num_layers: 40
+  num_kv_heads: 1
+  head_dim: 512
+  kv_dtype: "fp8"
+  attention_layers: 40
+  model_max_len: 262144
+  quant_bitstring: "2.79bpw"
+  inference_style: "openai-chat-stream-v1"
+  tags: [deepseek, v4.1-flash, 1214, vanilla, exl3, dsv41, gb10, tp2]
+  readiness_note: "exl3_moe_plan present; dspark k=6 TP2-drafter"
   pack_identity: "dir /home/jaita/trash/ablit1214-avifenesh-vanilla-assembled-20261217 (BOTH nodes); index sha256 187edaf9b43b == pre-ablit; tree 406,749,975,343 B"
   engine_image: "ghcr.io/styles01/dsv41-serve:v6-runner (public; wrapper over dsv41-serve:v6, ENTRYPOINT cleared)"
 

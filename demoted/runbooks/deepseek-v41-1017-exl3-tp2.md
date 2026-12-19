@@ -7,7 +7,7 @@
 **Author:** the 1017 repack + loader/serving overlay by styles01; **engine, kernels, plugin and benchmark client by [@sudoingX](https://github.com/sudoingX/dgx-spark-deepseek-v41)** (Apache‑2.0) — this build layers his method onto the community 1017 pack — DeepSeek‑V4.1‑Flash‑1017 (MIT, DeepSeek)
 **Updated:** October 18, 2026
 
-> **Recipe contract:** [`recipes/deepseek-v41-1017-exl3-tp2.yaml`](../recipes/deepseek-v41-1017-exl3-tp2.yaml)
+> **Recipe contract:** [`recipes/deepseek-v41-1017-exl3-tp2.yaml`](../../recipes/deepseek-v41-1017-exl3-tp2.yaml)
 > **Full method + every blocker/fix:** [`METHOD-1017.md` in the serving repo](https://github.com/styles01/deepseek-v41-1017-exl3-2x-dgx-sparks/blob/main/METHOD-1017.md)
 > **One button:** `MODEL_ROOT=/home/jaita bash one-button.sh` (same repo) — image pull → pack + Engram download → auto‑repack → both ranks up on :8000. ~430 GB NVMe.
 > **Supersedes:** the pre‑1017 canonical lane (2.70 bpw, v1.1). The old encode runbook (`plans/dsv41-1017-encode-runbook.md`) and `plans/dsv41-1017-tuning-plan.md` are historical — the repack path made the 13–24 h re‑encode obsolete.

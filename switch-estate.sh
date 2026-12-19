@@ -30,6 +30,18 @@ up()    { curl -s -m 3 "http://127.0.0.1:$1/v1/models" >/dev/null 2>&1; }
 hup()   { curl -s -m 3 "http://127.0.0.1:$1/health" >/dev/null 2>&1; }
 wport() { ssh -o BatchMode=yes -o ConnectTimeout=5 "$WORKER" "curl -s -m 3 http://127.0.0.1:$1/health >/dev/null 2>&1 || curl -s -m 3 http://127.0.0.1:$1/v1/models >/dev/null 2>&1"; }
 
+# ── estate role publisher (sparkDash card header, server-side merge; no UI rebuild) ──
+# Called at every completing flip key: the estate truth (spark2 = TP2 worker /
+# media node / free (independent)) is published to the dash role file.
+PUBLISH_ROLE=/home/jaita/launchers/estate-publish-role.sh
+publish_role() { # mode s1_role s2_role [engines_json|-]
+  if [ -x "$PUBLISH_ROLE" ] && "$PUBLISH_ROLE" "$@" >/dev/null; then
+    echo ">> [estate] role published: mode=$1"
+  else
+    echo "!! [estate] role publish FAILED (lane switch continues)"
+  fi
+}
+
 spark1_llm_up() { up 8000; }
 
 stop_dsv41() {
@@ -126,6 +138,9 @@ verify() {
   ssh -o BatchMode=yes "$WORKER" "free -g | awk 'NR==2{print \"spark2 mem free/avail:\", \$4\"/\"\$7}'"
   ssh -o BatchMode=yes "$WORKER" "df -h / | tail -1" | awk '{print "spark2 disk:", $4, "avail"}'
   df -h / | tail -1 | awk '{print "spark1 disk:", $4, "avail"}'
+  # STANDING POLICY (t_c30c8d32): after every mode change, read back Sparkdash's
+  # runtime role derivation and assert it matches the engines actually serving.
+  /home/jaita/launchers/sparkdash-role-proof.sh
 }
 
 cmd="${1:-status}"
@@ -139,6 +154,8 @@ case "$cmd" in
     fi
     start_qwenfn
     start_media_spark2
+    publish_role "$cmd" "text lane (qwen-fn)" "media node" \
+      '{"spark1":"Qwen3.8-Flash-Next (TF EXL3) on spark1:8000","spark2":"TTS :8020 / image :8030 / decider :8715"}'
     ;;
   dsv41)
     echo ">> switching BOTH sparks to dsv41 TP2 (media + decider torn down)"
@@ -152,6 +169,8 @@ case "$cmd" in
         MODEL_DIR=/home/jaita/models/dsv41-exl3 nohup bash scripts/launch/dsv41_tp2.sh up \
         > /tmp/estate-dsv41.log 2>&1 & )
     echo ">> dsv41 launching (~10 min; log /tmp/estate-dsv41.log)"
+    publish_role dsv41 "TP2 head (dsv41)" "TP2 worker" \
+      '{"spark1":"dsv41-serve:v6-ablitp TP2 rank-0 on spark1:8000","spark2":"dsv41 TP2 rank-1 (worker)"}'
     ;;
   glm)
     echo ">> GLM lane (rollback target; media down)"
@@ -159,6 +178,8 @@ case "$cmd" in
     stop_media
     ( cd /home/jaita/src/GLM-5.3-Flash-EXL3-2x-DGX-Sparks && nohup ./start.sh > /tmp/estate-glm.log 2>&1 & )
     echo ">> GLM start.sh launched (log /tmp/estate-glm.log)"
+    publish_role glm "TP2 head (glm-5.3)" "TP2 worker" \
+      '{"spark1":"GLM-5.3 TF EXL3 TP2 rank-0 on spark1:8000","spark2":"GLM-5.3 TP2 rank-1 (worker)"}'
     ;;
   decider)
     qwen_already=0
@@ -166,7 +187,8 @@ case "$cmd" in
     [ "$qwen_already" = "0" ] && { echo "!! qwen-fn not serving on spark1 — run '$0 qwen-fn' first (decider coexists with qwen era only)"; exit 1; }
     start_decider
     ;;
-  stop)    stop_media; echo ">> media+decider stopped; spark1 lane untouched" ;;
+  stop)    stop_media; echo ">> media+decider stopped; spark1 lane untouched"
+           publish_role stopped - "free (independent)" -;;
   verify)  verify ;;
   status)  verify ;;
   *) grep -E "^#   \./switch-estate" "$0" | sed 's/^# *//'; exit 1 ;;

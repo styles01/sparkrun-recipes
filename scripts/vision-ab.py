@@ -35,7 +35,10 @@ def make_png():
 PNG_B64 = base64.b64encode(make_png()).decode()
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000"
-MODELS = sys.argv[2].split(",") if len(sys.argv) > 2 else ["vision", "GLM-5.3-Flash-EXL3"]
+# 2026-12-16 truthful-naming law (t_dd885da0): GLM-5.3-Flash-EXL3 alias removed
+# from the lane (owner order #8) — the dead alias is removed from the default
+# probe list too. Pass the models you actually want probed as argv[2].
+MODELS = sys.argv[2].split(",") if len(sys.argv) > 2 else ["vision"]
 
 PROMPT = (
     "Look at this image. It has two solid color halves, left and right. "

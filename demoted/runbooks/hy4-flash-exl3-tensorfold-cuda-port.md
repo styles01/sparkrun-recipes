@@ -1,5 +1,5 @@
 # Hy4-flash EXL3 on TensorFold v1.3.2 CUDA — port runbook (experimental)
-> **Recipe contract:** [`recipes/hy4-flash-exl3-tensorfold-cuda-port.yaml`](../recipes/hy4-flash-exl3-tensorfold-cuda-port.yaml)
+> **Recipe contract:** [`recipes/hy4-flash-exl3-tensorfold-cuda-port.yaml`](../../recipes/hy4-flash-exl3-tensorfold-cuda-port.yaml)
 
 **State (2026-11-21):** serving end-to-end on GB10, measured 10.7 tok/s decode, but output
 degenerates into repeated-token loops after ~30 tokens → **not quality-cleared, do not use for

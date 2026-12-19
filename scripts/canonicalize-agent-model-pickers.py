@@ -7,7 +7,7 @@ her model.default is intentionally empty to let the daily-driver lane decide.
 import glob, os, shutil, yaml, datetime
 
 PROFILES = os.path.expanduser("~/.hermes/profiles")
-CANON = ["DeepSeek-4.1-Flash", "GLM-5.3-Flash-EXL3", "Qwen3.8-Flash-Next"]
+CANON = ["DeepSeek-4.1-Flash", "Qwen3.8-Flash-Next"]  # served-name truth law (owner order #8, 2026-12-16): no cross-vendor aliases on any picker; registry is the authority at each sync pass
 
 for path in sorted(glob.glob(os.path.join(PROFILES, "*", "config.yaml"))):
     profile = os.path.basename(os.path.dirname(path))

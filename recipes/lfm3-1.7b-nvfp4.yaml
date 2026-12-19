@@ -1,0 +1,55 @@
+# LFM3-1.7B NVFP4 (LiquidAI, 1.83 GB / 1 shard) on ONE DGX Spark.
+# LFM3 text landed in vLLM via PR #65826 (merged 2026-11-06 05:39Z), before the
+# newest stable tag (v0.33.0rc3, 2026-11-02) -> NIGHTLY ONLY.
+# Verified in-image: ModelRegistry.get_supported_archs() contains Lfm3ForCausalLM.
+
+cluster_only: false
+min_nodes: 1
+max_nodes: 1
+runtime: vllm-distributed
+container: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+model: LiquidAI/LFM3-1.7B-NVFP4
+
+metadata:
+  description: "LFM3-1.7B NVFP4 (LiquidAI, 1.83GB / 1 shard) on ONE DGX Spark. 1.7B dense text model, native NVFP4 weights, 128K context. vLLM nightly only (Lfm3ForCausalLM merged PR #65826 2026-11-06, after the 0.33.0rc3 tag)."
+  maintainer: styles01
+  model_dtype: nvfp4
+  quantization: nvfp4
+  quant_bits: 4
+  model_type: lfm3
+  tags:
+    - lfm3
+    - liquid
+    - liquidai
+    - nvfp4
+    - vllm
+    - 1.7b
+    - 128k-context
+
+executor_config:
+  user: root
+  shm_size: 16gb
+  entrypoint: ""
+
+defaults:
+  port: 8000
+  host: "0.0.0.0"
+  tensor_parallel: 1
+  gpu_memory_utilization: 0.85
+  max_model_len: 262144
+  max_num_seqs: 10
+  max_num_batched_tokens: 8192
+  served_model_name: LiquidAI/LFM3-1.7B-NVFP4
+
+env:
+  VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+  VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS: "1800"
+  HF_HUB_OFFLINE: "1"
+
+command: >
+  vllm serve {model} --served-model-name {served_model_name} --host {host} --port {port}
+  --tensor-parallel-size {tensor_parallel}
+  --gpu-memory-utilization {gpu_memory_utilization}
+  --max-model-len {max_model_len} --max-num-seqs {max_num_seqs}
+  --max-num-batched-tokens {max_num_batched_tokens}
+  --trust-remote-code

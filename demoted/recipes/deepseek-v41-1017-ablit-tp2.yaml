@@ -75,7 +75,7 @@ command: |
 #   UTIL=0.85 MAX_SEQS=4 KV_BYTES=4000000000 \
 #   DOCKER_ENV='VLLM_EXL3_MOE_SMOE_SHARED=1 VLLM_EXL3_MOE_FUSED=1' \
 #   IMAGE=dsv41-serve:v52rc \
-#   SERVED='dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit GLM-5.3-Flash-EXL3 vision' \
+#   SERVED='dsv41 DeepSeek-4.1-Flash DeepSeek-4.1-Flash-Ablit vision' \
 #   bash scripts/launch/dsv41_tp2.sh up
 # SERVED LAW: the `vision` stable alias MUST be in the set on every vision-capable lane, and
 # the launcher passes SERVED verbatim (no auto-alias) -- count the names on first boot.

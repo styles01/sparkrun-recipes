@@ -1,8 +1,8 @@
 # Runbook: Ling-3.0-flash-Sante FP4 hybrid — TP1 on DGX Spark (vLLM 0.32.0)
 
 **Lane**: Sante FP4 · **Status**: LIVE 2026-10-27 (owner-ordered boot) ·
-**Recipe**: [`recipes/ling30-flash-sante-fp4-tp1.yaml`](../recipes/ling30-flash-sante-fp4-tp1.yaml) ·
-**Sibling**: [FP8-TP2 lane](../recipes/ling30-flash-sante-fp8-tp2.yaml)
+**Recipe**: [`recipes/ling30-flash-sante-fp4-tp1.yaml`](../../recipes/ling30-flash-sante-fp4-tp1.yaml) ·
+**Sibling**: [FP8-TP2 lane](../../recipes/ling30-flash-sante-fp8-tp2.yaml)
 
 Own FP4 pack (70.4GB, 36 shards) produced from the Sante bf16 parent in the
 exact layout of `inclusionAI/Ling-3.0-flash-fp4` — first Sante quant servable

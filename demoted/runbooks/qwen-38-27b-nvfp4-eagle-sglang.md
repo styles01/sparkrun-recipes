@@ -5,7 +5,7 @@
 **Port:** 30000
 **Image:** `lmsysorg/sglang:qwen38-27b` (pinned, ships modelopt)
 
-> **Recipe contract:** [`recipes/qwen-38-27b-nvfp4-eagle-sglang.yaml`](../recipes/qwen-38-27b-nvfp4-eagle-sglang.yaml)
+> **Recipe contract:** [`recipes/qwen-38-27b-nvfp4-eagle-sglang.yaml`](../../recipes/qwen-38-27b-nvfp4-eagle-sglang.yaml)
 > **Source:** [@calneymgp tweet](https://x.com/calneymgp/status/2088822975550071292) → `calneymgp/Qwen3.8-27B-NVFP4-lmhead4-recipe`
 
 ## Why EAGLE (not DSpark)

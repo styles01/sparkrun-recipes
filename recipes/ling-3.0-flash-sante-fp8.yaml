@@ -1,0 +1,33 @@
+recipe_version: '4'
+model: inclusionAI/Ling-3.0-flash-Sante-fp8
+runtime: vllm-distributed
+min_nodes: 2
+max_nodes: 2
+container: ghcr.io/styles01/dsv41-serve:v032
+metadata:
+  model_dtype: fp8
+  num_layers: 42
+  num_kv_heads: 32
+  head_dim: 128
+  quantization: fp8
+  quant_bits: 8
+  model_type: bailing_hybrid
+  kv_lora_rank: 512
+  qk_rope_head_dim: 64
+  description: "Ling-3.0-flash-Sante FP8 (inclusionAI official, 128.4GB / 27 shards)\
+    \ on two DGX Sparks, TP2 RoCE, vLLM. BailingMoeV3 42-layer / 512-expert MoE, 262K\
+    \ context, blockwise FP8. Official vendor config \u2014 no tuned overrides.\n"
+defaults:
+  port: 8000
+  host: 0.0.0.0
+  tensor_parallel: 2
+  gpu_memory_utilization: 0.85
+  max_model_len: 262144
+  max_num_seqs: 4
+  max_num_batched_tokens: 2048
+  served_model_name: inclusionAI/Ling-3.0-flash-Sante-fp8
+env:
+  VLLM_ALLOW_LONG_MAX_MODEL_LEN: '1'
+  VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS: '1800'
+command: |
+  vllm serve {model} --served-model-name {served_model_name} --host {host} --port {port} --tensor-parallel-size {tensor_parallel} --gpu-memory-utilization {gpu_memory_utilization} --max-model-len {max_model_len} --max-num-seqs {max_num_seqs} --max-num-batched-tokens {max_num_batched_tokens} --trust-remote-code --enable-auto-tool-choice --tool-call-parser ling3 --reasoning-parser ling3

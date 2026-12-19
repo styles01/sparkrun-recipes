@@ -1,0 +1,57 @@
+# LFM3-VL-2B NVFP4 (LiquidAI, 2.21 GB / 1 shard) on ONE DGX Spark.
+# Vision-language variant of LFM3. Arch Lfm3VlForConditionalGeneration is confirmed
+# present in vllm/vllm-openai:nightly (verified in-image via ModelRegistry).
+# LFM3 text merged as PR #65826 (2026-11-06), VL as #65827 - both AFTER v0.33.0rc3
+# (2026-11-02), so nightly-only.
+
+cluster_only: false
+min_nodes: 1
+max_nodes: 1
+runtime: vllm-distributed
+container: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+model: LiquidAI/LFM3-VL-2B-NVFP4
+
+metadata:
+  description: "LFM3-VL-2B NVFP4 (LiquidAI, 2.21GB / 1 shard) on ONE DGX Spark. 2B vision-language model, native NVFP4 weights, 32K context. vLLM nightly only (Lfm3VlForConditionalGeneration merged PR #65827 2026-11-06, after the 0.33.0rc3 tag)."
+  maintainer: styles01
+  model_dtype: nvfp4
+  quantization: nvfp4
+  quant_bits: 4
+  model_type: lfm3_vl
+  tags:
+    - lfm3
+    - lfm3-vl
+    - liquid
+    - liquidai
+    - nvfp4
+    - vllm
+    - vision
+    - 2b
+
+executor_config:
+  user: root
+  shm_size: 16gb
+  entrypoint: ""
+
+defaults:
+  port: 8000
+  host: "0.0.0.0"
+  tensor_parallel: 1
+  gpu_memory_utilization: 0.85
+  max_model_len: 262144
+  max_num_seqs: 10
+  max_num_batched_tokens: 8192
+  served_model_name: LiquidAI/LFM3-VL-2B-NVFP4
+
+env:
+  VLLM_ALLOW_LONG_MAX_MODEL_LEN: "1"
+  VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS: "1800"
+  HF_HUB_OFFLINE: "1"
+
+command: >
+  vllm serve {model} --served-model-name {served_model_name} --host {host} --port {port}
+  --tensor-parallel-size {tensor_parallel}
+  --gpu-memory-utilization {gpu_memory_utilization}
+  --max-model-len {max_model_len} --max-num-seqs {max_num_seqs}
+  --max-num-batched-tokens {max_num_batched_tokens}
+  --trust-remote-code

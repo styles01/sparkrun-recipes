@@ -5,7 +5,7 @@ Full engineering notes: engine review + plan docs on the controller (oracle prof
 
 ## Recipe
 
-**Recipe:** [`recipes/qwen38-flash-next-ds4.yaml`](../recipes/qwen38-flash-next-ds4.yaml)
+**Recipe:** [`recipes/qwen38-flash-next-ds4.yaml`](../../recipes/qwen38-flash-next-ds4.yaml)
 
 
 ## Quick switch (kill vLLM first, verify GPU free)

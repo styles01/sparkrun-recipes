@@ -1,0 +1,18 @@
+{
+ "79d1464f021c": {
+  "human_name": "DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw UNCENSORED (dealignai) + estate 54-module ablit overlays (27 attn.wo_b + 27 shared_experts.w2, layers 10-36, plain BF16)",
+  "short_label": "DS-V4.1-1017-2.9bpw UNCENSORED",
+  "source_repo": "dealignai/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw-UNCENSORED (+ estate ablit twin overlays; blob-verified 2026-10-20)",
+  "added_utc": "2026-12-16T16:40Z",
+  "added_by": "order #12 t_d6805848",
+  "verified_by": "regenerated live: config.json sha256[:12]==79d1464f021c on /home/jaita/models/dsv41-ablit-tree"
+ },
+ "7f0b9b50608c": {
+  "human_name": "DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw UNCENSORED (ablit-v4 bits; avifenesh 1214 capture + estate edit s=1.0; 54 modules plain-BF16 layers 10-36)",
+  "short_label": "DS-V4.1-1214-2.79bpw UNCENSORED",
+  "source_repo": "aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED rev 824133f3dc2f894f3132b68acd640605cbb9d208 (published 2026-12-17; vanilla twin aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw rev 863ba3afc03f7ce737ebc6086df290770fccd195 published same day; both published index shas anon-verified == pack-local manifests) — estate v4 edit (s=1.0 per rank-2 direction over the avifenesh 1214 capture; v5 was edited in-place then fully rolled back), v4 bits on disk BOTH nodes (index sha256 b3f3bbd5e0e2 = v4 anchor; MANIFEST.sha256 md5 6e189dec; both trees share this config.json — config does not distinguish ablit vs vanilla, the boot manifest index sha does)",
+  "added_utc": "2026-12-16T16:40Z seeded (order #12 t_d6805848); published tree verified 2026-12-17T18:00:38Z, seed refreshed at publish-completion gate",
+  "added_by": "owner direction 2026-12-17 (HF name 'uncensored', rest of convention unchanged); initially order #12 t_d6805848",
+  "verified_by": "config.json sha256[:12]=7f0b9b50608c regenerated 2026-12-17 on the PUBLISHED tree (anon https download of R1 rev 824133f3 config.json, 4,080 B, byte-identical to pack-local dsv41-1214-avifenesh-2.79bpw AND vanilla-assembled copies); index.json sha256 b3f3bbd5e0e2ce336ea835952eb4cd034ad2307cad789722547cfbebb262b564 == published blob == pack-local manifest; prior: boot54 (2026-12-17T03:33Z) served the v4-bits tree"
+ }
+}

@@ -4,7 +4,7 @@
 
 ## Recipe
 
-**Recipe:** [`recipes/qwen3.8-27b-exl3-native-mtp-experimental.yaml`](../recipes/qwen3.8-27b-exl3-native-mtp-experimental.yaml)
+**Recipe:** [`recipes/qwen3.8-27b-exl3-native-mtp-experimental.yaml`](../../recipes/qwen3.8-27b-exl3-native-mtp-experimental.yaml)
 
 
 ## Pinned artifacts and boundaries

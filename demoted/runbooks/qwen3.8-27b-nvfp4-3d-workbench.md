@@ -4,7 +4,7 @@
 
 ## Recipe
 
-**Recipe:** [`recipes/qwen3.8-27b-nvfp4-3d-workbench.yaml`](../recipes/qwen3.8-27b-nvfp4-3d-workbench.yaml)
+**Recipe:** [`recipes/qwen3.8-27b-nvfp4-3d-workbench.yaml`](../../recipes/qwen3.8-27b-nvfp4-3d-workbench.yaml)
 
 
 ## Purpose

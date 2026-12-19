@@ -7,19 +7,16 @@ container: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e
 maintainer: styles01
 
 metadata:
+  maintainer: "styles01 <james@aitamedia.dev>"
+  model_url: "https://huggingface.co/biltiqai/medgemma-2-26B-A4B-it-NVFP4"
+  model_params: "26B A4B"
+  model_dtype: "nvfp4"
+  quant_bits: 4
+  model_max_len: 262144
+  inference_style: "openai-chat-stream-v1"
   author: styles01
-  created: "2026-12-05"
   updated: "2026-12-05"
-  tags:
-    - medgemma
-    - gemma4
-    - 26b
-    - a4b
-    - nvfp4
-    - multimodal
-    - medical
-    - dgx-spark
-    - gb10
+  tags: [medgemma, gemma4, 26b, a4b, nvfp4, multimodal, medical, dgx-spark, gb10]
   runbook: runbooks/medgemma-2-26b.md
 
 solo_only: false

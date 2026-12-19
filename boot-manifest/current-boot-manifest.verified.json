@@ -1,0 +1,33 @@
+{
+ "boot_id": "bootH-aliasfix-s53",
+ "boot_time_utc": "2026-12-16T16:38:23Z",
+ "written_utc": "2026-12-16T16:38:23Z",
+ "lane": "dsv41 :8000 TP2 10.200.0.1+10.200.0.2",
+ "model": {
+  "human_name": "DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw UNCENSORED (dealignai) + estate 54-module ablit overlays (27 attn.wo_b + 27 shared_experts.w2, layers 10-36, plain BF16)",
+  "short_label": "DS-V4.1-1017-2.9bpw UNCENSORED",
+  "serving_path": "/home/jaita/MODELS/dsv41-ablit-tree",
+  "source_repo": "dealignai/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw-UNCENSORED (+ estate ablit twin overlays; blob-verified 2026-10-20)",
+  "tree_size_bytes": 415855798723,
+  "sha": {
+   "config.json": "79d1464f021c",
+   "model.safetensors.index.json": "6a1729611cb9",
+   "exl3_moe_plan.json": "94de5ee71b6f"
+  }
+ },
+ "engine": {
+  "image": "dsv41-serve:v52rc-c1214",
+  "mode": "eager+nospec",
+  "kv_bytes": 1500000000,
+  "max_seqs": 1,
+  "max_len": 262144,
+  "util": 0.85
+ },
+ "served_names": [
+  "dsv41",
+  "DeepSeek-4.1-Flash",
+  "DeepSeek-4.1-Flash-Ablit",
+  "vision"
+ ],
+ "notes": "Written at boot by scripts/launch/dsv41_tp2.sh after TRUTH-CHECK OK (owner order #12)."
+}

@@ -29,7 +29,7 @@ while true; do
   model=$(curl -s --max-time 3 "$MODELS" 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin)['data'][0]['id'])" 2>/dev/null)
   [ -z "$model" ] && model="dsv41"
   t0=$(date +%s.%N)
-  http=$(curl -s --max-time 12 -o /dev/null -w "%{http_code}" "$ENDPOINT" \
+  http=$(curl -s --max-time 30 -o /dev/null -w "%{http_code}" "$ENDPOINT" \
     -H 'Content-Type: application/json' \
     -d "{\"model\":\"$model\",\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":1,\"temperature\":0}")
   t1=$(date +%s.%N)

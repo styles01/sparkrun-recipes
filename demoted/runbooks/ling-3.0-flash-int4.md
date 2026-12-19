@@ -8,7 +8,7 @@
 **Reasoning parser:** `ling3`
 **Updated:** August 24, 2026
 
-> **Recipe contract:** [`recipes/ling-3.0-flash-int4.yaml`](../recipes/ling-3.0-flash-int4.yaml)
+> **Recipe contract:** [`recipes/ling-3.0-flash-int4.yaml`](../../recipes/ling-3.0-flash-int4.yaml)
 
 ## Model Specs
 
@@ -133,7 +133,7 @@ logging.getLogger("sparkrun").addHandler(fh)
 
 ## Dockerfile (custom image)
 
-The custom image overlays the `ling_3_0` fork onto the base. See [`docker/Dockerfile.ling-flash`](../docker/Dockerfile.ling-flash).
+The custom image overlays the `ling_3_0` fork onto the base. See [`docker/Dockerfile.ling-flash`](../../docker/Dockerfile.ling-flash).
 
 ```dockerfile
 FROM vllm/vllm-openai:v0.25.1
