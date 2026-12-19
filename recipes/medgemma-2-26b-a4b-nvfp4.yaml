@@ -14,6 +14,10 @@ metadata:
   quant_bits: 4
   kv_dtype: "fp8"
   model_max_len: 262144
+  num_layers: 34
+  head_dim: 256
+  num_kv_heads: 4
+  attention_layers: 34
   inference_style: "openai-chat-stream-v1"
   author: styles01
   updated: "2026-12-05"

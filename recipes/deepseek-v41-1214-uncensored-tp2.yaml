@@ -33,7 +33,8 @@ metadata:
 solo_only: false
 min_nodes: 2
 max_nodes: 2
-container: dsv41-serve:v6-ablitp          # INTERNAL: arena submission requires a PUBLIC image; publish as ghcr.io/styles01/dsf-serve:<rev> before submit (naming: v6-ablitp engine, family tag for the new canonical alias)
+container: ghcr.io/styles01/dsv41-serve:v6-runner
+  # was dsv41-serve:v6-ablitp (local tag, would die at distribution) — switched to the published public runner (digest 11ab0783)          # INTERNAL: arena submission requires a PUBLIC image; publish as ghcr.io/styles01/dsf-serve:<rev> before submit (naming: v6-ablitp engine, family tag for the new canonical alias)
 cluster_only: true
 
 requirements:
