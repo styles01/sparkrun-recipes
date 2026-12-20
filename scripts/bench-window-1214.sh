@@ -58,7 +58,11 @@ fi
 #     the drain above never touches it; stopped explicitly by exact PID from the ss owner).
 echo "== spark-clear gate $(date '+%T')"
 for i in $(seq 1 240); do
-  A=$(sshx 'pgrep -f arena-submit-guarded | wc -l')
+  # BRACKET-TRICK: a plain pattern self-matches the ssh bash -c/cmdline and the gate
+  # would never see 'client gone' (proven overnight 12/19→20: the 00:30 window ran into
+  # its 120-min defer and benched nothing). pgrep's own self is excluded, but the
+  # wrapper shell's cmdline carries the literal pattern text — [e] breaks that match.
+  A=$(sshx 'pgrep -f "arena-submit-guard[e]d" | wc -l')
   [ "$A" = "0" ] && break
   [ "$i" = "1" ] && echo "nanbeige bench still on spark2 — waiting (max 120 min)"
   [ "$i" = "240" ] && { echo "SPARK2-CLEAR-TIMEOUT after 120min"; tg "1214 window ($MODE) DEFERRED: nanbeige bench still on spark2 at +120min — not colliding, no boot fired"; exit 8; }
