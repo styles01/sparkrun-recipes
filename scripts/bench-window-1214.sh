@@ -50,6 +50,32 @@ if [ "$MODE" = vanilla ]; then
   [ "${a1:-0}" -ge 95000000 ] || { echo DRAIN-GATE-FAIL-s1; tg "1214 window ($MODE) ABORT: drain gate fail s1"; exit 8; }
 fi
 
+# ---------- 1.5 SPARK-CLEAR GATE (added 2026-12-19 night: nanbeige + Mistral overlap) ----------
+# This window boots dsv41 TP2 = BOTH nodes must be clear. Tonight's neighbors:
+# (a) nanbeige FP8 arena bench serving on spark2 — client arena-submit-guarded.py on spark1;
+#     watcher marker ~/lane-logs/watch-nanbeige-fp8-012918.done (0 bytes = still running).
+# (b) the owner-ordered Mistral/TandemEngine NATIVE lane on spark1:8000 (not a container —
+#     the drain above never touches it; stopped explicitly by exact PID from the ss owner).
+echo "== spark-clear gate $(date '+%T')"
+for i in $(seq 1 240); do
+  A=$(sshx 'pgrep -f arena-submit-guarded | wc -l')
+  [ "$A" = "0" ] && break
+  [ "$i" = "1" ] && echo "nanbeige bench still on spark2 — waiting (max 120 min)"
+  [ "$i" = "240" ] && { echo "SPARK2-CLEAR-TIMEOUT after 120min"; tg "1214 window ($MODE) DEFERRED: nanbeige bench still on spark2 at +120min — not colliding, no boot fired"; exit 8; }
+  sleep 30
+done
+sleep 45  # runner teardown grace (sparkrun tears its cluster down at client exit)
+N2=$(ssh2 'docker ps -q | wc -l')
+[ "${N2:-1}" != "0" ] && { ssh2 'docker ps -q | xargs -r docker rm -f >/dev/null 2>&1'; sleep 5; echo "spark2 leftover containers removed: $N2"; }
+S2=$(ssh2 'curl -s -m 4 http://localhost:8000/v1/models >/dev/null 2>&1 && echo up || echo dark')
+[ "$S2" = "dark" ] || { echo "SPARK2-8000-STILL-UP"; tg "1214 window ($MODE) ABORT: spark2:8000 still occupied"; exit 8; }
+MP=$(sshx 'ss -ltnp 2>/dev/null | sed -n "s/.*:8000 .*pid=\([0-9]*\).*/\1/p" | head -1')
+[ -n "$MP" ] && { sshx "kill $MP"; echo "mistral native lane stopped (exact pid $MP)"; sleep 20; }
+UP=$(sshx 'ss -ltn 2>/dev/null | awk "\$4 ~ /:8000\$/" | wc -l')
+[ "${UP:-1}" = "0" ] || { echo "SPARK1-8000-STILL-UP"; tg "1214 window ($MODE) ABORT: spark1:8000 still occupied"; exit 8; }
+AV=$(sshx 'free | awk "/Mem:/{print \$7}"')
+echo "gate passed: spark2 dark, spark1:8000 dark, spark1 avail=${AV}MiB"
+
 # ---------- 2. boot lane ----------
 if [ "$MODE" = vanilla ]; then
   # boot55-class vanilla fire, verbatim env from the proven vanilla control (status line 186)
