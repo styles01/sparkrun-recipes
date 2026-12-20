@@ -9,7 +9,16 @@
 
 recipe_version: "2"
 name: nanbeige4.3-3b-fp8
-description: "Nanbeige4.3-3B 4.17B official FP8 (5.19 GB), 512k ctx, single GB10 (spark2 solo)"
+description: |-
+  Nanbeige4.3-3B-FP8 (4.17B dense, custom-code arch, official FP8 release, 5.19 GB) served
+  with vLLM 0.35 (pinned vllm/vllm-openai:v0.35.0 image) on a single DGX Spark GB10. Native
+  524k context served at the arena's 262k window; trust-remote-code; NO drafter — plain
+  decode, no speculative pipeline. Measured on the official Arena profile (28-cell tg128 /
+  pp2048 grid, 3 reps, prefix caching): ~25 tok/s single-stream decode at c=1, 900+ tok/s
+  aggregate decode at the deepest c=10 cells, ~6.8k tok/s prefill throughput. This is the
+  estate's chain-validation bench: model staging, ConnectX IB distribution, serve, and the
+  full tg128 upload gate all passed on the first fire — spark2 solo, while spark1:8000 kept
+  serving the resident Mistral lane untouched.
 
 model: Nanbeige/Nanbeige4.3-3B-FP8
 runtime: vllm-distributed
@@ -32,6 +41,9 @@ defaults:
   served_model_name: Nanbeige/Nanbeige4.3-3B-FP8
 
 metadata:
+  author: styles01
+  created: "2026-12-08"
+  updated: "2026-12-20"
   maintainer: "styles01 <james@aitamedia.dev>"
   model_url: "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-FP8"
   upstream_model_url: "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
