@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verify_arena_recipe.py — GOLD gate v2 (2026-12-20)."""
+"""verify_arena_recipe.py — GOLD gate v2.2 (2026-12-20; +prose-header invariant 7b)."""
 import re, sys, yaml
 from pathlib import Path
 def fail(msg):
@@ -55,6 +55,15 @@ def main():
     missing = [k for k in req_display if k not in md]
     if missing: fail("metadata missing display fields: " + ", ".join(missing) + " — the arena page renders these; competitors' pages show them, ours must too.")
     print(f"  display metadata full set  OK ({len(req_display)} fields)")
+    # 7b prose header (gold v2.2, lesson sub1797730161589): the arena renders the page's
+    # big prose header above Quick Info from the TOP-LEVEL description; the page is a
+    # FROZEN snapshot at upload, so a recipe patched later never fixes the page.
+    top_desc = str(doc.get("description", "") or "").strip()
+    if len(top_desc) < 80:
+        fail(f"top-level 'description:' missing or too short ({len(top_desc)} chars) — the arena page's prose header renders from it and the page is FROZEN at upload. Write a real pack story (arch, quant, ctx, serving image, measured headline numbers).")
+    if "description" not in md:
+        fail("metadata.description missing — carry description in BOTH positions; the renderer's exact source channel is only proven by a live page.")
+    print(f"  prose header OK (top-level {len(top_desc)} chars + metadata.description)")
     # 8 served name rule
     served = str((doc.get("defaults") or {}).get("served_model_name", ""))
     if served and served != model:
@@ -83,5 +92,5 @@ def main():
         print("  spec-decode: none — metadata declares no_drafter  (acceptable with named finding)")
     else:
         print("  spec-decode: NOT in command block — confirm drafter absence in metadata (no_drafter: true) OR add speculative config. WARN (non-blocking).")
-    print(""); print("✔ PASS (gold v2) — submission shape + display + tg hygiene verified."); sys.exit(0)
+    print(""); print("✔ PASS (gold v2.2) — submission shape + display + prose header + tg hygiene verified."); sys.exit(0)
 if __name__ == "__main__": main()

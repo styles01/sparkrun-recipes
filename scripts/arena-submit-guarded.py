@@ -135,6 +135,30 @@ def main():
                 check_results(run_state, csv_text)
             except (ValueError, TypeError, KeyError, AttributeError, OSError) as exc:
                 raise BenchmarkFailed(f'REFUSE upload: {exc}', exit_code=1) from exc
+            # ---------- DISPLAY-CARRY (gold v2.2 companion, 12/20) ----------
+            # sub1797730161589 lesson: the frozen page dropped the description prose
+            # header. Enrich the staged upload text in-place with BOTH description
+            # channels from the CURRENT registered recipe (the one the gate validated)
+            # without touching run-truth fields (container pin, resolved paths, runs).
+            try:
+                cur = yaml.safe_load((RECIPES_DIR / (slug + '.yaml')).read_text()) or {}
+                staged = context.data.get('effective_recipe_text')
+                if staged:
+                    d_eff = yaml.safe_load(staged)
+                    touched = False
+                    if not str(d_eff.get('description', '') or '').strip():
+                        d_eff['description'] = cur.get('description') or ''
+                        touched = True
+                    md2 = dict(d_eff.get('metadata') or {})
+                    if not str(md2.get('description', '') or '').strip():
+                        md2['description'] = cur.get('description') or ''
+                        d_eff['metadata'] = md2
+                        touched = True
+                    if touched:
+                        context.data['effective_recipe_text'] = yaml.safe_dump(d_eff, sort_keys=False)
+                        context.emitter.info('DISPLAY-CARRY: description injected into staged recipe text (both channels)')
+            except Exception as exc:  # display-only; never block the upload for it
+                context.emitter.info(f'DISPLAY-CARRY skipped ({exc})')
             context.emitter.info('ESTATE UPLOAD GATE PASSED: exact tg128 grid, all 28 tasks complete')
         return original(context)
 
