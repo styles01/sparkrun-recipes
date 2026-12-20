@@ -137,11 +137,12 @@ def main():
                 check_results(run_state, csv_text)
             except (ValueError, TypeError, KeyError, AttributeError, OSError) as exc:
                 raise BenchmarkFailed(f'REFUSE upload: {exc}', exit_code=1) from exc
-            # ---------- DISPLAY-CARRY (gold v2.2 companion, 12/20) ----------
+            # ---------- DISPLAY-CARRY (gold v2.2/2.3 companion, 12/20) ----------
             # sub1797730161589 lesson: the frozen page dropped the description prose
             # header. Enrich the staged upload text in-place with BOTH description
-            # channels from the CURRENT registered recipe (the one the gate validated)
-            # without touching run-truth fields (container pin, resolved paths, runs).
+            # channels from the CURRENT registered recipe (the one the gate validated),
+            # and scrub runner-injected/local-cache keys from the published block
+            # (defaults pollution audit item) — without touching run-truth fields.
             try:
                 cur = yaml.safe_load((RECIPES_DIR / (slug + '.yaml')).read_text()) or {}
                 staged = context.data.get('effective_recipe_text')
@@ -156,6 +157,15 @@ def main():
                         md2['description'] = cur.get('description') or ''
                         d_eff['metadata'] = md2
                         touched = True
+                    dft2 = dict(d_eff.get('defaults') or {})
+                    pollut = [k for k in list(dft2) if k.startswith('_prepared_')] + \
+                             [k for k in ('model', 'revision') if k in dft2 and str(dft2[k]).startswith('/')]
+                    for k in pollut:
+                        dft2.pop(k, None)
+                    if pollut:
+                        d_eff['defaults'] = dft2
+                        touched = True
+                        context.emitter.info(f'DISPLAY-CARRY: scrubbed local/default pollution: {sorted(set(pollut))}')
                     if touched:
                         context.data['effective_recipe_text'] = yaml.safe_dump(d_eff, sort_keys=False)
                         context.emitter.info('DISPLAY-CARRY: description injected into staged recipe text (both channels)')

@@ -11,7 +11,7 @@
 # Shape mirrors lfm3-1.7b-nvfp4 (proven 0.4.2 solo recipe, same pinned image).
 
 recipe_version: "2"
-name: nemotron-3-nano-30b-a3b-fp8
+name: Nemotron-3-Nano-30B-A3B-FP8
 description: |-
   NVIDIA-Nemotron-3-Nano-30B-A3B-FP8 (30B-total MoE, ~3B active, hybrid
   mamba/attention NemotronH backbone) served with vLLM 0.35 (pinned
@@ -25,6 +25,7 @@ description: |-
   just the score.
 
 model: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8
+model_revision: 9bee19446c0dfd01f356e10979d225b2a6621944
 runtime: vllm-distributed
 container: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
 
@@ -40,6 +41,7 @@ defaults:
   gpu_memory_utilization: 0.85
   max_model_len: 262144
   max_num_seqs: 8
+  kv_cache_dtype: fp8
   served_model_name: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8
 
 env:
@@ -49,7 +51,7 @@ metadata:
   author: styles01
   created: "2026-12-20"
   updated: "2026-12-20"
-  maintainer: "styles01 <james@aitamedia.dev>"
+  maintainer: "styles01"
   model_url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
   upstream_model_url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
   model_params: "30B-A3B"
