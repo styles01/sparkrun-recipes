@@ -83,9 +83,10 @@ def main():
     # 7d no bracketed emails in PUBLIC metadata (12/20 audit: frozen on our nanbeige page)
     if re.search(r"<[^>]*@[^>]*>", text):
         fail("bracketed email in public metadata (frozen verbatim) — use a plain handle like 'maintainer: styles01'")
-    # 7e created/updated/author required (medgemma pattern; ingest date display)
+    # 7e created/updated/author — OPTIONAL (Drew-gold pattern carries NONE; medgemma-style
+    # dating is allowed but internal bookkeeping keys just expose in the YAML block)
     for k in ("author","created","updated"):
-        if k not in md: fail(f"metadata.{k} missing (e.g. author: styles01 / created: '2026-12-20')")
+        if k in md: print(f"  metadata.{k}: '{md[k]}' (optional key present)")
     # 8 served name rule
     served = str((doc.get("defaults") or {}).get("served_model_name", ""))
     if served and served != model:

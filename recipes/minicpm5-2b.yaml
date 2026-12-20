@@ -1,0 +1,76 @@
+# Recipe: MiniCPM5-2B (arena bench · openbmb MiniCPM5-2B)
+#
+# openbmb/MiniCPM5-2B — 2B dense (LlamaForCausalLM), Apache-2.0, single bf16 shard
+# (5.03 GB), native ctx 131,072 — clears the grid's deepest d100000 cells. No drafter.
+# Shape per the DREW-GOLD template (deep-dive report 2026-12-20): ProperCase name,
+# dense telemetry metadata, clean defaults, top-level model_revision, bare maintainer.
+# PURPOSE: gate-v2.3 chain-validation fire + rankable submission. spark2 solo;
+# spark1 controller keeps serving Mistral.
+
+recipe_version: "2"
+name: MiniCPM5-2B
+description: |-
+  openbmb/MiniCPM5-2B (2B dense, arch LlamaForCausalLM, Apache-2.0) served with
+  vLLM 0.35 (pinned vllm/vllm-openai:v0.35.0 image) on a single DGX Spark GB10.
+  Single bf16 shard pack: 5.03 GB of weights, bf16 KV cache, no side-channel
+  quantization, no drafter — plain decode. Native context 131,072 tokens, so the
+  official 28-cell tg128/pp2048 grid (depths to 100,000) runs without context
+  clipping while ten concurrent 100k sequences stay inside the KV budget. This
+  fire is the estate's first run under the Drew-gold submission template and the
+  hardened gold gate v2.3 — it validates that a submission freezes with a clean,
+  complete public recipe (no runner bookkeeping, no emails, ProperCase naming)
+  AND a rankable score.
+
+model: openbmb/MiniCPM5-2B
+model_revision: d51d4c66ed6602a87bb6db31e61f0517e04cac22
+runtime: vllm-distributed
+container: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+executor_config:
+  user: root
+  shm_size: 16gb
+  entrypoint: ""
+
+command: |
+  vllm serve {model} \
+    --revision {model_revision} \
+    --served-model-name {served_model_name} \
+    --host {host} \
+    --port {port} \
+    --tensor-parallel-size {tensor_parallel} \
+    --gpu-memory-utilization {gpu_memory_utilization} \
+    --max-model-len {max_model_len} \
+    --max-num-seqs {max_num_seqs} \
+    --max-num-batched-tokens {max_num_batched_tokens}
+
+defaults:
+  port: 8000
+  host: "0.0.0.0"
+  tensor_parallel: 1
+  gpu_memory_utilization: 0.85
+  max_model_len: 131072
+  max_num_seqs: 8
+  max_num_batched_tokens: 8192
+  served_model_name: openbmb/MiniCPM5-2B
+
+env:
+  VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS: "1800"
+
+metadata:
+  model_params: "2B"
+  model_dtype: "bf16"
+  quant_bits: 16
+  kv_dtype: "bf16"
+  quantization: "none"
+  num_layers: 42
+  num_kv_heads: 2
+  head_dim: 128
+  model_max_len: 131072
+  model_url: "https://huggingface.co/openbmb/MiniCPM5-2B"
+  native_apis:
+    - chat_completions
+  description: "MiniCPM5-2B on one DGX Spark GB10: bf16 dense 2B, 131k context, plain decode, full 28-cell arena grid."
+
+solo_only: true
+cluster_only: false
+min_nodes: 1
+max_nodes: 1

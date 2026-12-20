@@ -36,11 +36,13 @@ CLUSTER = {
     # solo-gate-v22 test (12/20): spark2-only, registered under sparkduo (NOT 'spark'),
     # same pattern the nanbeige fire proved; spark1 keeps serving Mistral.
     'nemotron-3-nano-30b-a3b-fp8': ('sparkduo', '10.200.0.2'),
+    'minicpm5-2b': ('sparkduo', '10.200.0.2'),
 }
 RECIPES = {
     'lfm3-1.7b-nvfp4',
     'lfm3-vl-2b-nvfp4',
     'medgemma-2-26b-a4b-nvfp4',
+    'minicpm5-2b',
     'nemotron-3-nano-30b-a3b-fp8',
     'ripple-65b-preview-nvfp4-dflash2',
     'ling-3.0-flash-sante-fp8',
