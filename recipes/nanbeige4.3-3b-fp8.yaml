@@ -1,0 +1,58 @@
+# Recipe: nanbeige4.3-3b-fp8 (arena bench · Nanbeige4.3-3B)
+#
+# Nanbeige4.3-3B — 4.17B params, OFFICIAL FP8 pack (5.19 GB), 512k ctx native
+# (524,288), Apache-2.0, created 2026-12-08, 21k+ downloads. Custom-code arch
+# (trust_remote_code). Serves via vLLM 0.35 on the sparkrun containers.
+# Shape mirrors lfm3-1.7b-nvfp4 (proven 0.4.2 solo recipe, same v0.35.0 image)
+# key-by-key: runtime vllm-distributed + executor_config entrypoint cleared.
+# Purpose: spark2 arena chain-validation bench (tiny+fresh=fast) · 2026-12-20.
+
+recipe_version: "2"
+name: nanbeige4.3-3b-fp8
+description: "Nanbeige4.3-3B 4.17B official FP8 (5.19 GB), 512k ctx, single GB10 (spark2 solo)"
+
+model: Nanbeige/Nanbeige4.3-3B-FP8
+runtime: vllm-distributed
+container: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+
+executor_config:
+  user: root
+  shm_size: 16gb
+  entrypoint: ""
+
+defaults:
+  port: 8000
+  host: 0.0.0.0
+  gpu_memory_utilization: 0.85
+  max_model_len: 262144
+  max_num_seqs: 8
+  block_size: 256
+  trust_remote_code: true
+  tensor_parallel: 1
+  served_model_name: Nanbeige/Nanbeige4.3-3B-FP8
+
+metadata:
+  maintainer: "styles01 <james@aitamedia.dev>"
+  model_url: "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-FP8"
+  upstream_model_url: "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+  model_params: "4.17B"
+  model_dtype: "fp8"
+  quant_bits: 8
+  kv_dtype: "fp8"
+  num_layers: 22
+  num_kv_heads: 8
+  head_dim: 128
+  attention_layers: 22
+  model_max_len: 524288
+  inference_style: "openai-chat-stream-v1"
+  trust_remote_code: true
+  license: "Apache-2.0"
+  author_benchmarks_claimed: "n/a"
+  readiness_note: "5.19 GB FP8 (official Nanbeige quant); vllm 0.35 custom-code serve per HF card"
+  no_drafter: true
+  tags: [nanbeige, nanbeige4.3, 3b, fp8, gb10, fresh, validation-bench]
+
+solo_only: true
+cluster_only: false
+min_nodes: 1
+max_nodes: 1

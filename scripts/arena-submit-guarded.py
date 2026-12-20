@@ -33,11 +33,15 @@ RECIPES_DIR = Path.home() / '.cache/sparkrun/registries/styles01/recipes'
 CLUSTER = {
     'ling-3.0-flash-sante-fp8': ('sparkduo', '10.200.0.1,10.200.0.2'),
     'deepseek-v41-1214-vanilla-tp2': ('sparkduo', '10.200.0.1,10.200.0.2'),
+    # nanbeige FP8: spark2-only solo serve (spark2 dark by owner order; spark2 :8000 free).
+    # sparkduo because 10.200.0.2 is registered in sparkduo, NOT in the 'spark' cluster.
+    'nanbeige4.3-3b-fp8': ('sparkduo', '10.200.0.2'),
 }
 RECIPES = {
     'lfm3-1.7b-nvfp4',
     'lfm3-vl-2b-nvfp4',
     'medgemma-2-26b-a4b-nvfp4',
+    'nanbeige4.3-3b-fp8',
     'ripple-65b-preview-nvfp4-dflash2',
     'ling-3.0-flash-sante-fp8',
     'lingsante31-airvl-mxfp4',
@@ -96,11 +100,21 @@ def main():
     slug = opts[0]
     recipe = yaml.safe_load((RECIPES_DIR / (slug + '.yaml')).read_text())
     image = str(recipe['container'])
+    cluster, hosts = CLUSTER.get(slug, ('spark', None))
     if not resume and not dry:
-        with socket.socket() as sock:
-            sock.settimeout(2)
-            if sock.connect_ex(('127.0.0.1', 8000)) == 0:
-                sys.exit('REFUSE: port 8000 occupied; use an approved drained window')
+        # Drain gate is TARGET-aware (patched 2026-12-19, nanbeige launch): probe :8000 on
+        # the hosts this run occupies, not blanket-localhost. Spark1's own address maps to
+        # the local socket; spark2 (10.200.0.2) is probed over the RoCE link. Unchanged for
+        # solo/sparkduo slugs: cluster spark -> hosts None -> localhost; TP2 recipes list
+        # 10.200.0.1 (probed locally) + 10.200.0.2.
+        own = {'192.168.2.185', '10.200.0.1'}
+        addrs = ['127.0.0.1'] if not hosts else [h.strip() for h in str(hosts).split(',') if h.strip()]
+        targets = ['127.0.0.1' if h in own else h for h in addrs]
+        for tgt in sorted(set(targets)):
+            with socket.socket() as sock:
+                sock.settimeout(2)
+                if sock.connect_ex((tgt, 8000)) == 0:
+                    sys.exit('REFUSE: port 8000 occupied on %s; use an approved drained window' % tgt)
         if subprocess.run(['docker', 'image', 'inspect', image], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8).returncode:
             sys.exit('REFUSE: recipe image %s not staged locally (pull it inside the window first)' % image)
     original = integration.complete
@@ -127,7 +141,6 @@ def main():
         return original(context)
 
     integration.complete = complete
-    cluster, hosts = CLUSTER.get(slug, ('spark', None))
     argv = ['-v', 'benchmark', '@styles01/' + slug, '--arena', '--profile', PROFILE, '--cluster', cluster]
     argv += ['--hosts', hosts] if hosts else []
     argv += ['--resume'] if resume else []
