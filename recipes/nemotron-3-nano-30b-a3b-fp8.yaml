@@ -1,0 +1,85 @@
+# Recipe: nemotron-3-nano-30b-a3b-fp8 (arena bench · Nemotron-3-Nano-30B-A3B)
+#
+# NVIDIA Nemotron-3-Nano-30B-A3B — 30B-total MoE, ~3B active, OFFICIAL FP8 pack
+# (modelopt v0.29.0, 32.7 GB, kv_cache fp8, group 16, lm_head/mamba excluded),
+# hybrid mamba/attention backbone (NemotronHForCausalLM), native ctx 262,144 —
+# exactly the arena window. Arch probed registered in the pinned
+# vllm/vllm-openai:v0.35.0 image on 2026-12-20.
+# PURPOSE: FIRST gate-v2.2 chain-validation fire — proves the hardened gold gate
+# (top-level description prose header) + guard display-carry produce a full
+# showcase submission page. spark2 solo, spark1 controller keeps serving Mistral.
+# Shape mirrors lfm3-1.7b-nvfp4 (proven 0.4.2 solo recipe, same pinned image).
+
+recipe_version: "2"
+name: nemotron-3-nano-30b-a3b-fp8
+description: |-
+  NVIDIA-Nemotron-3-Nano-30B-A3B-FP8 (30B-total MoE, ~3B active, hybrid
+  mamba/attention NemotronH backbone) served with vLLM 0.35 (pinned
+  vllm/vllm-openai:v0.35.0 image) on a single DGX Spark GB10. Official NVIDIA
+  modelopt FP8 pack (32.7 GB): FP8 weights + FP8 KV cache, group 16, lm_head and
+  mamba layers excluded. Native context 262,144 — the exact Arena window — so the
+  full 28-cell tg128/pp2048 grid runs to d100000 without context clipping. No
+  drafter: plain decode, no speculative pipeline. This fire is the estate's
+  FIRST run under GOLD GATE v2.2 (prose-header invariant + guard display-carry):
+  it validates that a submission freezes with the complete showcase header, not
+  just the score.
+
+model: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8
+runtime: vllm-distributed
+container: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+
+executor_config:
+  user: root
+  shm_size: 16gb
+  entrypoint: ""
+
+defaults:
+  port: 8000
+  host: "0.0.0.0"
+  tensor_parallel: 1
+  gpu_memory_utilization: 0.85
+  max_model_len: 262144
+  max_num_seqs: 8
+  served_model_name: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8
+
+env:
+  VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS: "1800"
+
+metadata:
+  author: styles01
+  created: "2026-12-20"
+  updated: "2026-12-20"
+  maintainer: "styles01 <james@aitamedia.dev>"
+  model_url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  upstream_model_url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+  model_params: "30B-A3B"
+  model_dtype: "fp8"
+  quantization: "fp8"
+  quant_bits: 8
+  kv_dtype: "fp8"
+  num_layers: 52
+  num_kv_heads: 2
+  head_dim: 128
+  model_max_len: 262144
+  inference_style: "openai-chat-stream-v1"
+  description: |-
+    NVIDIA-Nemotron-3-Nano-30B-A3B-FP8 (30B-total MoE, ~3B active, hybrid
+    mamba/attention NemotronH backbone) served with vLLM 0.35 (pinned
+    vllm/vllm-openai:v0.35.0 image) on a single DGX Spark GB10. Official NVIDIA
+    modelopt FP8 pack (32.7 GB): FP8 weights + FP8 KV cache, group 16, lm_head and
+    mamba layers excluded. Native context 262,144 — the exact Arena window — so the
+    full 28-cell tg128/pp2048 grid runs to d100000 without context clipping. No
+    drafter: plain decode, no speculative pipeline. This fire is the estate's
+    FIRST run under GOLD GATE v2.2 (prose-header invariant + guard display-carry):
+    it validates that a submission freezes with the complete showcase header, not
+    just the score.
+  license: "NVIDIA Open Model License"
+  author_benchmarks_claimed: "n/a"
+  readiness_note: "32.7 GB modelopt FP8 (official nvidia pack); hybrid mamba/attention NemotronH; native ctx 262,144; kv fp8 per hf_quant_config"
+  no_drafter: true
+  tags: [nemotron, nemotron3, nano, 30b, a3b, fp8, gb10, fresh, gate-v22-validation-bench]
+
+solo_only: true
+cluster_only: false
+min_nodes: 1
+max_nodes: 1

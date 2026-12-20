@@ -33,13 +33,15 @@ RECIPES_DIR = Path.home() / '.cache/sparkrun/registries/styles01/recipes'
 CLUSTER = {
     'ling-3.0-flash-sante-fp8': ('sparkduo', '10.200.0.1,10.200.0.2'),
     'deepseek-v41-1214-vanilla-tp2': ('sparkduo', '10.200.0.1,10.200.0.2'),
-    # (nanbeige4.3-3b-fp8 was registered 12/19-20 for the chain-validation fire and
-    # removed 12/20 with the owner-ordered purge — git history retains the recipe.)
+    # solo-gate-v22 test (12/20): spark2-only, registered under sparkduo (NOT 'spark'),
+    # same pattern the nanbeige fire proved; spark1 keeps serving Mistral.
+    'nemotron-3-nano-30b-a3b-fp8': ('sparkduo', '10.200.0.2'),
 }
 RECIPES = {
     'lfm3-1.7b-nvfp4',
     'lfm3-vl-2b-nvfp4',
     'medgemma-2-26b-a4b-nvfp4',
+    'nemotron-3-nano-30b-a3b-fp8',
     'ripple-65b-preview-nvfp4-dflash2',
     'ling-3.0-flash-sante-fp8',
     'lingsante31-airvl-mxfp4',
