@@ -168,4 +168,26 @@ sshx 'setsid nohup bash /tmp/mg-arm-ablitv6.sh ablgo1 > /dev/null 2>&1 < /dev/nu
 ssh2 'setsid nohup bash /tmp/mg-arm-ablitv6.sh ablgo1 > /dev/null 2>&1 < /dev/null & true'
 SUM=$(sshx 'ls -la /home/jaita/lane-logs/bench-1214-'"$MODE"' 2>/dev/null | tail -4; tail -3 /home/jaita/lane-logs/bench-1214-'"$MODE"'/bench.log 2>/dev/null')
 tg "1214 arena window ($MODE) COMPLETE: $(echo "$SUM" | tr "\n" " " | head -c 600)"
+
+# ---------- 8. OWNER-ORDER PHASE (2026-12-19 ~21:45 ET, flag-gated): post-window Mistral small ----------
+# Owner: "when the bench is done let's serve mistral small though". Fires ONLY if
+# /home/jaita/lane-logs/goal-battery/postwindow-mistral.flag exists — tonight's window only.
+# Teardown-first (SERVE ORDER LAW), then relight Mistral small from the captured live cmdline.
+# End state: spark1 = Mistral small (TandemEngine NemoChonk nano 95B EXL3-3.14), spark2 dark.
+if sshx 'test -f /home/jaita/lane-logs/goal-battery/postwindow-mistral.flag'; then
+  echo "== postwindow relight (owner order: mistral small) $(date '+%T')"
+  sshx 'docker rm -f dsv41-serve >/dev/null 2>&1; echo teardown-s1'
+  ssh2 'docker rm -f dsv41-serve >/dev/null 2>&1; echo teardown-s2'
+  sleep 10
+  sshx 'bash /home/jaita/lane-logs/goal-battery/serve-mistral-nano.sh | tail -2'
+  UP2=0
+  for i in $(seq 1 60); do
+    sleep 10
+    if sshx 'curl -s -m 5 http://127.0.0.1:8000/v1/models' 2>/dev/null | grep -q "Mistral 5 Nano"; then UP2=1; break; fi
+  done
+  M2=$(ssh2 'curl -s -m 4 http://localhost:8000/v1/models >/dev/null 2>&1 && echo up || echo dark')
+  echo "mistral relight ready=$UP2 (waited $((i*10))s); spark2 now: $M2"
+  tg "Post-window relight: Mistral small (NemoChonk nano 95B EXL3-3.14) on spark1:8000 — $([ "$UP2" = 1 ] && echo SERVING || echo FAILED-TO-COME-UP check lane-logs/mistral-nano-relight.log); spark2 $M2"
+  sshx 'rm -f /home/jaita/lane-logs/goal-battery/postwindow-mistral.flag'
+fi
 echo "== window $MODE done $(date '+%F %T')"
