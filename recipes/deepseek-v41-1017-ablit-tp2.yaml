@@ -29,6 +29,7 @@ min_nodes: 2
 max_nodes: 2
 metadata:
   model_url: "https://huggingface.co/aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED"
+  description: "DeepSeek-V4.1-Flash-1214 EXL3 2.79bpw UNCENSORED on two DGX Sparks (TP2), 262k context, engram table retained via offload, DSpark speculative decoding"
   display_model_id: "aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED"
   model_params: "552B"
   model_dtype: "exl3"
