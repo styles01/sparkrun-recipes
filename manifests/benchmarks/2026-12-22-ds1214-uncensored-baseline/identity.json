@@ -1,0 +1,16 @@
+{
+  "benchmark_id": "bench_93147be9f42a",
+  "date": "2026-12-22",
+  "recipe": "deepseek-v41-1017-ablit-tp2",
+  "model": "DeepSeek-4.1-Flash",
+  "display_id": "aitamedia/DeepSeek-V4.1-Flash-1214-EXL3-2.79bpw-UNCENSORED",
+  "image": "dsv41-serve:v6-ablitp",
+  "topology": "sparkduo-TP2",
+  "cells": 28,
+  "wall_time": "2h57m",
+  "kv_pool": "1.4G proven-fit",
+  "sparkrun": "0.4.4",
+  "profile": "official-spark-arena-v2",
+  "receipt_files": ["results.yaml", "results.csv"],
+  "source": "spark1:/home/jaita/lane-logs/bench-1214-ablit/"
+}
