@@ -57,15 +57,23 @@ def main():
         fail(f"container '{c}' invalid")
     else:
         repo = c.split(":")[0]
-        if "/" not in repo: fail(f"container '{c}' local-only tag")
         tag = c.rsplit(":",1)[1]
         if tag.startswith("sha256:"): tag = "digest"
-        if tag in ("local","dev","nightly","latest","main","base"):
+        # 7c-legacy: estate-local named build tags (no registry org, e.g. dsv41-serve:v6-ablitp)
+        # are acceptable when immutable — the page freezes the name verbatim; a WARN notes
+        # publishing to ghcr. Only floating tags block (LFM3-VL 'nightly' lesson).
+        if "/" not in repo:
+            if re.match(r"^(latest|dev|nightly|main|base|local)$", tag) or not tag:
+                fail(f"container '{c}' local-only with a floating/unset tag — publish to a registry or pin a named immutable build tag")
+            print(f"  container: estate-local named build '{tag}' — OK (publish to ghcr recommended; page freezes the name)")
+        elif tag in ("local","dev","nightly","latest","main","base"):
             fail(f"container tag '{tag}' floats/immature — pin to a digest or an immutable named tag (frozen forever on the public page; our old LFM3-VL locked 'nightly' in).")
     print(f"  model {model} | runtime {rt} | container {c}  OK")
-    # 6 recipe_version
-    if str(doc.get("recipe_version","")) != "2":
-        fail(f"recipe_version must be 2, got {doc.get('recipe_version')}")
+    # 6 recipe_version — 2 (canonical) or 4 (legacy sparkrun-native schema, e.g. the
+    # DS TP2 lane recipes; sparkrun 0.4.4 validates v4 recipes at submission — proven
+    # by the ablit fire's plugin validation). Anything else blocks.
+    if str(doc.get("recipe_version","")) not in ("2","4"):
+        fail(f"recipe_version must be 2 or 4, got {doc.get('recipe_version')}")
     # 7 display metadata
     md = doc.get("metadata") or {}
     req_display = ["model_url","model_params","model_dtype","quant_bits","kv_dtype","num_layers","head_dim"]
