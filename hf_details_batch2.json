@@ -1,0 +1,1486 @@
+{
+ "lmstudio-community/Inkling-2-Mini-MLX-8bit": {
+  "dl": 1778497,
+  "params": 26388641280,
+  "archs_api": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".mtp_config.max_position_embeddings",
+    1048576
+   ],
+   [
+    ".text_config.model_max_length",
+    1048576
+   ]
+  ],
+  "lic": null,
+  "created": "2026-11-24",
+  "cfg_err": null
+ },
+ "lmstudio-community/Inkling-2-Mini-MLX-4bit": {
+  "dl": 1774940,
+  "params": 26388641280,
+  "archs_api": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".mtp_config.max_position_embeddings",
+    1048576
+   ],
+   [
+    ".text_config.model_max_length",
+    1048576
+   ]
+  ],
+  "lic": null,
+  "created": "2026-11-24",
+  "cfg_err": null
+ },
+ "lmstudio-community/Inkling-2-Mini-MLX-6bit": {
+  "dl": 1741936,
+  "params": 26388641280,
+  "archs_api": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".mtp_config.max_position_embeddings",
+    1048576
+   ],
+   [
+    ".text_config.model_max_length",
+    1048576
+   ]
+  ],
+  "lic": null,
+  "created": "2026-11-24",
+  "cfg_err": null
+ },
+ "openbmb/MiniCPM5-2B": {
+  "dl": 1277260,
+  "params": 2516756480,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": [
+   "LlamaForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2026-09-06",
+  "cfg_err": null
+ },
+ "erwanf/gpt2-mini": {
+  "dl": 884491,
+  "params": 38604288,
+  "archs_api": [
+   "GPT2LMHeadModel"
+  ],
+  "archs_cfg": [
+   "GPT2LMHeadModel"
+  ],
+  "mpe": [],
+  "lic": null,
+  "created": "2024-06-23",
+  "cfg_err": null
+ },
+ "openbmb/MiniCPM-V-4.7-35B-A3B": {
+  "dl": 666674,
+  "params": 35212875824,
+  "archs_api": [
+   "MiniCPMV4_7ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "MiniCPMV4_7ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-10-07",
+  "cfg_err": null
+ },
+ "cyankiwi/MiniCPM-SALA-AWQ-8bit": {
+  "dl": 645007,
+  "params": 3098192384,
+  "archs_api": [
+   "MiniCPMSALAForCausalLM"
+  ],
+  "archs_cfg": [
+   "MiniCPMSALAForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    524288
+   ]
+  ],
+  "lic": null,
+  "created": "2026-02-15",
+  "cfg_err": null
+ },
+ "thinkingmachines/Inkling-2-Mini": {
+  "dl": 572291,
+  "params": 26388646440,
+  "archs_api": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.model_max_length",
+    1048576
+   ],
+   [
+    ".mtp_config.max_position_embeddings",
+    1048576
+   ]
+  ],
+  "lic": null,
+  "created": "2026-11-17",
+  "cfg_err": null
+ },
+ "openbmb/MiniCPM-V-4.7-1B": {
+  "dl": 525809,
+  "params": 1554476272,
+  "archs_api": [
+   "MiniCPMV4_7ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "MiniCPMV4_7ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-10-06",
+  "cfg_err": null
+ },
+ "openbmb/MiniCPM-OCR-1.0": {
+  "dl": 514528,
+  "params": 1300434160,
+  "archs_api": [
+   "MiniCPMOcrForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "MiniCPMOcrForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-10-21",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-8B": {
+  "dl": 5022161,
+  "params": 8190735360,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    40960
+   ]
+  ],
+  "lic": null,
+  "created": "2025-04-27",
+  "cfg_err": null
+ },
+ "meta-llama/Llama-3.1-8B-Instruct": {
+  "dl": 3481563,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2024-07-18",
+  "cfg_err": "HTTP Error 401: Unauthorized"
+ },
+ "Qwen/Qwen3-VL-8B-Instruct": {
+  "dl": 2856147,
+  "params": 8767123696,
+  "archs_api": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2025-10-11",
+  "cfg_err": null
+ },
+ "lmstudio-community/Qwen4-35B-A3B-MLX-8bit": {
+  "dl": 1759631,
+  "params": 55964637075,
+  "archs_api": [
+   "Qwen4MoeForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen4MoeForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    1048576
+   ]
+  ],
+  "lic": null,
+  "created": "2026-12-04",
+  "cfg_err": null
+ },
+ "lmstudio-community/Qwen3.8-27B-MLX-8bit": {
+  "dl": 1480833,
+  "params": 27356728560,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-14",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-8B-Base": {
+  "dl": 1095843,
+  "params": 8190735360,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    32768
+   ]
+  ],
+  "lic": null,
+  "created": "2025-04-28",
+  "cfg_err": null
+ },
+ "meta-llama/Meta-Llama-3-8B-Instruct": {
+  "dl": 538479,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2024-04-17",
+  "cfg_err": "HTTP Error 401: Unauthorized"
+ },
+ "Qwen/Qwen3-VL-8B-Instruct-FP8": {
+  "dl": 533229,
+  "params": 8767123696,
+  "archs_api": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2025-10-11",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-8B-AWQ": {
+  "dl": 466236,
+  "params": 8190735360,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    40960
+   ]
+  ],
+  "lic": null,
+  "created": "2025-05-03",
+  "cfg_err": null
+ },
+ "IlyaGusev/saiga_llama3_8b": {
+  "dl": 420090,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": [
+   "LlamaForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    8192
+   ]
+  ],
+  "lic": null,
+  "created": "2024-04-18",
+  "cfg_err": null
+ },
+ "lmstudio-community/Qwen3.5-9B-MLX-8bit": {
+  "dl": 417652,
+  "params": 9409813744,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-06-02",
+  "cfg_err": null
+ },
+ "meta-llama/Llama-3.1-8B": {
+  "dl": 368619,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2024-07-14",
+  "cfg_err": "HTTP Error 401: Unauthorized"
+ },
+ "ornith-ai/Ornith-1.5-9B-MLX-8bit": {
+  "dl": 355581,
+  "params": 8953801728,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-18",
+  "cfg_err": null
+ },
+ "NousResearch/Hermes-3-Llama-3.1-8B": {
+  "dl": 338322,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": [
+   "LlamaForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2024-07-28",
+  "cfg_err": null
+ },
+ "nvidia/Nemotron-Labs-Diffusion-8B": {
+  "dl": 290859,
+  "params": 8489553920,
+  "archs_api": [
+   "NemotronLabsDiffusionModel"
+  ],
+  "archs_cfg": [
+   "NemotronLabsDiffusionModel"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-03-18",
+  "cfg_err": null
+ },
+ "OpenGVLab/InternVL3_5-8B": {
+  "dl": 290482,
+  "params": 8528318464,
+  "archs_api": [
+   "InternVLChatModel"
+  ],
+  "archs_cfg": [
+   "InternVLChatModel"
+  ],
+  "mpe": [
+   [
+    ".llm_config.max_position_embeddings",
+    40960
+   ]
+  ],
+  "lic": null,
+  "created": "2025-08-25",
+  "cfg_err": null
+ },
+ "lmstudio-community/Qwen3.6-27B-MLX-8bit": {
+  "dl": 286227,
+  "params": 27356728560,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-06-02",
+  "cfg_err": null
+ },
+ "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+  "dl": 278647,
+  "params": 8190735360,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2025-05-29",
+  "cfg_err": null
+ },
+ "lenalibon/Meta-Llama-3-8B-Instruct-heretic-mlabonne": {
+  "dl": 276554,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": [
+   "LlamaForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    8192
+   ]
+  ],
+  "lic": null,
+  "created": "2026-03-10",
+  "cfg_err": null
+ },
+ "ornith-ai/Ornith-1.5-35B-A3B-MLX-8bit": {
+  "dl": 247082,
+  "params": 34660608768,
+  "archs_api": [
+   "Qwen3_5MoeForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5MoeForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-18",
+  "cfg_err": null
+ },
+ "lmstudio-community/Qwen3.6-35B-A3B-MLX-8bit": {
+  "dl": 236643,
+  "params": 35107181936,
+  "archs_api": [
+   "Qwen3_5MoeForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5MoeForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-04-16",
+  "cfg_err": null
+ },
+ "NexVeridian/Qwen3-Coder-Next-8bit": {
+  "dl": 217351,
+  "params": 79674388992,
+  "archs_api": [
+   "Qwen3NextForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3NextForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-02-03",
+  "cfg_err": null
+ },
+ "unsloth/Llama-3.1-8B-Instruct": {
+  "dl": 211849,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": [
+   "LlamaForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2025-02-15",
+  "cfg_err": null
+ },
+ "lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-MLX-4bit": {
+  "dl": 174759,
+  "params": 8190735360,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2025-05-29",
+  "cfg_err": null
+ },
+ "nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1": {
+  "dl": 162170,
+  "params": 8721768454,
+  "archs_api": null,
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2025-06-03",
+  "cfg_err": "Expecting value: line 1 column 1 (char 0)"
+ },
+ "unsloth/Meta-Llama-3.1-8B-Instruct": {
+  "dl": 155747,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": [
+   "LlamaForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2024-07-23",
+  "cfg_err": null
+ },
+ "lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-MLX-8bit": {
+  "dl": 153689,
+  "params": 8190735360,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2025-05-29",
+  "cfg_err": null
+ },
+ "lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit": {
+  "dl": 143187,
+  "params": 25805936206,
+  "archs_api": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ],
+   [
+    ".vision_config.max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2026-04-03",
+  "cfg_err": null
+ },
+ "mlx-community/olmOCR-2-7B-1025-mlx-8bit": {
+  "dl": 142586,
+  "params": null,
+  "archs_api": [
+   "Qwen2_5_VLForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen2_5_VLForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    128000
+   ],
+   [
+    ".text_config.max_position_embeddings",
+    128000
+   ]
+  ],
+  "lic": null,
+  "created": "2025-10-29",
+  "cfg_err": null
+ },
+ "NousResearch/Meta-Llama-3-8B-Instruct": {
+  "dl": 133384,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": [
+   "LlamaForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    8192
+   ]
+  ],
+  "lic": null,
+  "created": "2024-04-18",
+  "cfg_err": null
+ },
+ "lmstudio-community/gemma-4-31B-it-MLX-8bit": {
+  "dl": 129435,
+  "params": 31273088876,
+  "archs_api": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ],
+   [
+    ".vision_config.max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2026-04-03",
+  "cfg_err": null
+ },
+ "Salesforce/Llama-xLAM-2-8b-fc-r": {
+  "dl": 114381,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": [
+   "LlamaForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2025-03-27",
+  "cfg_err": null
+ },
+ "mlx-community/Qwen3-VL-8B-Instruct-4bit": {
+  "dl": 109128,
+  "params": null,
+  "archs_api": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2025-10-14",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-VL-8B-Thinking": {
+  "dl": 104208,
+  "params": 8767123696,
+  "archs_api": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2025-10-11",
+  "cfg_err": null
+ },
+ "meta-llama/Meta-Llama-3-8B": {
+  "dl": 103916,
+  "params": 8030261248,
+  "archs_api": [
+   "LlamaForCausalLM"
+  ],
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2024-04-17",
+  "cfg_err": "HTTP Error 401: Unauthorized"
+ },
+ "Qwen/Qwen3.5-9B": {
+  "dl": 3687213,
+  "params": 9653104368,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-02-27",
+  "cfg_err": null
+ },
+ "hugging-quants/gemma-2-9b-it-AWQ-INT4": {
+  "dl": 803721,
+  "params": 9241705984,
+  "archs_api": [
+   "Gemma2ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Gemma2ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    8192
+   ]
+  ],
+  "lic": null,
+  "created": "2024-10-15",
+  "cfg_err": null
+ },
+ "ornith-ai/Ornith-1.0-9B": {
+  "dl": 779173,
+  "params": 1469680,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-06-21",
+  "cfg_err": null
+ },
+ "ornith-ai/Ornith-1.5-9B-NVFP4": {
+  "dl": 772958,
+  "params": 9653104368,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-26",
+  "cfg_err": null
+ },
+ "google/gemma-2-9b-it": {
+  "dl": 528632,
+  "params": 9241705984,
+  "archs_api": [
+   "Gemma2ForCausalLM"
+  ],
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2024-06-24",
+  "cfg_err": "HTTP Error 401: Unauthorized"
+ },
+ "ornith-ai/Ornith-1.5-9B": {
+  "dl": 510142,
+  "params": 9653104368,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-18",
+  "cfg_err": null
+ },
+ "lmstudio-community/Qwen3.5-9B-MLX-4bit": {
+  "dl": 505840,
+  "params": 9409813744,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-06-02",
+  "cfg_err": null
+ },
+ "OBLITERATUS/Ornith-1.5-9B-OBLITERATED": {
+  "dl": 436618,
+  "params": 9653104368,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-27",
+  "cfg_err": null
+ },
+ "nvidia/NVIDIA-Nemotron-Nano-9B-v2-FP8": {
+  "dl": 399500,
+  "params": 8888227432,
+  "archs_api": [
+   "NemotronHForCausalLM"
+  ],
+  "archs_cfg": [
+   "NemotronHForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2025-09-22",
+  "cfg_err": null
+ },
+ "cyankiwi/Ornith-1.0-9B-AWQ-INT4": {
+  "dl": 371520,
+  "params": 9409813744,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-06-27",
+  "cfg_err": null
+ },
+ "ornith-ai/Ornith-1.5-9B-MLX": {
+  "dl": 356402,
+  "params": 8953801728,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-18",
+  "cfg_err": null
+ },
+ "ornith-ai/Ornith-1.5-9B-MLX-4bit": {
+  "dl": 306092,
+  "params": 8953803264,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-18",
+  "cfg_err": null
+ },
+ "RedHatAI/Qwen3.5-9B-FP8-dynamic": {
+  "dl": 294559,
+  "params": 9409813744,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-05-11",
+  "cfg_err": null
+ },
+ "dendriteholdings/Ingot-II-Affine-9B": {
+  "dl": 292297,
+  "params": null,
+  "archs_api": null,
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2026-12-15",
+  "cfg_err": "HTTP Error 404: Not Found"
+ },
+ "dendriteholdings/Ingot-I-Affine-9B": {
+  "dl": 291317,
+  "params": null,
+  "archs_api": null,
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2026-12-15",
+  "cfg_err": "HTTP Error 404: Not Found"
+ },
+ "dendriteholdings/Ingot-III-Affine-9B": {
+  "dl": 290941,
+  "params": null,
+  "archs_api": null,
+  "archs_cfg": null,
+  "mpe": [],
+  "lic": null,
+  "created": "2026-12-15",
+  "cfg_err": "HTTP Error 404: Not Found"
+ },
+ "ornith-ai/Ornith-1.5-9B-MLX-6bit": {
+  "dl": 268507,
+  "params": 8953801728,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-18",
+  "cfg_err": null
+ },
+ "nvidia/NVIDIA-Nemotron-Nano-9B-v2": {
+  "dl": 218662,
+  "params": 8888227328,
+  "archs_api": [
+   "NemotronHForCausalLM"
+  ],
+  "archs_cfg": [
+   "NemotronHForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2025-08-12",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3.5-9B-Base": {
+  "dl": 215819,
+  "params": 9653104368,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-02-26",
+  "cfg_err": null
+ },
+ "unsloth/Qwen3.5-9B": {
+  "dl": 97152,
+  "params": 9653104368,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-02-28",
+  "cfg_err": null
+ },
+ "nvidia/NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-NVFP4": {
+  "dl": 96455,
+  "params": 44539891200,
+  "archs_api": [
+   "NemotronHPuzzleForCausalLM"
+  ],
+  "archs_cfg": [
+   "NemotronHPuzzleForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-06-24",
+  "cfg_err": null
+ },
+ "QuantTrio/Qwen3.5-9B-AWQ": {
+  "dl": 96392,
+  "params": 9653104368,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-03-03",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-4B-Instruct-2507": {
+  "dl": 13136196,
+  "params": 4022468096,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2025-08-05",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3.5-4B": {
+  "dl": 3471033,
+  "params": 4659865088,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-02-27",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-4B": {
+  "dl": 3079854,
+  "params": 4022468096,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    40960
+   ]
+  ],
+  "lic": null,
+  "created": "2025-04-27",
+  "cfg_err": null
+ },
+ "google/gemma-4-26B-A4B-it": {
+  "dl": 2902039,
+  "params": 25805936206,
+  "archs_api": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ],
+   [
+    ".vision_config.max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2026-03-11",
+  "cfg_err": null
+ },
+ "mlx-community/Qwen3.8-27B-4bit": {
+  "dl": 2003143,
+  "params": 27356728560,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-14",
+  "cfg_err": null
+ },
+ "lmstudio-community/Qwen4-35B-A3B-MLX-4bit": {
+  "dl": 1865661,
+  "params": 55964637075,
+  "archs_api": [
+   "Qwen4MoeForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen4MoeForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    1048576
+   ]
+  ],
+  "lic": null,
+  "created": "2026-12-04",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-4B-Instruct-2507-FP8": {
+  "dl": 1750378,
+  "params": 4411424256,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2025-08-06",
+  "cfg_err": null
+ },
+ "lmstudio-community/Qwen3.8-27B-MLX-4bit": {
+  "dl": 1616347,
+  "params": 27356728560,
+  "archs_api": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2026-08-14",
+  "cfg_err": null
+ },
+ "nvidia/Gemma-4-26B-A4B-NVFP4": {
+  "dl": 1369754,
+  "params": 14386941232,
+  "archs_api": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ],
+   [
+    ".vision_config.max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2026-05-01",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-VL-4B-Instruct": {
+  "dl": 1110509,
+  "params": 4437815808,
+  "archs_api": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ]
+  ],
+  "lic": null,
+  "created": "2025-10-11",
+  "cfg_err": null
+ },
+ "Infomaniak-AI/vllm-translategemma-4b-it": {
+  "dl": 966668,
+  "params": 4300079472,
+  "archs_api": [
+   "Gemma3ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Gemma3ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2026-01-26",
+  "cfg_err": null
+ },
+ "Qwen/Qwen3-4B-Base": {
+  "dl": 877043,
+  "params": 4022468096,
+  "archs_api": [
+   "Qwen3ForCausalLM"
+  ],
+  "archs_cfg": [
+   "Qwen3ForCausalLM"
+  ],
+  "mpe": [
+   [
+    ".max_position_embeddings",
+    32768
+   ]
+  ],
+  "lic": null,
+  "created": "2025-04-28",
+  "cfg_err": null
+ },
+ "cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit": {
+  "dl": 860286,
+  "params": 25805936206,
+  "archs_api": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "archs_cfg": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "mpe": [
+   [
+    ".text_config.max_position_embeddings",
+    262144
+   ],
+   [
+    ".vision_config.max_position_embeddings",
+    131072
+   ]
+  ],
+  "lic": null,
+  "created": "2026-04-03",
+  "cfg_err": null
+ }
+}

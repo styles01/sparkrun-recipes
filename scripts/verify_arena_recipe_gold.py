@@ -30,9 +30,16 @@ def main():
     except Exception as e:
         fail(f"yaml parse: {e}")
     text = path.read_text()
-    # 1 model
+    # 1 model — a local pack path is accepted IF the display contract declares the HF id
     model = doc.get("model","")
-    if not re.match(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", str(model)):
+    disp_id = str((doc.get("metadata") or {}).get("display_model_id","") or "")
+    if re.match(r"^/", str(model)):
+        if not disp_id:
+            fail("local-path launch model requires metadata.display_model_id (the public HF id the arena shows)")
+        if not re.match(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", disp_id):
+            fail(f"display_model_id '{disp_id}' not an HF org/name id")
+        print(f"  model: local pack path + display_model_id {disp_id}  OK")
+    elif not re.match(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", str(model)):
         fail(f"model '{model}' not an HF org/name id")
     # 3 resolved path
     if "resolved_model_path" in text: fail("recipe contains resolved_model_path")
@@ -83,6 +90,10 @@ def main():
     # 7d no bracketed emails in PUBLIC metadata (12/20 audit: frozen on our nanbeige page)
     if re.search(r"<[^>]*@[^>]*>", text):
         fail("bracketed email in public metadata (frozen verbatim) — use a plain handle like 'maintainer: styles01'")
+    # 7e1 display_model_id (guard display-carry contract, 12/21): recipes whose launch
+    # model is a local pack path MUST declare the public HF id the arena should show.
+    if re.match(r"^/", str(doc.get("model",""))) and "display_model_id" not in (md or {}):
+        fail("local-path model without metadata.display_model_id — the post-clobber display-carry cannot rewrite the token, and the page would freeze showing a local path")
     # 7e created/updated/author — OPTIONAL (Drew-gold pattern carries NONE; medgemma-style
     # dating is allowed but internal bookkeeping keys just expose in the YAML block)
     for k in ("author","created","updated"):

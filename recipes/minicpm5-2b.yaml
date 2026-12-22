@@ -68,6 +68,7 @@ metadata:
   model_url: "https://huggingface.co/openbmb/MiniCPM5-2B"
   native_apis:
     - chat_completions
+  display_model_id: "openbmb/MiniCPM5-2B"
   description: "MiniCPM5-2B on one DGX Spark GB10: bf16 dense 2B, 131k context, plain decode, full 28-cell arena grid."
 
 solo_only: true

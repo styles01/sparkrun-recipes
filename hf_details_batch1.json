@@ -1,0 +1,296 @@
+{
+ "LoyalAI/loyal-6gb": {
+  "downloads": 265439,
+  "likes": 600,
+  "created": "2026-12-16",
+  "lastModified": "2026-12-18",
+  "license": null,
+  "pipeline": "text-generation",
+  "total_params": null,
+  "archs": [],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4": {
+  "downloads": 3690,
+  "likes": 396,
+  "created": "2026-11-12",
+  "lastModified": "2026-12-17",
+  "license": null,
+  "pipeline": null,
+  "total_params": 8489553920,
+  "archs": [
+   "NemotronForDecision"
+  ],
+  "license_card": "openmdw-1.1",
+  "tags": [
+   "license:openmdw-1.1"
+  ]
+ },
+ "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16": {
+  "downloads": 6403,
+  "likes": 247,
+  "created": "2026-11-06",
+  "lastModified": "2026-12-17",
+  "license": null,
+  "pipeline": "feature-extraction",
+  "total_params": 8489553920,
+  "archs": [
+   "NemotronForDecision"
+  ],
+  "license_card": "openmdw-1.1",
+  "tags": [
+   "license:openmdw-1.1"
+  ]
+ },
+ "perplexity-ai/hydra-1-flash": {
+  "downloads": 1089,
+  "likes": 209,
+  "created": "2026-12-15",
+  "lastModified": "2026-12-16",
+  "license": null,
+  "pipeline": "text-generation",
+  "total_params": 321323031390,
+  "archs": [
+   "Glm5NextForConditionalGeneration"
+  ],
+  "license_card": "mit",
+  "tags": [
+   "license:mit"
+  ]
+ },
+ "jesdga/Mistral-5-Nano-Basalt": {
+  "downloads": 437163,
+  "likes": 239,
+  "created": "2026-12-17",
+  "lastModified": "2026-12-19",
+  "license": null,
+  "pipeline": null,
+  "total_params": null,
+  "archs": [],
+  "license_card": "other",
+  "tags": [
+   "license:other"
+  ]
+ },
+ "HuggingFaceSwarms/SmolSwarm-9B": {
+  "downloads": 1037,
+  "likes": 240,
+  "created": "2026-12-15",
+  "lastModified": "2026-12-17",
+  "license": null,
+  "pipeline": "text-generation",
+  "total_params": 9409813744,
+  "archs": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+  "downloads": 20465,
+  "likes": 1887,
+  "created": "2026-12-16",
+  "lastModified": "2026-12-18",
+  "license": null,
+  "pipeline": "image-text-to-text",
+  "total_params": null,
+  "archs": [],
+  "license_card": "other",
+  "tags": [
+   "license:other"
+  ]
+ },
+ "thinkingmachines/Inkling-2-Mini": {
+  "downloads": 572291,
+  "likes": 4667,
+  "created": "2026-11-17",
+  "lastModified": "2026-12-11",
+  "license": null,
+  "pipeline": "image-text-to-text",
+  "total_params": 26388646440,
+  "archs": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "thinkingmachines/Inkling-2-Mini-Base": {
+  "downloads": 12336,
+  "likes": 595,
+  "created": "2026-12-09",
+  "lastModified": "2026-12-11",
+  "license": null,
+  "pipeline": "image-text-to-text",
+  "total_params": 26388646440,
+  "archs": [
+   "Inkling2LoopForConditionalGeneration"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "meta-models/Muse-Glimmer-1.5-30B": {
+  "downloads": 14907,
+  "likes": 961,
+  "created": "2026-12-10",
+  "lastModified": "2026-12-18",
+  "license": null,
+  "pipeline": "image-text-to-text",
+  "total_params": 29776626688,
+  "archs": [
+   "MuseGlimmerForConditionalGeneration"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "GeneralReasoning/Relic-Y2K-20B-Chat": {
+  "downloads": 1697,
+  "likes": 285,
+  "created": "2026-12-17",
+  "lastModified": "2026-12-17",
+  "license": null,
+  "pipeline": "text-generation",
+  "total_params": 20356438400,
+  "archs": [
+   "Y2kSwaForCausalLM"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "sabicap/sabi-noema-1.5": {
+  "downloads": 1314,
+  "likes": 241,
+  "created": "2026-11-20",
+  "lastModified": "2026-12-16",
+  "license": null,
+  "pipeline": "text-generation",
+  "total_params": 27356728560,
+  "archs": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "naklecha/caramel-2": {
+  "downloads": 5235,
+  "likes": 330,
+  "created": "2026-12-16",
+  "lastModified": "2026-12-16",
+  "license": null,
+  "pipeline": "text-to-speech",
+  "total_params": 1100845632,
+  "archs": [],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "Sandflow/dust-research-v1-9b": {
+  "downloads": 3570,
+  "likes": 398,
+  "created": "2026-12-04",
+  "lastModified": "2026-12-15",
+  "license": null,
+  "pipeline": "image-text-to-text",
+  "total_params": 9409813744,
+  "archs": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "license_card": "cc-by-nc-4.0",
+  "tags": [
+   "license:cc-by-nc-4.0"
+  ]
+ },
+ "Cloudflare/clef-2": {
+  "downloads": 4979,
+  "likes": 582,
+  "created": "2026-12-08",
+  "lastModified": "2026-12-11",
+  "license": null,
+  "pipeline": "image-text-to-text",
+  "total_params": 56823261843,
+  "archs": [
+   "Qwen4MoeForConditionalGeneration"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "ukisai/Swift-Qwen4-35B-A3B": {
+  "downloads": 7528,
+  "likes": 776,
+  "created": "2026-12-07",
+  "lastModified": "2026-12-18",
+  "license": null,
+  "pipeline": "image-text-to-text",
+  "total_params": 56823261843,
+  "archs": [
+   "Qwen4MoeForConditionalGeneration"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "fishaudio/realtime1-mini-thinker": {
+  "downloads": 2030,
+  "likes": 427,
+  "created": "2026-12-11",
+  "lastModified": "2026-12-14",
+  "license": null,
+  "pipeline": "audio-text-to-text",
+  "total_params": 36169431552,
+  "archs": [
+   "FishOmniModel"
+  ],
+  "license_card": "other",
+  "tags": [
+   "license:other"
+  ]
+ },
+ "SteelmanLabs/Dexter-1-0.8B": {
+  "downloads": 5021,
+  "likes": 674,
+  "created": "2026-12-10",
+  "lastModified": "2026-12-18",
+  "license": null,
+  "pipeline": "robotics",
+  "total_params": null,
+  "archs": [],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ },
+ "nvidia/Qwen4-35B-A3B-NVFP4": {
+  "downloads": 10551,
+  "likes": 300,
+  "created": "2026-12-14",
+  "lastModified": "2026-12-17",
+  "license": null,
+  "pipeline": "text-generation",
+  "total_params": 39858509681,
+  "archs": [
+   "Qwen4MoeForConditionalGeneration"
+  ],
+  "license_card": "apache-2.0",
+  "tags": [
+   "license:apache-2.0"
+  ]
+ }
+}
