@@ -1,0 +1,9 @@
+{
+  "variable": "max concurrent sequences",
+  "delta_serve_args": {
+    "--max-num-seqs": 8
+  },
+  "expected_metric": "aggregate decode tok/s at c5/c10",
+  "expected_min_gain_pct": 5,
+  "boots_planned": 2
+}

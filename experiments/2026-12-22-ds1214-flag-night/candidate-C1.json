@@ -1,0 +1,10 @@
+{
+  "variable": "prefill batch tokens",
+  "delta_serve_args": {
+    "--max-num-batched-tokens": 16448,
+    "--long-prefill-token-threshold": 16384
+  },
+  "expected_metric": "prefill tok/s at 8k/32k/131k contexts",
+  "expected_min_gain_pct": 5,
+  "boots_planned": 2
+}

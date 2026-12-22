@@ -1,0 +1,11 @@
+{
+  "variable": "CUDA graph mode",
+  "delta_serve_args": {
+    "--compilation-config": "{\"cudagraph_mode\":\"PIECEWISE\"}",
+    "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+    "CUDA_DEVICE_MAX_CONNECTIONS": "32"
+  },
+  "expected_metric": "decode step time (ms)",
+  "expected_min_gain_pct": 5,
+  "boots_planned": 2
+}

@@ -1,0 +1,7 @@
+{
+  "variable": "",
+  "delta_serve_args": {},
+  "expected_metric": "",
+  "expected_min_gain_pct": 5,
+  "boots_planned": 2
+}

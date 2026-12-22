@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-22",
+  "baseline_ref": "bench_93147be9f42a",
+  "recipe_name": "deepseek-v41-1017-ablit-tp2",
+  "image": "dsv41-serve:v6-ablitp",
+  "topology": "sparkduo-TP2",
+  "sparkrun_version": "0.4.4",
+  "notes": "DS-1214 uncensored serving-stack experiment (flag night). Baseline of record: bench_93147be9f42a — 28/28 cells, 2h57m, completed 12/22 08:34 ET, clean/zero-failed, mnbt 2048, max_seqs 4, vanilla CUDA graphs, stock RoPE NCCL path, KV proven-fit 1.4G. HARD RULE: KV pool stays at proven-fit 1.4G for every candidate — no KV reshaping. C5 (engram projection_tp + patch reviews) parked until C1-C4 land."
+}

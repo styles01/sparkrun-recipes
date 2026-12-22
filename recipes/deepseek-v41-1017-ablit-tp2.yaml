@@ -3,6 +3,7 @@ recipe_version: '4'
 name: DeepSeek-V4.1-Flash-1214-Uncensored-TP2
 description: "DeepSeek-V4.1-Flash-1214 EXL3 2.79bpw UNCENSORED (aitamedia abliteration rebuild of the 1214 pack) on two DGX Sparks (TP2 over ConnectX). Sudosu DS engine v6 lineage with the bf16-loader overlay (54 plain-BF16 modules in-pack, layers 10-36) and the Engram conditional-memory table retained via CPU/NVMe offload (engram shards from the public 1214 checkpoint). 262144-token context, vision on, DSpark speculative decoding k=6 with TP2 draft fanout, KV pool 1,060,858 tokens, max-4 batched sequences. Measured through the official spark-arena-v2 profile: full 28-cell tg128/pp2048 grid, 3 reps, prefix caching."
 model: /home/jaita/models/dsv41-1214-avifenesh-2.79bpw
+benchmark_reference: bench_93147be9f42a
 runtime: vllm-distributed
 container: dsv41-serve:v6-ablitp
 executor_config:
