@@ -33,6 +33,7 @@ RECIPES_DIR = Path.home() / '.cache/sparkrun/registries/styles01/recipes'
 CLUSTER = {
     'ling-3.0-flash-sante-fp8': ('sparkduo', '10.200.0.1,10.200.0.2'),
     'deepseek-v41-1214-vanilla-tp2': ('sparkduo', '10.200.0.1,10.200.0.2'),
+    'deepseek-v41-1017-ablit-tp2': ('sparkduo', '10.200.0.1,10.200.0.2'),
     # solo-gate-v22 test (12/20): spark2-only, registered under sparkduo (NOT 'spark'),
     # same pattern the nanbeige fire proved; spark1 keeps serving Mistral.
     'nemotron-3-nano-30b-a3b-fp8': ('sparkduo', '10.200.0.2'),
@@ -42,6 +43,7 @@ RECIPES = {
     'lfm3-1.7b-nvfp4',
     'lfm3-vl-2b-nvfp4',
     'medgemma-2-26b-a4b-nvfp4',
+    'deepseek-v41-1017-ablit-tp2',
     'minicpm5-2b',
     'nemotron-3-nano-30b-a3b-fp8',
     'ripple-65b-preview-nvfp4-dflash2',
@@ -91,7 +93,7 @@ def main():
     from sparkrun.core.config import SparkrunConfig
     from sparkrun.application import main as cli
 
-    if sparkrun.__version__ != '0.4.2':
+    if sparkrun.__version__ != '0.4.4':  # revalidated 2026-12-21 vs 0.4.4 on-box: imports, integration.complete hook, gate attach, 28-task schedule all verified via --dry-run (receipt log /tmp/dsv41-arena-053746.log predecessor)
         sys.exit('REFUSE: revalidate guard against installed Sparkrun before upgrading')
     raw = list(sys.argv[1:])
     resume = '--resume' in raw
@@ -137,44 +139,58 @@ def main():
                 run_state = BenchmarkRunState.load(bid, str(SparkrunConfig().cache_dir))
                 csv_text = (context.result.results or {}).get('csv', '') if context.result else ''
                 check_results(run_state, csv_text)
+                context.emitter.info('ESTATE UPLOAD GATE PASSED: exact tg128 grid, all 28 tasks complete')
             except (ValueError, TypeError, KeyError, AttributeError, OSError) as exc:
                 raise BenchmarkFailed(f'REFUSE upload: {exc}', exit_code=1) from exc
-            # ---------- DISPLAY-CARRY (gold v2.2/2.3 companion, 12/20) ----------
-            # sub1797730161589 lesson: the frozen page dropped the description prose
-            # header. Enrich the staged upload text in-place with BOTH description
-            # channels from the CURRENT registered recipe (the one the gate validated),
-            # and scrub runner-injected/local-cache keys from the published block
-            # (defaults pollution audit item) — without touching run-truth fields.
+        # ---------- DISPLAY-CARRY (post-clobber wrapper, 12/21) ----------
+        # The plugin's checkpoint() runs INSIDE original(context) and re-clobbers
+        # effective_recipe_text + metadata_json from the runner's provenance (the
+        # nanbeige lesson: pre-clobber enrichment was dead code for fresh fires).
+        # Wrap checkpoint: enrich AFTER the clobber. Display-only; run-truth untouched.
+        orig_ckpt = integration.checkpoint
+
+        def ckpt(ctx):
             try:
+                orig_ckpt(ctx)
                 cur = yaml.safe_load((RECIPES_DIR / (slug + '.yaml')).read_text()) or {}
-                staged = context.data.get('effective_recipe_text')
-                if staged:
-                    d_eff = yaml.safe_load(staged)
+                staged = ctx.data.get('effective_recipe_text')
+                if staged and not ctx.data.get('display_enriched'):
+                    d_eff = yaml.safe_load(staged) or {}
+                    cur_desc = str(cur.get('description', '') or '').strip()
+                    d_id = str((cur.get('metadata') or {}).get('display_model_id', '') or '').strip()
                     touched = False
-                    if not str(d_eff.get('description', '') or '').strip():
-                        d_eff['description'] = cur.get('description') or ''
+                    if not str(d_eff.get('description', '') or '').strip() and cur_desc:
+                        d_eff['description'] = cur_desc
                         touched = True
                     md2 = dict(d_eff.get('metadata') or {})
-                    if not str(md2.get('description', '') or '').strip():
-                        md2['description'] = cur.get('description') or ''
+                    if cur_desc and not str(md2.get('description', '') or '').strip():
+                        md2['description'] = cur_desc
                         d_eff['metadata'] = md2
                         touched = True
-                    dft2 = dict(d_eff.get('defaults') or {})
-                    pollut = [k for k in list(dft2) if k.startswith('_prepared_')] + \
-                             [k for k in ('model', 'revision') if k in dft2 and str(dft2[k]).startswith('/')]
-                    for k in pollut:
-                        dft2.pop(k, None)
-                    if pollut:
-                        d_eff['defaults'] = dft2
+                    if d_id and str(d_eff.get('model', '') or '').startswith('/'):
+                        d_eff['model'] = d_id
                         touched = True
-                        context.emitter.info(f'DISPLAY-CARRY: scrubbed local/default pollution: {sorted(set(pollut))}')
-                    if touched:
-                        context.data['effective_recipe_text'] = yaml.safe_dump(d_eff, sort_keys=False)
-                        context.emitter.info('DISPLAY-CARRY: description injected into staged recipe text (both channels)')
+                    ctx.data['effective_recipe_text'] = yaml.safe_dump(d_eff, sort_keys=False)
+                    # provenance: recipe.model / hf_model for the metadata.json payload
+                    mj = dict(ctx.data.get('metadata_json') or {})
+                    rec = dict(mj.get('recipe') or {})
+                    hf_model = str(rec.get('hf_model', '') or '').strip()
+                    shown = str(rec.get('model', '') or '').strip()
+                    if d_id and (shown.startswith('/') or not hf_model):
+                        rec['model'] = rec['hf_model'] = d_id
+                        rec['served_model_name'] = str((d_eff.get('defaults') or {}).get('served_model_name', '')) or rec.get('served_model_name', '')
+                        mj['recipe'] = rec
+                        ctx.data['metadata_json'] = mj
+                    if touched or d_id:
+                        ctx.data['display_enriched'] = True
+                        ctx.emitter.info('DISPLAY-CARRY: post-clobber enrichment applied (description + model token)')
             except Exception as exc:  # display-only; never block the upload for it
-                context.emitter.info(f'DISPLAY-CARRY skipped ({exc})')
-            context.emitter.info('ESTATE UPLOAD GATE PASSED: exact tg128 grid, all 28 tasks complete')
-        return original(context)
+                ctx.emitter.info(f'DISPLAY-CARRY skipped ({exc})')
+        integration.checkpoint = ckpt
+        try:
+            return original(context)
+        finally:
+            integration.checkpoint = orig_ckpt
 
     integration.complete = complete
     argv = ['-v', 'benchmark', '@styles01/' + slug, '--arena', '--profile', PROFILE, '--cluster', cluster]
