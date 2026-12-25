@@ -5,7 +5,7 @@ import shutil
 from huggingface_hub import HfApi
 
 api = HfApi(token=os.environ["HF_TOKEN"])
-REPO = "aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw-vision-graft"
+REPO = "aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw-vision"
 P = "/home/jaita/downloads/vision-pack-hf"
 
 README = """---
@@ -18,7 +18,7 @@ tags:
 - dgx-spark
 ---
 
-# NemoChonk-Flash-422B-A24B - EXL3 3.0bpw VISION GRAFT (patch pack)
+# NemoChonk-Flash-422B-A24B - EXL3 3.0bpw + OFFICIAL VISION TOWER (patch pack)
 
 **Patch pack** - not a full model. Graft these files onto
 Mia-AiLab's `NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw` to gain OFFICIAL

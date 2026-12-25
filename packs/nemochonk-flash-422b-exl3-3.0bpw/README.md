@@ -62,6 +62,6 @@ publisher file is clean. Verify before serving at `--mtp-draft-tokens ≥ 1`.
 ## Publishable artifacts
 
 - This repo: `graft_vision.py` + this doc (method; no weights rehosted).
-- `aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw-vision-graft` on HF: the grafted
+- `aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw-vision` on HF: the grafted
   `vision-tower.safetensors`, the two patched metadata files, and this README —
   patch-pack only; the base quant pack stays with its publisher.
