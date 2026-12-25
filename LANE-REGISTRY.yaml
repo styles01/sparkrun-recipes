@@ -486,6 +486,16 @@ purges_20261218:
   lane_integrity: "dsv41-serve (v6-ablitp) up the whole pass (12h+), post-purge /v1/models 200 dsv41 @262144"
   freed: "disk -B1 measured: s1 +138.9 GB (255.9→394.8 GB free, 94→90%), s2 +90.5 GB (97.2→187.6 GB free, 98→96%); docker-size view s1 272.8→175.7, s2 200.3→106.8"
 
+# ===== 2026-12-24 VERIFIED CULL (spark2, owner: dupes/demoted/interim may go)
+purges_20261224:
+  method: "inode census (2.02M files, symlinks NOT followed - bytes at true paths only), per-candidate freed-if-rm math, per-item verification (NFS exports both boxes + peer fstab mounts + launcher PACK=/MODEL_DIR= greps + lsof), then direct rm (12/07 precedent); manifest /tmp/purge-manifest-20261224.txt on spark2"
+  verified_freed: "1094 GiB (df 96%->65%, 1.3 TB free)"
+  went: "dsv41 fp8 upstream 286.1G unique (packs published on HF), GLM v1 hub era 168.8G, GLM v2 hub dupe 150.0G (glm53-canonical.sh uses $KIT/model-4bpw MODEL_SOURCE=local; worker mirror=none), Hy4 Q4-era q4engram 94.8G (bakeer-3.0 canon 12-03), hy4serve exl3-canonical/v3/v3-backup/final 159.6G, Sante-FP8 hub 119.6G (ling30-flash-sante-fp8-tp2 in demoted_20261217), medgemma-2 FP8 25.3G + 4bit pool 28.6G (BF16 official 48.1G kept), orphan hub blobs 26.8G, nemochonk author-src 39.8G + 1.90bpw 8.0G (re-fetchable via fetch-m5flash.sh), qwen4 trees 51.0G unique (lane TP1 on spark1), M3.1 DFlash2 4.0G"
+  kept_canonical: "MODELS/nemochonk-flash-422b-exl3-3.0bpw (TF-M5 pilot PACK — launch-m5flash-tf.sh + rank1 launchers), lingsante31-airvl -fp4 AND -official pair on spark2 (CANONICAL: -fp4 is nfs4-fstab-MOUNTED on spark1 at the same path; this vetoed 129.6G), flare deployed core 154.8G, MODELS/MEDIA 469G, bakeer-3.0+dfly2 99G, BF16 medgemma 48.1G, dsv41 retired-pack pair tier-2 (~496G real: hub 115.2G unique + tree 117.0G unique + 263G shared — crown-gated, re-fetchable), qwen4 internal hardlinks 37.7G (free 0)"
+  corrections: "airvl 'spark1-local' reading was WRONG (NFS mount found); earlier s2 trash '882G' was largely du-apparent (hardlink twins) — unique trash bytes were ~115G overlays + metadata"
+  rm_correction: "OWNER DIRECTIVE 12/24 immediately after: rm is NOT authorized to Oracle — culls execute as mv to ~/trash/<dated> + manifest; the OWNER empties trash. The 12/24 rm set (1.09TB) was verified-safe and is fully re-fetchable (recovery paths in chat); future culls are trash-only, no exceptions, including sudo."
+  receipt: "estate-private/ESTATE-PURGES-2026-12-24.md (Mac repo, gitignored; mirrored to ~/estate-private/ on BOTH sparks, md5 33b60cc0980af64751c7faba4c64c2c3; on-box raw manifest = spark2 ~/estate-private/purge-manifest-20261224.txt)"
+
 # ===== 2026-12-18 TRASH/STAGING TRUTH AUDIT (dsv41 1214 pack)
 truth_audit_20261218:
   trigger: "owner spotted serving pack listed under ~/trash in the 12-18 cleanup survey"
@@ -494,3 +504,21 @@ truth_audit_20261218:
   hardlink_census: "~/trash/ablit1214-avifenesh-vanilla-assembled-20261217 = inode twin of the canonical MODELS pack: 85/113 files shared (zero cost, nlink=2) + 27 vanilla overlay shards model-exl3-L*.safetensors ≈115.18 GiB. s2: 28 files ALL nlink=1 (only copy of the overlay set on spark2 — ARC MATERIAL, keep until vanilla-vs-ablit decision closes). s1: overlays nlink=2 (dual with trash/ablit1214-avifenesh-vanilla-v5) while MODELS holds its own inode copies — 115.18 GiB double-stored staging, deletable ONLY at arc close (owner say)."
   rule: "TRASH DURING A LIVE ARC = arc material, immune to cleanup surveys. Cleanup agents must not touch any trash dir younger than the closing of its arc without owner sign-off."
   s1_trash_reshuffle_note: "spark1 ~/trash observed EMPTY 04:47Z then fully populated (34 entries, parent mtime 2026-12-17 23:16 EST) — the 12-17 arc agent reshuffled/restored the dir mid-session. Treat s1 trash as arc-active."
+
+# --- Mistral 5 Flash 422B (NemoChonk-Flash-422B EXL3 3.0bpw) — mistral-flash lane 2026-12-24 ---
+mistral-flash:
+  role: LLM-main (spark1 front-door + spark2 rank1, TP2 RoCE)
+  core: gb10-tp2-202612250709   # VISION lane: text trunk (pack sha dce87375) + BF16 Pixtral vision tower (pack vision-tower.safetensors sha 6aeed09a, official bytes) + mtp-draft-tokens 3 baked, vision graphs 64/256/1024, --include-no-mtp graphs included
+  pack_sha256: dce873752f689a5af6b3bc41c4d66daa0c5c4cd4c0703a3bdc71633a35223816  # model-mtp.safetensors 6521895112 B (canonical BeebroxAI 4aee3326)
+  vision_pack_sha256: 6aeed09a2b6667d656cc44a936b2244ca871467ccb36925ed9bcc905137d48fd  # vision-tower.safetensors 3394318248 B, 276 BF16 tensors, byte-verified vs mistralai/NemoChonk-Flash-422B-A24B-Preview@5941d164 shard 13 (10/10 sampled tensors match)
+  launcher: spark1 /tmp/relit_t46.sh (knob --mtp-draft-tokens 3; core 250709)
+  verdict: TEXT 46.9 tok/s code / 33-35 prose drafted decode (single concurrency), battery 5/5, fresh 6/6; prefill 1051-1306 tok/s. VISION 6/6 probes correct 2026-12-25 07:2xZ (red circle on white; green left / red right; black square on white; black/white vertical stripes; red square on white; orange tabby cat, green eyes, white whiskers)
+  verified: 2026-12-25 07:2xZ / 02:2x ET — lane relit on core 202612250709, /v1/models input_modalities ["text","image"], France->Paris, counting probe "1, 2, 3, 4", 6 image probes green (T46 report estate-private/T46-REPORT-20261225.md)
+  gotchas:
+    - old cores 241715/241721 baked from the NEUTRALIZED pack — never relight them at k>0
+    - vision cores 202612250604 (NVFP4-packed tower) and 202612250643 (BF16 tower baked from the 331,440-byte-SHIFTED pack tower) COLLAPSE to "solid black square"/"no image" — never relight them; the tower weights in the core come from the pack's vision-tower.safetensors at export, so a bad pack tower poisons every core exported from it
+    - pack vision-tower.safetensors must be byte-verified against the official shard (10/10 sampled sha256; merger 12c3e23f, ln_pre 8750fdfc, w_in 96a2332a, w_out f2bbb120, patch_conv 4a40c511) — the 12-25 00:42 graft extracted all 275 non-merger tensors 331,440 B early (shard header length); fixed build sha 6aeed09a
+    - exports can REWRITE the pack's model-mtp.safetensors with pre-repair staging bytes (revert seen on spark2 12:30) — re-hash the pack after any export
+    - after a relight, some early requests 500 while the leftover server's :8000 lingers ~1 min — treat first-minute failures as boot noise
+    - spark2 rank1 must be killed BEFORE the spark1 controller when a draft-1/3 relight is needed (T41)
+  retired_cores: [gb10-tp2-202612240523, gb10-tp2-202612241256, gb10-tp2-202612241259, gb10-tp2-202612241715, gb10-tp2-202612241721, gb10-tp2-202612242125, gb10-tp2-202612250604, gb10-tp2-202612250643]
