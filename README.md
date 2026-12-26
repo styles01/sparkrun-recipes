@@ -286,10 +286,11 @@ Serving changes go through experiments, not ad-hoc recipe edits (structure adopt
 The packs we quantize, the models we serve, and the recipes we learned from
 are the work of many hands. Thank you:
 
-- **Mistral AI** — the Mistral 5 Flash 422B (NemoChonk-Flash-422B-A24B) model;
-  its release shards donate the vision tower and MTP layer for the
-  [vision-enabled EXL3 pack](https://huggingface.co/aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw).
-- **Mia-AiLab** — the EXL3 3.0bpw quantization that lane serves.
+- **Mistral AI** — the Mistral 5 Flash 422B (NemoChonk-Flash-422B-A24B, 422B
+  total / 24B active) model; its release shards donate the vision tower and MTP
+  layer for the [vision-enabled EXL3 pack](https://huggingface.co/aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw).
+- **raulwesche** — the EXL3 3.0bpw quantization that lane serves
+  ([raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw](https://huggingface.co/raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw)).
 - **rafaelcaricio**, **cantkow**, **zrresearch**, **tonyd2wild**, **ericlewis**,
   **paulbrav** — the public DGX-Spark recipe authors whose Mistral-Flash and
   DeepSeek serving recipes are the reference points for our speed targets and

@@ -123,8 +123,9 @@ flare run $PACK/gb10-tp2-202612251311 \
 
 - **Mistral AI** — the NemoChonk-Flash-422B-A24B model and its official release,
   whose shards donate the vision tower and MTP layer used here.
-- **Mia-AiLab** — the EXL3 3.0bpw base quantization of that model; this lane
-  serves their quant with packaging fixes.
+- **raulwesche** — the EXL3 3.0bpw base quantization
+  ([raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw](https://huggingface.co/raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw));
+  the publisher-mirror file set (MTP file) served as the distribution source.
 - **rafaelcaricio** — [`NemoChonk-Flash-422B-A24B-EXL3-2x-DGX-Sparks`](https://github.com/rafaelcaricio/NemoChonk-Flash-422B-A24B-EXL3-2x-DGX-Sparks);
   the MTP-3 + FP8-KV reference for drafted serving on two Sparks.
 - **cantkow** — [`nemochonk-flash-422b-exl3-2x-dgx-sparks`](https://github.com/cantkow/nemochonk-flash-422b-exl3-2x-dgx-sparks);
