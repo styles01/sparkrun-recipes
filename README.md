@@ -29,7 +29,7 @@
 
 ## The canonical lanes
 
-The eight lanes we run in production today, in recommendation order. Each row gives the exact model pack (public Hugging Face link, quantization), the serving topology, and the paired runbook so the lane is reproducible on your own Spark pair. The retired 1017 pair lives in the [recipe catalog](#recipe-catalog).
+The seven lanes we run in production today, in recommendation order. Each row gives the exact model pack (public Hugging Face link, quantization), the serving topology, and the paired runbook so the lane is reproducible on your own Spark pair. The retired 1017 pair lives in the [recipe catalog](#recipe-catalog).
 
 | # | Model (Pack) | Runbook/Recipe | Stats/Notes |
 |---|---|---|---|
