@@ -50,19 +50,28 @@ if [ -n "${ENGINE_SRC:-}" ] && [ -d "$ENGINE_SRC" ]; then
   FDIR=$(find "$ENGINE_SRC" -maxdepth 4 -type d -name "fi" -path "*flashinfer*" 2>/dev/null | head -1)
   if [ -n "${RDIR:-}" ] || [ -n "${FDIR:-}" ]; then
     echo "applying serving patches to $ENGINE_SRC ..."
+    TDIR=$(find "$ENGINE_SRC" -maxdepth 4 -type d -path "*mistral5*" -name assets 2>/dev/null | head -1)
     for P in "$PATCH_DIR"/*.patch; do
       [ -e "$P" ] || continue
       BASE=$(basename "$P")
-      if [ "$BASE" = "t49-prefill-ladder.patch" ] && [ -n "${RDIR:-}" ]; then
+      if [ "$BASE" = "001-bf16-tower-load-and-ladder.patch" ] && [ -n "${RDIR:-}" ]; then
+        RROOT=$(dirname "$RDIR")
+        ( cd "$RROOT/hyperflare_recipes/recipes/mistral5" 2>/dev/null && patch --quiet -p1 < "$P" ) && \
+          echo "  applied $BASE" || echo "  SKIPPED $BASE (not applicable)"
+      elif [ "$BASE" = "t49-prefill-ladder.patch" ] && [ -n "${RDIR:-}" ]; then
         ( cd "$RDIR" && patch --quiet -p1 < "$P" ) && \
           echo "  applied $BASE" || echo "  SKIPPED $BASE (not applicable)"
       elif [ "$BASE" = "t50-qsa-direct-contract.patch" ] && [ -n "${FDIR:-}" ]; then
-        ( cd "$FDIR" && patch --quiet -p1 < "$P" ) && \
+        ( cd "$FDIR/../../.." && patch --quiet -p1 < "$P" ) && \
           echo "  applied $BASE" || echo "  SKIPPED $BASE (not applicable)"
       else
         echo "  SKIPPED $BASE (no matching target dir)"
       fi
     done
+    if [ -n "${TDIR:-}" ] && [ -f "$PATCH_DIR/002-chat-template-multiturn.jinja" ]; then
+      cp "$PATCH_DIR/002-chat-template-multiturn.jinja" "$TDIR/chat_template.jinja" && \
+        echo "  applied 002-chat-template-multiturn.jinja" || echo "  SKIPPED template swap"
+    fi
   else
     echo "WARNING: ENGINE_SRC set but no recipes-merged/ or flashinfer tree found — patches not applied."
   fi

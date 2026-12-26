@@ -1,0 +1,298 @@
+{# SPDX-FileCopyrightText: Copyright (c) 2026 Flare community contributors
+SPDX-License-Identifier: Apache-2.0 #}
+{%- set ns = namespace(segments=[], calls=[], next_message=0, emitted_settings=false, saw_non_system=false) -%}
+{%- macro emit(text, special=false, image_index=none) -%}
+    {%- if text | string -%}
+        {%- if image_index is not none -%}
+            {%- set ns.segments = ns.segments + [{'text': text | string, 'allow_special': special, 'image_index': image_index}] -%}
+        {%- else -%}
+            {%- set ns.segments = ns.segments + [{'text': text | string, 'allow_special': special}] -%}
+        {%- endif -%}
+    {%- endif -%}
+{%- endmacro -%}
+{%- macro emit_content(group, force_img_first=false, allow_images=true) -%}
+    {%- set acc = namespace(parts=[], cur_text='') -%}
+    {%- for m in group -%}
+        {%- set msg_sep = namespace(needed=(acc.cur_text != '')) -%}
+        {%- if m.content is string -%}
+            {%- if m.content != '' -%}
+                {%- set acc.cur_text = acc.cur_text + ('\n\n' if msg_sep.needed else '') + m.content -%}
+            {%- endif -%}
+        {%- elif m.content is sequence -%}
+            {%- for chunk in m.content -%}
+                {%- if chunk is mapping and chunk.type in ['image', 'image_url'] -%}
+                    {%- if not allow_images -%}
+                        {{- raise_exception('Images are not allowed in this message role') -}}
+                    {%- endif -%}
+                    {%- if acc.cur_text != '' -%}
+                        {%- set acc.parts = acc.parts + [{'type': 'text', 'text': acc.cur_text}] -%}
+                        {%- set acc.cur_text = '' -%}
+                    {%- endif -%}
+                    {%- set img_idx = chunk.image_index if chunk.image_index is defined else none -%}
+                    {%- set acc.parts = acc.parts + [{'type': 'image', 'image_index': img_idx}] -%}
+                    {%- set msg_sep.needed = false -%}
+                {%- elif chunk is mapping and chunk.type == 'text' -%}
+                    {%- set t = chunk.text | default('', true) -%}
+                    {%- if t != '' -%}
+                        {%- set acc.cur_text = acc.cur_text + ('\n\n' if (acc.cur_text != '' and msg_sep.needed) else '') + t -%}
+                        {%- set msg_sep.needed = false -%}
+                    {%- endif -%}
+                {%- elif chunk is string -%}
+                    {%- if chunk != '' -%}
+                        {%- set acc.cur_text = acc.cur_text + ('\n\n' if (acc.cur_text != '' and msg_sep.needed) else '') + chunk -%}
+                        {%- set msg_sep.needed = false -%}
+                    {%- endif -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- if acc.cur_text != '' -%}
+        {%- set acc.parts = acc.parts + [{'type': 'text', 'text': acc.cur_text}] -%}
+    {%- endif -%}
+    {%- set ordered = acc.parts -%}
+    {%- if force_img_first and ordered | length >= 2 and ordered[-1].type == 'image' -%}
+        {%- set prefix = namespace(all_text=true) -%}
+        {%- for part in ordered[:-1] -%}
+            {%- if part.type != 'text' -%}
+                {%- set prefix.all_text = false -%}
+            {%- endif -%}
+        {%- endfor -%}
+        {%- if prefix.all_text -%}
+            {%- set ordered = [ordered[-1]] + ordered[:-1] -%}
+        {%- endif -%}
+    {%- endif -%}
+    {%- for part in ordered -%}
+        {%- if part.type == 'image' -%}
+            {{- emit('[IMG]', true, part.image_index) -}}
+        {%- else -%}
+            {{- emit(part.text, false) -}}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endmacro -%}
+{%- set suppress_thinking = false -%}
+{%- if enable_thinking is defined and enable_thinking is false -%}
+    {%- set effort = 'low' -%}
+    {%- set suppress_thinking = true -%}
+{%- elif reasoning_effort is defined and reasoning_effort is not none -%}
+    {%- if reasoning_effort == 'none' -%}
+        {%- set effort = 'low' -%}
+        {%- set suppress_thinking = true -%}
+    {%- elif reasoning_effort == 'minimal' -%}
+        {%- set effort = 'low' -%}
+    {%- elif reasoning_effort == 'medium' -%}
+        {%- set effort = 'high' -%}
+    {%- elif reasoning_effort == 'xhigh' -%}
+        {%- set effort = 'max' -%}
+    {%- elif reasoning_effort in ['low', 'high', 'max'] -%}
+        {%- set effort = reasoning_effort -%}
+    {%- else -%}
+        {{- raise_exception('reasoning_effort must be one of none, minimal, low, medium, high, xhigh, max') -}}
+    {%- endif -%}
+{%- else -%}
+    {#- PROVEN-RULE (alexbob0 chat.zig + upstream TensorFold mistral5): with no thinking
+        flags the model must START CLOSED-THINK. No settings fence, empty [THINK][/THINK]. -#}
+    {%- set suppress_thinking = true -%}
+    {%- set effort = 'high' -%}
+{%- endif -%}
+{%- set schema_ns = namespace(value=none) -%}
+{%- if json_schema is defined and json_schema is not none -%}
+    {%- set schema_ns.value = json_schema -%}
+{%- elif response_format is defined and response_format is not none -%}
+    {%- if response_format is string and response_format == 'json_object' -%}
+        {%- set schema_ns.value = {'anyOf': [{'type': 'object'}, {'type': 'array'}]} -%}
+    {%- elif response_format is mapping -%}
+        {%- if response_format.type == 'json_object' -%}
+            {%- set schema_ns.value = {'anyOf': [{'type': 'object'}, {'type': 'array'}]} -%}
+        {%- elif response_format.type == 'json_schema' and response_format.json_schema is mapping and response_format.json_schema.schema is defined -%}
+            {%- set schema_ns.value = response_format.json_schema.schema -%}
+        {%- endif -%}
+    {%- endif -%}
+{%- endif -%}
+{%- set settings_obj = {'json_schema': schema_ns.value, 'reasoning_effort': effort} if schema_ns.value is not none else {'reasoning_effort': effort} -%}
+{%- set norm_tools = namespace(items=[]) -%}
+{%- if tools is defined and tools -%}
+    {%- for tool in tools -%}
+        {%- set fn = tool.function if tool is mapping and tool.function is defined and tool.function is mapping else tool -%}
+        {%- set fn_obj = {'name': fn.name, 'description': fn.description | default('', true), 'parameters': fn.parameters | default({}, true)} -%}
+        {%- set norm_tools.items = norm_tools.items + [{'type': tool.type | default('function', true), 'function': fn_obj}] -%}
+    {%- endfor -%}
+{%- endif -%}
+{%- macro emit_tools_and_settings() -%}
+    {%- if norm_tools.items -%}
+        {{- emit('[AVAILABLE_TOOLS]', true) -}}
+        {{- emit(norm_tools.items | tojson(ensure_ascii=false), false) -}}
+        {{- emit('[/AVAILABLE_TOOLS]', true) -}}
+    {%- endif -%}
+    {%- if not suppress_thinking -%}
+        {#- official v15 spacing matches alexbob0's promptJson (json.dumps default separators) -#}
+        {{- emit('[MODEL_SETTINGS]', true) -}}
+        {{- emit('{"reasoning_effort": "' ~ effort ~ '"}', false) -}}
+        {{- emit('[/MODEL_SETTINGS]', true) -}}
+    {%- endif -%}
+    {%- set ns.emitted_settings = true -%}
+{%- endmacro -%}
+{{- emit('<s>', true) -}}
+{%- for m in messages -%}
+    {%- if loop.index0 >= ns.next_message -%}
+        {%- if m.role == 'system' -%}
+            {{- emit('[SYSTEM_PROMPT]', true) -}}
+            {{- emit_content([m], false, false) -}}
+            {{- emit('[/SYSTEM_PROMPT]', true) -}}
+            {%- set ns.next_message = loop.index0 + 1 -%}
+            {%- mark ns.segments | length -%}
+        {%- elif m.role == 'user' -%}
+            {%- set ns.saw_non_system = true -%}
+            {%- set run = namespace(group=[], done=false) -%}
+            {%- for item in messages[loop.index0:] -%}
+                {%- if not run.done and item.role == 'user' -%}
+                    {%- set run.group = run.group + [item] -%}
+                {%- else -%}
+                    {%- set run.done = true -%}
+                {%- endif -%}
+            {%- endfor -%}
+            {%- set ns.next_message = loop.index0 + run.group | length -%}
+            {%- if not ns.emitted_settings -%}
+                {{- emit_tools_and_settings() -}}
+                {%- mark ns.segments | length -%}
+            {%- endif -%}
+            {{- emit('[INST]', true) -}}
+            {{- emit_content(run.group, true, true) -}}
+            {{- emit('[/INST]', true) -}}
+            {%- mark ns.segments | length -%}
+        {%- elif m.role == 'assistant' -%}
+            {%- set ns.saw_non_system = true -%}
+            {%- set run = namespace(group=[], done=false) -%}
+            {%- for item in messages[loop.index0:] -%}
+                {%- if not run.done and item.role == 'assistant' -%}
+                    {%- set run.group = run.group + [item] -%}
+                {%- else -%}
+                    {%- set run.done = true -%}
+                {%- endif -%}
+            {%- endfor -%}
+            {%- set ns.next_message = loop.index0 + run.group | length -%}
+            {%- if not ns.emitted_settings -%}
+                {{- emit_tools_and_settings() -}}
+                {%- mark ns.segments | length -%}
+            {%- endif -%}
+            {%- set r_ns = namespace(text='') -%}
+            {%- for item in run.group -%}
+                {%- set r_val = item.reasoning_content if item.reasoning_content is defined and item.reasoning_content is not none else (item.reasoning if item.reasoning is defined and item.reasoning is not none else '') -%}
+                {%- if r_val != '' -%}
+                    {%- set r_ns.text = r_ns.text + ('\n\n' if r_ns.text != '' else '') + r_val -%}
+                {%- endif -%}
+            {%- endfor -%}
+            {%- if r_ns.text != '' -%}
+                {{- emit('[THINK]', true) -}}
+                {{- emit(r_ns.text, false) -}}
+                {{- emit('[/THINK]', true) -}}
+            {%- endif -%}
+            {%- for item in run.group -%}
+                {%- if item.content is sequence and item.content is not string -%}
+                    {%- for chunk in item.content -%}
+                        {%- if chunk is mapping and chunk.type == 'thinking' and chunk.thinking is defined and chunk.thinking is not none -%}
+                            {{- emit('[THINK]', true) -}}
+                            {{- emit(chunk.thinking | string, false) -}}
+                            {{- emit('[/THINK]', true) -}}
+                        {%- endif -%}
+                    {%- endfor -%}
+                {%- endif -%}
+            {%- endfor -%}
+            {#- T47 (2026-12-25): closed-think assistant turns must open with the same empty
+                [THINK][/THINK] pair the generation prompt ends with, so turn1's prompt tokens are
+                an exact prefix of turn2's (prefix-cache continuity). -#}
+            {%- if suppress_thinking and r_ns.text == '' -%}
+                {%- set th_ns = namespace(emitted=false) -%}
+                {%- for item in run.group -%}
+                    {%- if item.content is sequence and item.content is not string -%}
+                        {%- for chunk in item.content -%}
+                            {%- if chunk is mapping and chunk.type == 'thinking' and chunk.thinking is defined and chunk.thinking is not none -%}
+                                {%- set th_ns.emitted = true -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                    {%- endif -%}
+                {%- endfor -%}
+                {%- if not th_ns.emitted -%}
+                    {{- emit('[THINK]', true) -}}
+                    {{- emit('[/THINK]', true) -}}
+                {%- endif -%}
+            {%- endif -%}
+            {{- emit_content(run.group, false, false) -}}
+            {%- set call_ns = namespace(items=[]) -%}
+            {%- for item in run.group -%}
+                {%- if item.tool_calls is defined and item.tool_calls -%}
+                    {%- for call in item.tool_calls -%}
+                        {%- set call_ns.items = call_ns.items + [call] -%}
+                    {%- endfor -%}
+                {%- endif -%}
+            {%- endfor -%}
+            {%- set ns.calls = call_ns.items -%}
+            {%- for call in call_ns.items -%}
+                {%- set fn = call.function if call is mapping and call.function is defined and call.function is mapping else call -%}
+                {{- emit('[TOOL_CALLS]', true) -}}
+                {{- emit(fn.name | string, false) -}}
+                {{- emit('[ARGS]', true) -}}
+                {%- if fn.arguments is defined and fn.arguments is not none -%}
+                    {%- if fn.arguments is string -%}
+                        {%- if fn.arguments == '' -%}
+                            {{- emit('{}', false) -}}
+                        {%- else -%}
+                            {{- emit((fn.arguments | fromjson) | tojson(ensure_ascii=false), false) -}}
+                        {%- endif -%}
+                    {%- else -%}
+                        {{- emit(fn.arguments | tojson(ensure_ascii=false), false) -}}
+                    {%- endif -%}
+                {%- else -%}
+                    {{- emit('{}', false) -}}
+                {%- endif -%}
+            {%- endfor -%}
+            {{- emit('</s>', true) -}}
+            {%- mark ns.segments | length -%}
+        {%- elif m.role == 'tool' -%}
+            {%- set ns.saw_non_system = true -%}
+            {%- set run = namespace(items=[], done=false) -%}
+            {%- for result in messages[loop.index0:] -%}
+                {%- if not run.done and result.role == 'tool' -%}
+                    {%- set found = namespace(position=none) -%}
+                    {%- set result_id = result.tool_call_id if result.tool_call_id is defined and result.tool_call_id is not none else (result.id if result.id is defined and result.id is not none else none) -%}
+                    {%- for call in ns.calls -%}
+                        {%- if found.position is none and result_id is not none and call.id is defined and call.id is not none and result_id | string == call.id | string -%}
+                            {%- set found.position = loop.index0 -%}
+                        {%- endif -%}
+                    {%- endfor -%}
+                    {%- set pos = found.position if found.position is not none else (ns.calls | length + run.items | length) -%}
+                    {%- set run.items = run.items + [{'position': pos, 'message': result}] -%}
+                {%- else -%}
+                    {%- set run.done = true -%}
+                {%- endif -%}
+            {%- endfor -%}
+            {%- set ns.next_message = loop.index0 + run.items | length -%}
+            {%- set ns.calls = [] -%}
+            {%- if not ns.emitted_settings -%}
+                {{- emit_tools_and_settings() -}}
+                {%- mark ns.segments | length -%}
+            {%- endif -%}
+            {%- for item in run.items | sort(attribute='position') -%}
+                {{- emit('[TOOL_RESULTS]', true) -}}
+                {{- emit_content([item.message], true, true) -}}
+                {{- emit('[/TOOL_RESULTS]', true) -}}
+                {%- mark ns.segments | length -%}
+            {%- endfor -%}
+        {%- else -%}
+            {{- raise_exception('Unsupported message role: ' + m.role | string) -}}
+        {%- endif -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- if not ns.emitted_settings -%}
+    {{- emit_tools_and_settings() -}}
+    {%- mark ns.segments | length -%}
+{%- endif -%}
+{%- if not ns.saw_non_system -%}
+    {{- emit('[INST]', true) -}}
+    {{- emit('[/INST]', true) -}}
+    {%- mark ns.segments | length -%}
+{%- endif -%}
+{%- if suppress_thinking and (add_generation_prompt is defined and add_generation_prompt) -%}
+    {{- emit('[THINK]', true) -}}
+    {{- emit('[/THINK]', true) -}}
+{%- endif -%}
+{{- ns.segments | tojson(ensure_ascii=false) -}}
