@@ -1,9 +1,8 @@
 # Mistral 5 Flash 422B (NemoChonk-Flash-422B-A24B) — vision-enabled serving on 2× DGX Spark (TP2)
 
-Canonical lane runbook. Status: **CANONICAL 2026-12-25** — text+image serving,
-drafted decode **38–40 tok/s sustained prose / 47 bursts**; prefill: the
-canonical core reads 1,003–1,190 tok/s at 1.6–3.3k tokens, and with the
-256-row capacity ladder candidate core (measured, pending crowning) **1,225–1,354 tok/s**, every measured point 1.5k–5k ≥1,206,
+Canonical lane runbook. Status: **CANONICAL 2026-12-25 (crowned: core gb10-tp2-202612251311, the 256-row-ladder + planner-fix build)** — text+image serving,
+drafted decode **38–40 tok/s sustained prose / 47 bursts**; prefill: **1,225–1,354 tok/s** on the canonical core (256-row ladder;
+every measured point 1.5k–5k tokens ≥1,206; 1,290.9 tok/s at 1,990 tokens),
 multi-turn prefix caching live, TTFT ~4 ms on cached turns.
 
 Hardware: 2× NVIDIA DGX Spark (GB10), TP2 over RoCE, front-end on spark1 :8000.
@@ -60,7 +59,7 @@ New core lands in `~/.cache/flare/packages/.../gb10-tp2-<ts>`; verify gates, the
 
 ```bash
 # engine + recipes in place; pack at $PACK
-flare run $PACK/gb10-tp2-202612250759 \
+flare run $PACK/gb10-tp2-202612251311 \
   --hosts <spark2-ip> --host 0.0.0.0 --port 8000 --tensor-parallel 2 \
   --kv-cache-limit 720896 --max-concurrency 4 \  # served max_model_len reports 720768
   --served-model-name "Mistral 5 Flash 422B" \
