@@ -1,0 +1,42 @@
+# Lane recipe: Mistral 5 Flash 422B — EXL3 3.0bpw + vision tower + MTP-3
+# Canonical 2026-12-25 (owner-crowned). Runbook: runbooks/mistral-flash-422b-vision.md
+# Pack: aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw (vision baked in, canonical MTP metadata)
+
+lane_id: mistral-flash
+pack:
+  hf_repo: aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw
+  base_quant: raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw   # EXL3 K=3 mul1
+  base_model: mistralai/NemoChonk-Flash-422B-A24B-Preview        # 422B total / 24B active
+  params: 422B total / 24B active
+  vision_tower_sha256_prefix: 6aeed09a4343d7491fc9e
+  mtp_sha256: dce873752f689a5af6b3bc41c4d66daa0c5c4cd4c0703a3bdc71633a35223816
+  ladder_capacities: [256, 512, 1024, 1280, 1536, 1664, 1792, 1920, 2048, 2304, 2560, 2816, 3072]
+  prefill_chunk_size: 3072
+
+engine: HyperFlare flare (third-party binary — operator-supplied, not redistributable)
+
+export:
+  argv: >-
+    flare export $PACK --gpus 0 --ranks 2 --rendezvous <host>:<port>
+    --max-concurrency 4 --prefill-chunk-size 3072 --image-concurrency 4
+    --mtp-draft-tokens 3 --include-no-mtp --autotune-effort default --no-compile --verbose
+  ladder_note: bootstrap applies the 256-row ladder from the recipe patches
+
+serve:
+  topology: TP2 over RoCE (front-end spark1 :8000, rank-1 on spark2)
+  argv: >-
+    flare run $CORE --hosts <spark2-ip> --host 0.0.0.0 --port 8000
+    --tensor-parallel 2 --kv-cache-limit 720896 --max-concurrency 4
+    --served-model-name "Mistral 5 Flash 422B" --mtp-draft-tokens 3
+    --bypass-performance-check --dangerously-approve-key <key>
+    --dangerously-accept-publisher local-development
+  tower_load: BF16 (in-memory NVFP4 tower quantization collapses features on GB10)
+
+measured_2026-12-25:
+  drafted_decode_prose: 38-40 tok/s sustained (bursts to 47; per-request to 43.8)
+  prefill: 1225-1354 tok/s across 1.5k-5k tokens (all points >=1206; 1290.9 @ 1990 tokens)
+  draft_acceptance: 1.5 drafts/round (marginals 0.71/0.46/0.29)
+  cached_turn_prompt_ms: ~4
+  notes: vision ~250 tokens per 400 px image; GB10 compact cap 1024 patches (~448x448 px)
+
+container: ghcr.io/styles01/mistral-flash-serve:v1

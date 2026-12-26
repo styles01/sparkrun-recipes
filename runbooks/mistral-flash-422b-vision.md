@@ -1,5 +1,7 @@
 # Mistral 5 Flash 422B (NemoChonk-Flash-422B-A24B) — vision-enabled serving on 2× DGX Spark (TP2)
 
+Recipe: [`recipes/mistral-flash-vision.yaml`](../recipes/mistral-flash-vision.yaml) · Pack: [`aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw`](https://huggingface.co/aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw) · Container: `ghcr.io/styles01/mistral-flash-serve:v1`
+
 Canonical lane runbook. Status: **CANONICAL 2026-12-25 (crowned: core gb10-tp2-202612251311, the 256-row-ladder + planner-fix build)** — text+image serving,
 drafted decode **38–40 tok/s sustained prose / 47 bursts**; prefill: **1,225–1,354 tok/s** on the canonical core (256-row ladder;
 every measured point 1.5k–5k tokens ≥1,206; 1,290.9 tok/s at 1,990 tokens),
