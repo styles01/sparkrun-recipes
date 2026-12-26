@@ -77,6 +77,13 @@ publisher file is clean. Verify before serving at `--mtp-draft-tokens ≥ 1`.
   `vision-tower.safetensors`, the two patched metadata files, and this README —
   patch-pack only; the base quant pack stays with its publisher.
 
+## A note on parameter counts
+
+HF's automatic parameter counter reads EXL3 packed tensor shapes and shows a
+much smaller number (~90B). The model is **422B total / 24B active** per the
+base model card ([mistralai/NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview));
+the displayed count is an artifact of EXL3 packing.
+
 ## License
 
 The base quant pack and the vision tower derive from weights governed by

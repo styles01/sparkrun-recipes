@@ -125,6 +125,7 @@ flare run $PACK/gb10-tp2-202612251311 \
   whose shards donate the vision tower and MTP layer used here.
 - **raulwesche** — the EXL3 3.0bpw base quantization
   ([raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw](https://huggingface.co/raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw));
+  ([raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw](https://huggingface.co/raulwesche/NemoChonk-Flash-422B-A24B-EXL3-3.0bpw));
   the publisher-mirror file set (MTP file) served as the distribution source.
 - **rafaelcaricio** — [`NemoChonk-Flash-422B-A24B-EXL3-2x-DGX-Sparks`](https://github.com/rafaelcaricio/NemoChonk-Flash-422B-A24B-EXL3-2x-DGX-Sparks);
   the MTP-3 + FP8-KV reference for drafted serving on two Sparks.
