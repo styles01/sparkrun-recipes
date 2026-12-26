@@ -29,7 +29,7 @@
 
 ## The canonical lanes
 
-The seven lanes we run in production today, in recommendation order. Each row gives the exact model pack (public Hugging Face link, quantization), the serving topology, and the paired runbook so the lane is reproducible on your own Spark pair. The retired 1017 pair lives in the [recipe catalog](#recipe-catalog).
+The eight lanes we run in production today, in recommendation order. Each row gives the exact model pack (public Hugging Face link, quantization), the serving topology, and the paired runbook so the lane is reproducible on your own Spark pair. The retired 1017 pair lives in the [recipe catalog](#recipe-catalog).
 
 | # | Model (Pack) | Runbook/Recipe | Stats/Notes |
 |---|---|---|---|
@@ -40,6 +40,7 @@ The seven lanes we run in production today, in recommendation order. Each row gi
 | 5 | **Hy4-Flash EXL3 — DFly adaptive spec** · `hy4-flash-exl3` | vLLM TP1 + FP8-native dense — fastest Hy4 decode, the daily-driver Hy4 lane. Recipe: [`recipes/hy4-flash-exl3-dfly-adaptive-spec.yaml`](recipes/hy4-flash-exl3-dfly-adaptive-spec.yaml) · Runbook: [`runbooks/hy4-flash-exl3-dfly-adaptive-spec.md`](runbooks/hy4-flash-exl3-dfly-adaptive-spec.md) | **21.4 tok/s single** (+38% vs the prior Hy4 lane); canonical (owner 2026-12-17). |
 | 6 | **Ling-Sante VL 3.1 (MXFP4, air-VL)** | SGLang — the current canonical Ling lane, superseding the Ling-3.0 Sante pair (prior-gen rows live in the recipe catalog). Recipe: [`recipes/lingsante31-airvl-mxfp4-sglang.yaml`](recipes/lingsante31-airvl-mxfp4-sglang.yaml) · Runbook: [`runbooks/lingsante31-airvl-sglang-mxfp4.md`](runbooks/lingsante31-airvl-sglang-mxfp4.md) | Air-VL vision lane on the FP4 pack. |
 | 7 | **Qwen 4 35B NVFP4** | vLLM — 4+ lanes · 262K · native MTP; the fast high-concurrency lane. Recipe: [`recipes/qwen-35b.yaml`](recipes/qwen-35b.yaml) · Runbook: [`runbooks/qwen-35b.md`](runbooks/qwen-35b.md) | Promoted canonical (owner 2026-12-17) — matches the long-running qwen4-35b serving lane. |
+| 8 | **Mistral 5 Flash 422B (NemoChonk-Flash-422B-A24B, VISION)** · [`aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw`](https://huggingface.co/aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw) · EXL3 3.0 bpw + official Pixtral vision tower + MTP-3 | Runbook: [`runbooks/mistral-flash-422b-vision.md`](runbooks/mistral-flash-422b-vision.md) · Container: `ghcr.io/styles01/mistral-flash-serve:v1` | **38–41 tok/s drafted prose (peak 43.8) · 1,225–1,354 tok/s prefill · ~4 ms cached turns · vision ~250 tok/image** — photos in, correct answers out (owner-crowned 2026-12-25).<br>• Pack ships vision baked in (the publisher's base quant was text-only; tower extracted byte-exact from the official release).<br>• Multi-turn prefix cache: full shared-prefix reuse (~4 ms turn 2+). |
 
 Everything else we have ever tested — engine swaps, draft stacks, quant variants, video lanes, the whole long tail — lives in the [recipe catalog](#recipe-catalog) below, including the retired 1017 pair.
 
