@@ -118,3 +118,24 @@ flare run $PACK/gb10-tp2-202612251311 \
 - `44 tok/s prose` on this pack needs GEMM/MoE kernel work: nsys decomposition
   shows GEMM at 86.9% of the round with launch gaps capped at 2.6%; see
   our kernel campaign receipts for the economics.
+
+## Credits
+
+- **Mistral AI** — the NemoChonk-Flash-422B-A24B model and its official release,
+  whose shards donate the vision tower and MTP layer used here.
+- **Mia-AiLab** — the EXL3 3.0bpw base quantization of that model; this lane
+  serves their quant with packaging fixes.
+- **rafaelcaricio** — [`NemoChonk-Flash-422B-A24B-EXL3-2x-DGX-Sparks`](https://github.com/rafaelcaricio/NemoChonk-Flash-422B-A24B-EXL3-2x-DGX-Sparks);
+  the MTP-3 + FP8-KV reference for drafted serving on two Sparks.
+- **cantkow** — [`nemochonk-flash-422b-exl3-2x-dgx-sparks`](https://github.com/cantkow/nemochonk-flash-422b-exl3-2x-dgx-sparks);
+  the TensorFold reference (44–52 tok/s drafted) that set our decode target.
+- **zrresearch** — [`nemochonk-flash-sparks`](https://github.com/zrresearch/nemochonk-flash-sparks);
+  the concurrency-curve reference for TP2 TensorFold.
+- **tonyd2wild** — [`Mistral5-NemoChonk-Flash-4x-DGX-Spark`](https://github.com/tonyd2wild/Mistral5-NemoChonk-Flash-4x-DGX-Spark);
+  the TP4 reference proving the official MTP head (acceptance 2.9/3, +50%).
+- **ericlewis** — [`spark-nemochonk`](https://github.com/ericlewis/spark-nemochonk);
+  champion serving flags and dynamic speculative depth 3/4/3.
+- **paulbrav** — [`DeepSeek-v4-Flash-DSpark-1M-NVFP4-KV-2x-DGX-Spark`](https://github.com/paulbrav/DeepSeek-v4-Flash-DSpark-1M-NVFP4-KV-2x-DGX-Spark);
+  draft-sampling reference lineage.
+- **NVIDIA** — the DGX Spark GB10 platform and the CUDA/flashinfer kernel
+  ecosystem our serving patches build on (flashinfer is Apache-2.0).

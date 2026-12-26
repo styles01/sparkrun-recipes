@@ -280,3 +280,20 @@ Serving changes go through experiments, not ad-hoc recipe edits (structure adopt
 - **Receipts live in `manifests/benchmarks/`.** Each benchmark leaves a same-schema `identity.json` plus raw `results.yaml`/`results.csv`; the promoted recipe carries `benchmark_reference:` pointing at the qualifying bench id, and `scripts/render_docs.py` folds receipts into the generated README performance table.
 - **Failed runs are archived in `experiments/`.** No recipe change follows from a failed candidate: args revert, receipts and the decision (Result / Promoted / Reverted / Receipts) are archived under the experiment's directory.
 - **Improvements go upstream.** Generalizable wins (serving-stack, engine, tooling) are proposed upstream rather than hoarded as local forks.
+
+## Credits
+
+The packs we quantize, the models we serve, and the recipes we learned from
+are the work of many hands. Thank you:
+
+- **Mistral AI** — the Mistral 5 Flash 422B (NemoChonk-Flash-422B-A24B) model;
+  its release shards donate the vision tower and MTP layer for the
+  [vision-enabled EXL3 pack](https://huggingface.co/aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw).
+- **Mia-AiLab** — the EXL3 3.0bpw quantization that lane serves.
+- **rafaelcaricio**, **cantkow**, **zrresearch**, **tonyd2wild**, **ericlewis**,
+  **paulbrav** — the public DGX-Spark recipe authors whose Mistral-Flash and
+  DeepSeek serving recipes are the reference points for our speed targets and
+  speculative-decoding work.
+- **NVIDIA** — DGX Spark and the CUDA/flashinfer ecosystem.
+- The **flashinfer** and **vLLM** communities — the serving-stack foundations
+  several of these lanes build on.
