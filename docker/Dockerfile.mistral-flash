@@ -1,0 +1,40 @@
+# Mistral-Flash serve container — reproducible python-side stack for the
+# vision-enabled NemoChonk-Flash-422B EXL3 3.0bpw recipe on 2x DGX Spark (GB10).
+#
+# Publishes: ghcr.io/styles01/mistral-flash-serve:v1
+#
+# NOTE ON THE ENGINE: the HyperFlare `flare` engine binary is third-party and is
+# NOT redistributable. The container ships the patched python-side stack
+# (recipes + flashinfer patches + graft tooling) and a bootstrap script that
+# installs the engine from the operator's own distribution at first run.
+# The quant pack bind-mounts at runtime (170+ GB — never baked).
+FROM nvcr.io/nvidia/cuda:13.0.0-base-ubuntu24.04-arm64
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 python3-venv python3-pip ca-certificates curl git && \
+    rm -rf /var/lib/apt/lists/*
+
+# Patched python-side stack (our direct/split launch-contract fix, prefill
+# capacity ladder, BF16 tower load path, multi-turn cache-continuity render)
+COPY recipes-merged/ /opt/mistral-flash/recipes-merged/
+COPY recipes/ /opt/mistral-flash/recipes/
+COPY flashinfer-patched/fi/ /opt/mistral-flash/flashinfer/
+COPY packs/nemochonk-flash-422b-exl3-3.0bpw/graft_vision.py /opt/mistral-flash/graft_vision.py
+COPY docker/bootstrap-mistral-flash.sh /opt/mistral-flash/bootstrap.sh
+
+RUN chmod +x /usr/local/bin/bootstrap.sh && chmod +x /opt/mistral-flash/bootstrap.sh
+
+# flashinfer patched install (Apache-2.0 upstream; overlay our fixes)
+RUN cd /opt/mistral-flash/flashinfer && pip3 install --no-build-isolation . && \
+    cd /opt/mistral-flash/recipes && pip3 install --no-build-isolation . && \
+    python3 -c "import flashinfer, hyperflare_recipes; print('stack-ok')"
+
+ENV PYTHONPATH=/opt/mistral-flash/recipes-merged:/opt/mistral-flash/flashinfer
+ENV MISTRAL5_EXL3_PREFILL_MXFP8_MIN_M=128 \
+    MISTRAL5_EXL3_NONROUTED_NVFP4=0 \
+    MISTRAL5_EXL3_OUTPUT_QUANT=exl3 \
+    MISTRAL5_EXL3_MOE_MXFP8_MIN_M=1024 \
+    MISTRAL5_EXL3_SWAP_LIMIT_GIB=24.0
+
+ENTRYPOINT ["/opt/mistral-flash/bootstrap.sh"]
