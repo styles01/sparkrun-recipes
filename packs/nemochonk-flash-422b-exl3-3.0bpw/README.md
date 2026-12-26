@@ -1,4 +1,15 @@
-# NemoChonk-Flash-422B EXL3 3.0bpw — vision tower graft (canonical)
+# NemoChonk-Flash-422B EXL3 3.0bpw — vision-enabled quant pack (canonical)
+
+**This pack has working vision baked in.** Download the weights from
+`aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw` on HF, load as an EXL3 quant of
+Mistral-5-Flash-422B, serve. No post-processing, no grafting, one click.
+
+Quickstart: runbook `runbooks/mistral-flash-422b-vision.md` (build → serve → verify).
+
+The graft tool below exists for one narrow case: owners of the ORIGINAL
+Mia-AiLab 3.0bpw base pack (which shipped text-only with a corrupt MTP file)
+who want to repair that copy in place instead of re-downloading.
+
 
 **Status: CANONICAL 2026-12-25** — lane `mistral-flash` serves text+image on
 HyperFlare (TP2 across 2× DGX Spark GB10), core `gb10-tp2-202612250709`.
@@ -65,3 +76,10 @@ publisher file is clean. Verify before serving at `--mtp-draft-tokens ≥ 1`.
 - `aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw-vision` on HF: the grafted
   `vision-tower.safetensors`, the two patched metadata files, and this README —
   patch-pack only; the base quant pack stays with its publisher.
+
+## License
+
+The base quant pack and the vision tower derive from weights governed by
+Mistral's research license (MRL): use of the grafted pack is governed by the
+terms you (or your organization) accepted for the underlying model weights.
+The graft tooling in this repository is our own code.

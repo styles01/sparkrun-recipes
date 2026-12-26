@@ -1,0 +1,22 @@
+--- /home/jaita/src/hyperflare-m5flash/recipes-merged/hyperflare_recipes/recipes/mistral5/bootstrap.py.bak-t49-20261225	2026-12-25 02:50:45.341814488 -0500
++++ /home/jaita/src/hyperflare-m5flash/recipes-merged/hyperflare_recipes/recipes/mistral5/bootstrap.py	2026-12-25 07:36:04.667414440 -0500
+@@ -441,6 +441,17 @@
+ 
+     @property
+     def prefill_capacities(self) -> tuple[int, ...]:
++        # T49 (2026-12-25) — NOT in any exported core: the chunk-3072 export failed at kernel
++        # prepare (prefill1920.block3.sparse_mqa.selected_gqa1792, qsa direct/split mismatch;
++        # see estate-private/T49-FIXEDCOST-20261225.md). Saved as the ladder that was tried.
++        #
++        # Measured prefill step cost on gb10-tp2 (22 points, least squares, |err| <= 4% for
++        # n >= 1025):  t_ms = 164 + 0.30*n_tokens + 0.40*capacity_rows + 110*(launches - 1)
++        # The default ladder (512-row steps, chunk 2048) wastes up to 512 padded rows on a
++        # prompt of 1537..2048 tokens = up to 200 ms of graph time (1066-1100 tok/s instead of
++        # 1286 at 1531 tokens on the 1536 graph). 256-row steps keep the waste <= 128 rows.
++        # Ladder must end at prefill_chunk_size (Helios prefill_graphs(): distinct, 64-aligned,
++        # last == chunk size).
++        if self.prefill_chunk_size == 3072:
++            return (256, 512, 1024, 1280, 1536, 1664, 1792, 1920, 2048, 2304, 2560, 2816, 3072)
+         return prefill_capacities(self.prefill_chunk_size)
+ 
+     @property

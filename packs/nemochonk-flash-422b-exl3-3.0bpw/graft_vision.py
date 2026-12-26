@@ -46,15 +46,20 @@ RELEASE = "mistralai/NemoChonk-Flash-422B-A24B-Preview"
 REVISION = "5941d164b2d55751022d52304750b9878eafac29"
 
 
-def url():
-    return (f"https://huggingface.co/{RELEASE}/resolve/{REVISION}/"
+def url(release: str, revision: str) -> str:
+    return (f"https://huggingface.co/{release}/resolve/{revision}/"
             "consolidated-00013-of-00013.safetensors")
 
 
 def fetch_range(args, start, end):
-    req = urllib.request.Request(url(), headers={"Range": f"bytes={start}-{end}"})
+    req = urllib.request.Request(url(args.release, args.revision),
+                                 headers={"Range": f"bytes={start}-{end}"})
     with urllib.request.urlopen(req, timeout=600) as r:
         code = r.headers.get("Content-Range", "")
+        # verify the server honored the range BEFORE pulling the payload;
+        # a server that ignores Range would otherwise stream multi-GB shards.
+        want = f"bytes {start}-{end}"
+        assert code.startswith(want), f"server ignored Range header: {code!r}"
         data = r.read()
     assert len(data) == end - start + 1, (len(data), end - start + 1)
     assert code.startswith("bytes "), code
@@ -74,7 +79,7 @@ def main() -> None:
 
     # 1. release header -> tower tensor table
     print("reading release header ...")
-    head = fetch_range(args, 0, 4_000_000)
+    head = fetch_range(args, 0, 4_000_000 - 1)
     n, = struct.unpack("<Q", head[:8])
     hdr = json.loads(head[8:8 + n])
     base = 8 + n
@@ -104,10 +109,11 @@ def main() -> None:
 
     # 3. params.json vision block
     pj = pack / "params.json"
-    shutil.copy2(pj, backup / "params.json")
+    if not (backup / "params.json").exists():
+        shutil.copy2(pj, backup / "params.json")  # keep the pristine original
     pack_params = json.loads(pj.read_text())
     rl = json.loads(urllib.request.urlopen(
-        f"https://huggingface.co/{RELEASE}/resolve/{REVISION}/params.json",
+        f"https://huggingface.co/{args.release}/resolve/{args.revision}/params.json",
         timeout=60).read())
     assert "vision_encoder" in rl, "release params.json lacks vision_encoder"
     pack_params["vision_encoder"] = rl["vision_encoder"]
@@ -116,7 +122,8 @@ def main() -> None:
 
     # 4. index.json weight_map + recomputed total_size
     ij = pack / "model.safetensors.index.json"
-    shutil.copy2(ij, backup / "model.safetensors.index.json")
+    if not (backup / "model.safetensors.index.json").exists():
+        shutil.copy2(ij, backup / "model.safetensors.index.json")
     idx = json.loads(ij.read_text())
     wm = idx["weight_map"]
     for name in tower:

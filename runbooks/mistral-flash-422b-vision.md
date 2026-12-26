@@ -1,21 +1,29 @@
 # Mistral 5 Flash 422B (NemoChonk-Flash-422B-A24B) — vision-enabled serving on 2× DGX Spark (TP2)
 
 Canonical lane runbook. Status: **CANONICAL 2026-12-25** — text+image serving,
-drafted decode **38–40 tok/s sustained prose / 47 bursts**, prefill
-**1,225–1,354 tok/s** (≥1,200 across the whole measured curve 1.5k–5k tokens),
+drafted decode **38–40 tok/s sustained prose / 47 bursts**; prefill: the
+canonical core reads 1,003–1,190 tok/s at 1.6–3.3k tokens, and with the
+256-row capacity ladder candidate core (measured, pending crowning) **1,225–1,354 tok/s**, every measured point 1.5k–5k ≥1,206,
 multi-turn prefix caching live, TTFT ~4 ms on cached turns.
 
 Hardware: 2× NVIDIA DGX Spark (GB10), TP2 over RoCE, front-end on spark1 :8000.
+
+## Quickstart (one click)
+
+The published pack at `aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw` is the
+corrected, vision-enabled pack — download, export, serve (steps below). The
+graft/migration sections apply only if you hold the ORIGINAL text-only
+Mia-AiLab base pack and want to repair that copy.
 
 ## Stack
 
 | layer | what | where to get |
 |---|---|---|
 | engine | HyperFlare `flare` binary (Rust, CUDA 13, GB10) | your HyperFlare distribution — install to `~/.local/lib/flare-agent/flare` and expose the CLI on PATH. **Not redistributable by us; we never ship the binary.** |
-| serving recipes | `hyperflare_recipes` + `recipes-merged` tree (chat render fixes, prefill capacity ladder, BF16 tower load) | `github.com/styles01/sparkrun-recipes` → mirrored at `/opt/` via the container, or clone |
+| serving recipes | `hyperflare_recipes` + `recipes-merged` tree (chat render fixes, prefill capacity ladder, BF16 tower load) | `github.com/styles01/sparkrun-recipes` → mirrored at `/opt/mistral-flash/` in the container, or clone |
 | flashinfer | patched b12x/qsa tree (direct/split launch contract + tiling) | repo `flashinfer-patched/` overlay |
 | pack | `aitamedia/NemoChonk-Flash-422B-EXL3-3.0bpw-vision` on HF (patch pack) onto Mia-AiLab's 3.0bpw base | HF |
-| container | `ghcr.io/styles01/mistral-flash-serve:v1` | this repo's CI/build |
+| container | `ghcr.io/styles01/mistral-flash-serve:v1` — carries the patched python stack + graft tools (engine binary NOT included, see stack table) | docker/Dockerfile.mistral-flash |
 
 ## One-time pack fixes (why: the official quant pack has two content defects)
 
@@ -23,21 +31,38 @@ Hardware: 2× NVIDIA DGX Spark (GB10), TP2 over RoCE, front-end on spark1 :8000.
    `model-mtp.safetensors` sha256 =
    `dce873752f689a5af6b3bc41c4d66daa0c5c4cd4c0703a3bdc71633a35223816`
    (6,521,895,112 B). A wrong copy traps every drafted request with
-   `error_code=1 INVALID_DISTRIBUTION`. If it doesn't match, re-fetch the
-   publisher's copy (it's a lossless passthrough of the release MTP layer).
+   `error_code=1 INVALID_DISTRIBUTION`. If it doesn't match, re-fetch the publisher-mirror capture (BeebroxAI
+   revision `4aee3326`, byte-identical to the Mistral release MTP layer
+   per per-tensor hashes).
 2. **The 3.0bpw quant ships text-only.** Vision comes from a graft: the release
    at `5941d164b2d55751022d52304750b9878eafac29` carries the full Pixtral-family
-   tower (276 BF16 tensors, 3.39 GB) in `consolidated-00013-of-00013.safetensors`.
+   tower (276 BF16 tensors, 3.39 GB payload; the grafted
+   `vision-tower.safetensors` artifact hashes 6aeed09a4343d7491fc9e… — verify
+   after grafting) in `consolidated-00013-of-00013.safetensors`.
    Run `graft_vision.py --pack <pack>` (ranged downloads, idempotent, originals
    backed up), then rebuild the serving core.
+
+## Build the serving core (export)
+
+The serving core (baked CUDA graphs per capacity/depth) is built from the pack
+with the engine once, then reused at serve time:
+
+```
+flare export <PACK> --gpus 0 --ranks 2 --rendezvous <host>:<port> \
+  --max-concurrency 4 --prefill-chunk-size 2048 --image-concurrency 4 \
+  --mtp-draft-tokens 3 --include-no-mtp --autotune-effort default --no-compile
+```
+
+Ladder capacities we ship: `256,512,1024,1280,1536,1664,1792,1920,2048,2304,2560,2816,3072`.
+New core lands in `~/.cache/flare/packages/.../gb10-tp2-<ts>`; verify gates, then serve.
 
 ## Serve
 
 ```bash
 # engine + recipes in place; pack at $PACK
-flare run $PACK/gb10-tp2-202612250709 \
+flare run $PACK/gb10-tp2-202612250759 \
   --hosts <spark2-ip> --host 0.0.0.0 --port 8000 --tensor-parallel 2 \
-  --kv-cache-limit 720896 --max-concurrency 4 \
+  --kv-cache-limit 720896 --max-concurrency 4 \  # served max_model_len reports 720768
   --served-model-name "Mistral 5 Flash 422B" \
   --mtp-draft-tokens 3 --bypass-performance-check \
   --dangerously-approve-key <key> --dangerously-accept-publisher local-development
@@ -93,4 +118,4 @@ flare run $PACK/gb10-tp2-202612250709 \
   (recipes + flashinfer patches) and the graft tooling only.
 - `44 tok/s prose` on this pack needs GEMM/MoE kernel work: nsys decomposition
   shows GEMM at 86.9% of the round with launch gaps capped at 2.6%; see
-  `estate-private` receipts (private) for the kernel campaign economics.
+  our kernel campaign receipts for the economics.

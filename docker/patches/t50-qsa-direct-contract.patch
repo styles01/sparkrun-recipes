@@ -1,0 +1,163 @@
+--- recipes-merged/hyperflare_recipes/components/selected_attention.py.bak-t50-20261225	2026-12-22 19:04:17.349033244 -0500
++++ recipes-merged/hyperflare_recipes/components/selected_attention.py	2026-12-25 07:59:12.616258136 -0500
+@@ -224,7 +224,7 @@
+     launch_sparse_paged_gqa(query=query, key_cache=key, value_cache=value, block_table=pages,
+         request_ids=requests, query_positions=positions, selected_positions=selected, output=output,
+         partial_output=partial, partial_lse=lse, softmax_scale=dim ** -.5, block_n=16,
+-        splits=splits, direct_kv_warps=warps,
++        splits=splits, direct_kv_warps=warps, direct=is_direct,
+         output_gate=output_gate, k_descale=k_descale, v_descale=v_descale,
+         key_scales=key_scales, value_scales=value_scales, _prepared=state.programs, **lse_kwargs)
+ 
+===SECOND===
+--- flashinfer-patched/fi/flashinfer/experimental/b12x/attention/qsa/_sparse_gqa.py.bak-t50-20261225	2026-12-21 19:58:50.000000000 -0500
++++ flashinfer-patched/fi/flashinfer/experimental/b12x/attention/qsa/_sparse_gqa.py	2026-12-25 07:59:12.617348773 -0500
+@@ -52,6 +52,7 @@
+     softmax_scale: float,
+     block_n: int,
+     splits: int,
++    direct: bool | None = None,
+     output_gate: torch.Tensor | None = None,
+     key_scales: torch.Tensor | None = None,
+     value_scales: torch.Tensor | None = None,
+@@ -240,7 +241,10 @@
+             "output_lse must be contiguous float32 [capacity_rows, q_heads]"
+         )
+ 
+-    if rows > split_row_limit(int(key_cache.shape[2])):
++    use_direct = (
++        rows > split_row_limit(int(key_cache.shape[2])) if direct is None else direct
++    )
++    if use_direct:
+         if not query.is_contiguous():
+             raise ValueError("query must be contiguous for selected-position paging")
+         if not (
+@@ -262,10 +266,12 @@
+         raise ValueError(
+             "splits must be a positive power of two not exceeding key tiles"
+         )
++    if use_direct and splits != 1:
++        raise ValueError("direct sparse GQA requires splits=1")
+     if not math.isfinite(float(softmax_scale)) or float(softmax_scale) <= 0:
+         raise ValueError("softmax_scale must be finite and positive")
+ 
+-    if splits > 1:
++    if not use_direct:
+         if partial_output is None or partial_lse is None:
+             raise ValueError("split sparse GQA requires both partial tensors")
+         if partial_output.device != device or partial_lse.device != device:
+@@ -385,18 +391,29 @@
+     block_n: int,
+     splits: int,
+     direct_kv_warps: int = 2,
++    direct: bool | None = None,
+     _prepared: dict[str, object] | None = None,
+     key_scales: torch.Tensor | None = None,
+     value_scales: torch.Tensor | None = None,
+ ) -> torch.Tensor:
+     """Launch the allocation-free CuTe Qwen sparse GQA into ``output``."""
++    if direct is not None and not isinstance(direct, bool):
++        raise ValueError("direct must be a bool or None")
++    use_direct = (
++        int(query.shape[0]) > split_row_limit(int(key_cache.shape[2]))
++        if direct is None
++        else direct
++    )
++    if use_direct and int(splits) != 1:
++        raise ValueError("direct sparse GQA requires splits=1")
++    if not use_direct and (partial_output is None or partial_lse is None):
++        raise ValueError("split sparse GQA requires both partial tensors")
+     if compile_only_launches_enabled():
+-        direct = int(query.shape[0]) > split_row_limit(int(key_cache.shape[2]))
+         if _prepared is not None:
+             # Discovery and worker compilation must use the plan's frozen kernel.
+             programs = (
+                 _prepared["direct"]
+-                if direct
++                if use_direct
+                 else (_prepared["split"], _prepared["merge"])
+             )
+             for program in program_keys(programs):
+@@ -410,10 +427,10 @@
+             key_cache=key_cache,
+             value_cache=value_cache,
+             request_ids=request_ids,
+-            direct_output=direct,
+-            output_gate=output_gate if direct else None,
+-            return_lse=output_lse is not None if direct else True,
+-            kv_warps=int(direct_kv_warps) if direct else 2,
++            direct_output=use_direct,
++            output_gate=output_gate if use_direct else None,
++            return_lse=output_lse is not None if use_direct else True,
++            kv_warps=int(direct_kv_warps) if use_direct else 2,
+             selection_width=int(selected_positions.shape[-1]),
+             selection_groups=int(selected_positions.shape[1])
+             if selected_positions.ndim == 3
+@@ -423,7 +440,7 @@
+         )
+         for program in program_keys(raw):
+             record_program(program)
+-        if not direct:
++        if not use_direct:
+             launch_sparse_gqa_merge(
+                 partial_output=partial_output,
+                 partial_lse=partial_lse,
+@@ -452,6 +469,7 @@
+         softmax_scale=softmax_scale,
+         block_n=block_n,
+         splits=splits,
++        direct=direct,
+         key_scales=key_scales,
+         value_scales=value_scales,
+     )
+@@ -484,8 +502,7 @@
+             run_compiled,
+         )
+ 
+-        direct = rows > split_row_limit(int(key_cache.shape[2]))
+-        raw = _prepared["direct" if direct else "split"]
++        raw = _prepared["direct" if use_direct else "split"]
+         request_id_type = Int32 if request_ids.dtype == torch.int32 else Int64
+         kv_is_nvfp4 = key_cache.dtype == torch.uint8
+         kv_is_fp8_block128 = (
+@@ -527,13 +544,15 @@
+                 _pointer(request_ids, request_id_type),
+                 _pointer(selected_positions, Int32),
+                 _pointer(query_positions, Int64),
+-                _fake_pointer(Float32) if direct else _pointer(partial_output, Float32),
++                _fake_pointer(Float32)
++                if use_direct
++                else _pointer(partial_output, Float32),
+                 (
+                     _pointer(output_lse, Float32)
+                     if output_lse is not None
+                     else _fake_pointer(Float32)
+                 )
+-                if direct
++                if use_direct
+                 else _pointer(partial_lse, Float32),
+                 _pointer(output, BFloat16),
+                 _pointer(output_gate, BFloat16)
+@@ -545,11 +564,11 @@
+                 int(block_table.shape[1]),
+                 float(softmax_scale),
+                 int(rows),
+-                1 if direct else int(splits),
++                1 if use_direct else int(splits),
+                 current_cuda_stream(),
+             ),
+         )
+-        if not direct:
++        if not use_direct:
+             from ..paged._selected_forward import launch_sparse_gqa_merge
+ 
+             # The merge helper has no runtime resolver here: its exact carrier
+@@ -575,7 +594,7 @@
+                 ),
+             )
+         return output[:rows]
+-    if rows > split_row_limit(int(key_cache.shape[2])):
++    if use_direct:
+         from ..paged._selected_forward import launch_selected_paged_gqa_direct
+ 
+         launch_selected_paged_gqa_direct(
